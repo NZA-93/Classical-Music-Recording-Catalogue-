@@ -36,7 +36,7 @@ Then apply only accepts:
   python3 agents/apply.py --proposals … --decisions proposals/review-decisions.json
 
     python3 agents/review_queue.py
-    python3 agents/review_queue.py --proposals proposals/proposals-20260809.json
+    python3 agents/review_queue.py --proposals proposals/proposals-YYYYMMDD.json
     python3 agents/review_queue.py --no-init   # refresh packs; leave decisions alone
 """
 
@@ -53,8 +53,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "agents"))
 
 import review as rv  # noqa: E402
+from proposals_util import latest_awards, latest_proposals  # noqa: E402
 
-DEFAULT_PROPOSALS = ROOT / "proposals" / "proposals-20260809.json"
 QUEUE_JSON = ROOT / "proposals" / "review-queue.json"
 DECISIONS = ROOT / "proposals" / "review-decisions.json"
 REVIEW_DIR = ROOT / "proposals" / "review"
@@ -282,13 +282,13 @@ def seed_gaps(seed: dict, identity_targets: set[str]) -> dict[str, int]:
 def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
-        "--proposals", type=pathlib.Path, default=DEFAULT_PROPOSALS,
-        help="Harvest proposals JSON (default: proposals/proposals-20260809.json)",
+        "--proposals", type=pathlib.Path, default=None,
+        help="Harvest proposals JSON (default: latest proposals/proposals-YYYYMMDD.json)",
     )
     ap.add_argument(
         "--awards", type=pathlib.Path,
-        default=ROOT / "proposals" / "awards-20260809.json",
-        help="Optional awards proposals file",
+        default=None,
+        help="Optional awards proposals file (default: latest proposals/awards-YYYYMMDD.json)",
     )
     ap.add_argument(
         "--no-init", action="store_true",
@@ -300,11 +300,14 @@ def main(argv: Optional[list[str]] = None) -> int:
     )
     args = ap.parse_args(argv)
 
-    if not args.proposals.exists():
-        print(f"not found: {args.proposals}", file=sys.stderr)
+    proposals_path = args.proposals or latest_proposals(ROOT / "proposals")
+    awards_path = args.awards or latest_awards(ROOT / "proposals")
+
+    if not proposals_path.exists():
+        print(f"not found: {proposals_path}", file=sys.stderr)
         return 2
 
-    proposals = load(args.proposals)
+    proposals = load(proposals_path)
     if not isinstance(proposals, list):
         print("proposals file must be a JSON array", file=sys.stderr)
         return 2
@@ -313,15 +316,15 @@ def main(argv: Optional[list[str]] = None) -> int:
     identity_items = rv.rows(proposals, seed)
     buckets = bucket_identity(identity_items)
     citations = citation_rows(proposals)
-    awards = award_rows(args.awards)
+    awards = award_rows(awards_path)
 
     identity_targets = {r["target"] for r in identity_items if r.get("target")}
     gaps = seed_gaps(seed, identity_targets)
 
     try:
-        proposals_rel = str(args.proposals.resolve().relative_to(ROOT.resolve()))
+        proposals_rel = str(proposals_path.resolve().relative_to(ROOT.resolve()))
     except ValueError:
-        proposals_rel = str(args.proposals)
+        proposals_rel = str(proposals_path)
 
     summary = {
         "schema": "review-queue/1",

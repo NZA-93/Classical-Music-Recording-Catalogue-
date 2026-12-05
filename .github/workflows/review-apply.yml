@@ -35,7 +35,7 @@ jobs:
           ONLY: ${{ inputs.only }}
         run: |
           set -euo pipefail
-          PROPOSALS=proposals/proposals-20260809.json
+          PROPOSALS=$(python3 agents/proposals_util.py --latest-proposals)
           DECISIONS=proposals/review-decisions.json
           test -f "$PROPOSALS"
           test -f "$DECISIONS"
@@ -59,8 +59,7 @@ jobs:
           git config user.name "catalogue-review-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/seed.json data/recordings proposals/applied-*.json \
-            docs/ index.html entries.html gallery.html composers/ works/ review/ \
-            build/catalogue.json || true
+            docs/ build/catalogue.json || true
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
