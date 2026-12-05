@@ -16,15 +16,8 @@ site: score      ## render docs/ (the published site). No network.
 	python3 site/build_site.py
 	python3 site/build_gallery.py
 	python3 site/build_review.py
-	# Legacy GitHub Pages still serves repo root (/); keep mirrors in sync
-	# until the Actions publish workflow (#1) is live and Pages uses docs/.
-	cp docs/entries.html entries.html
-	cp docs/index.html index.html
-	cp docs/gallery.html gallery.html
-	rm -rf composers && cp -R docs/composers composers
-	rm -rf works && cp -R docs/works works
 
-PROPOSALS ?= proposals/proposals-20260809.json
+PROPOSALS ?= $(shell python3 agents/proposals_util.py --latest-proposals)
 DECISIONS ?= proposals/review-decisions.json
 
 review-queue:    ## build human review packs + decisions template from proposals
@@ -58,7 +51,7 @@ plan:            ## count what a harvest round would cost, without making reques
 	python3 agents/harvest.py data/seed.json --contact $(CONTACT) --dry-run --budget 300
 
 clean:
-	rm -rf docs/index.html docs/entries.html docs/composers docs/works composers works build/catalogue.json .cache
+	rm -rf docs/index.html docs/entries.html docs/gallery.html docs/composers docs/works docs/review build/catalogue.json .cache
 
 validate:        ## check contributions/ against the project's own rules
 	python3 agents/validate.py

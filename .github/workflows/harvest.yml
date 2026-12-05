@@ -36,12 +36,15 @@ jobs:
           fi
           echo "CONTACT=$CONTACT" >> "$GITHUB_ENV"
       - name: Harvest
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          BUDGET: ${{ inputs.budget || 300 }}
         run: |
-          ARGS="data/seed.json --contact $CONTACT --budget ${{ inputs.budget || 300 }}"
-          if [ "${{ inputs.dry_run || true }}" = "true" ]; then
-            ARGS="$ARGS --dry-run"
+          ARGS=(data/seed.json --contact "$CONTACT" --budget "$BUDGET")
+          if [ "$DRY_RUN" = "true" ]; then
+            ARGS+=(--dry-run)
           fi
-          python3 agents/harvest.py $ARGS
+          python3 agents/harvest.py "${ARGS[@]}"
       - name: Open pull request
         if: ${{ inputs.dry_run != true }}
         env:

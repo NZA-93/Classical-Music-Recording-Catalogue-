@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT / "agents"))
 
 import identity_board as ib  # noqa: E402
 from harvest import refresh_identity_eligibility  # noqa: E402
+from proposals_util import latest_proposals  # noqa: E402
 import review as rv  # noqa: E402
 import review_queue as rq  # noqa: E402
 
@@ -34,7 +35,7 @@ QUEUE = ROOT / "proposals" / "review-queue.json"
 DECISIONS = ROOT / "proposals" / "review-decisions.json"
 COMMUNITY = ROOT / "data" / "community" / "comments.json"
 SEED = ROOT / "data" / "seed.json"
-PROPOSALS = ROOT / "proposals" / "proposals-20260809.json"
+PROPOSALS = latest_proposals(ROOT / "proposals")
 GAPS_MD = ROOT / "proposals" / "review" / "PAYLOAD_GAPS.md"
 OWNER = "NZA-93"
 REPO = "Classical-Music-Recording-Catalogue-"
@@ -722,9 +723,6 @@ if(find) find.addEventListener('input', applyFilters);
 """
     DOCS.mkdir(parents=True, exist_ok=True)
     (DOCS / "index.html").write_text(body, encoding="utf-8")
-    root_review = ROOT / "review"
-    root_review.mkdir(parents=True, exist_ok=True)
-    (root_review / "index.html").write_text(body, encoding="utf-8")
     print(
         f"docs/review/index.html · {len(ordered)} identity rows · "
         f"{counts.get('needs_review', 0)} needs-review enriched · "

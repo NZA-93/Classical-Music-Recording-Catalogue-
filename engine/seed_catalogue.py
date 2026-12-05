@@ -19,6 +19,8 @@ Every candidate below carries verified=False. Round 1 promotes it or drops it.
 """
 
 import json
+import pathlib
+from copy import deepcopy
 
 # (id, title, catalogue, year, note)
 BACH = [
@@ -947,12 +949,102 @@ def build() -> dict:
     }
 
 
-if __name__ == "__main__":
-    seed = build()
-    with open("data/seed.json", "w", encoding="utf-8") as f:
+def merge_seed(fresh: dict, existing: dict | None) -> dict:
+    """Merge freshly generated seed structure into existing data/seed.json.
+
+    Non-destructive: preserves curated work state (assessed, status, extra keys)
+    and curated/applied candidate data (editions, fact_strip, mbid, verified,
+    image, cover_mbid, identity facts, and refined credits) while adding any new
+    composers, works, or candidates defined in seed_catalogue.py.
+    """
+    if not existing or not isinstance(existing, dict):
+        return fresh
+
+    existing_works = {
+        w["id"]: w for w in existing.get("works") or [] if isinstance(w, dict) and w.get("id")
+    }
+    merged_works = []
+    seen_work_ids: set[str] = set()
+    total_candidates = 0
+
+    for fresh_work in fresh.get("works") or []:
+        wid = fresh_work["id"]
+        seen_work_ids.add(wid)
+        old_work = existing_works.get(wid)
+        if not old_work:
+            merged_works.append(deepcopy(fresh_work))
+            total_candidates += len(fresh_work.get("candidates") or [])
+            continue
+
+        merged_work = deepcopy(fresh_work)
+        for key, value in old_work.items():
+            if key in ("candidates", "assessed", "status"):
+                continue
+            if key not in merged_work:
+                merged_work[key] = deepcopy(value)
+
+        if old_work.get("assessed"):
+            merged_work["assessed"] = deepcopy(old_work["assessed"])
+        if old_work.get("status") and old_work.get("status") != "awaiting sources":
+            merged_work["status"] = old_work["status"]
+
+        old_cands = {
+            c["id"]: c
+            for c in old_work.get("candidates") or []
+            if isinstance(c, dict) and c.get("id")
+        }
+        merged_cands = []
+        seen_cand_ids: set[str] = set()
+        for fresh_cand in fresh_work.get("candidates") or []:
+            cid = fresh_cand["id"]
+            seen_cand_ids.add(cid)
+            old_cand = old_cands.get(cid)
+            if not old_cand:
+                merged_cands.append(deepcopy(fresh_cand))
+                continue
+            cand = deepcopy(old_cand)
+            for key, value in fresh_cand.items():
+                if key not in cand:
+                    cand[key] = deepcopy(value)
+            merged_cands.append(cand)
+
+        for old_cand in old_work.get("candidates") or []:
+            cid = old_cand.get("id") if isinstance(old_cand, dict) else None
+            if cid and cid not in seen_cand_ids:
+                merged_cands.append(deepcopy(old_cand))
+
+        merged_work["candidates"] = merged_cands
+        total_candidates += len(merged_cands)
+        merged_works.append(merged_work)
+
+    for old_work in existing.get("works") or []:
+        wid = old_work.get("id") if isinstance(old_work, dict) else None
+        if wid and wid not in seen_work_ids:
+            merged_works.append(deepcopy(old_work))
+            total_candidates += len(old_work.get("candidates") or [])
+
+    out = deepcopy(fresh)
+    out["works"] = merged_works
+    out["totals"] = {"works": len(merged_works), "candidates": total_candidates}
+    return out
+
+
+def write_seed(path: pathlib.Path = pathlib.Path("data/seed.json")) -> dict:
+    existing = None
+    if path.exists():
+        with open(path, encoding="utf-8") as f:
+            existing = json.load(f)
+    seed = merge_seed(build(), existing)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(seed, f, indent=2, ensure_ascii=False)
+    return seed
+
+
+if __name__ == "__main__":
+    seed = write_seed()
     t = seed["totals"]
     print(f"{len(seed['composers'])} composers · {t['works']} works · {t['candidates']} candidate recordings")
     for c in seed["composers"]:
         print(f"  {c['name']:<28} {c['works']:>2} works")
-    print("\nNo scores seeded. Every work starts `awaiting sources`.")
+    print("\nNo scores seeded. Existing assessed/editions/fact_strip/mbid fields preserved.")

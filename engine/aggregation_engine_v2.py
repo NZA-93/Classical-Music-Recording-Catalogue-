@@ -635,7 +635,8 @@ def load_editorial(root: str = "data") -> Dict[str, dict]:
     for path in sorted(glob.glob(f"{root}/editorial/*.json")):
         if pathlib.Path(path).name.startswith("_"):
             continue
-        doc = json.load(open(path, encoding="utf-8"))
+        with open(path, encoding="utf-8") as fh:
+            doc = json.load(fh)
         for ent in doc.get("entries", []):
             if not (ent.get("author") and ent.get("date") and ent.get("revision")):
                 continue                      # unsigned prose does not publish
@@ -643,15 +644,20 @@ def load_editorial(root: str = "data") -> Dict[str, dict]:
     return out
 
 
-def load_from_data(root: str = "data") -> List[Recording]:
+def load_from_data(root: str = "data") -> list[Recording]:
     """Read data/recordings/**/*.json plus their statements. Facts only; the
     assessment layer is whatever data/statements holds, and nothing else."""
     import glob
-    out: List[Recording] = []
+    out: list[Recording] = []
     for path in sorted(glob.glob(f"{root}/recordings/*/*.json")):
-        doc = json.load(open(path, encoding="utf-8"))
-        sp = path.replace("/recordings/", "/statements/")
-        raw = json.load(open(sp, encoding="utf-8")) if pathlib.Path(sp).exists() else []
+        with open(path, encoding="utf-8") as fh:
+            doc = json.load(fh)
+        sp = pathlib.Path(path.replace("/recordings/", "/statements/"))
+        if sp.exists():
+            with open(sp, encoding="utf-8") as fh:
+                raw = json.load(fh)
+        else:
+            raw = []
 
         for rec in doc["recordings"]:
             stmts = []

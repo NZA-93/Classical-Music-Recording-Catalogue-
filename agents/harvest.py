@@ -36,6 +36,7 @@ import json
 import pathlib
 import re
 import socket
+import sys
 import time
 import unicodedata
 import urllib.error
@@ -1266,7 +1267,15 @@ IDENTITY_LOCK_KEYS = (
     "auto_accept_eligible", "needs_human_review", "uncertain",
     "review_flags", "mb_url", "query", "seed", "alternatives",
 )
-DEFAULT_PROPOSALS = pathlib.Path("proposals") / "proposals-20260809.json"
+_AGENTS_DIR = pathlib.Path(__file__).resolve().parent
+if str(_AGENTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_AGENTS_DIR))
+from proposals_util import latest_proposals  # noqa: E402
+
+
+def default_proposals_path() -> pathlib.Path:
+    """Resolve the newest proposals-YYYYMMDD.json under OUT."""
+    return latest_proposals(OUT)
 
 
 def payload_needs_fact_lookup(payload: dict) -> bool:
@@ -1950,7 +1959,7 @@ def main() -> int:
     )
     ap.add_argument(
         "--proposals", type=pathlib.Path, default=None,
-        help="Proposals file to enrich (default: proposals/proposals-20260809.json)",
+        help="Proposals file to enrich (default: latest proposals/proposals-YYYYMMDD.json)",
     )
     args = ap.parse_args()
 
@@ -1967,7 +1976,7 @@ def main() -> int:
     planned: dict[str, int] = {}
 
     if args.enrich_identity:
-        prop_path = args.proposals or DEFAULT_PROPOSALS
+        prop_path = args.proposals or default_proposals_path()
         if not prop_path.exists():
             ap.error(f"proposals file not found: {prop_path}")
         raw = json.loads(prop_path.read_text("utf-8"))

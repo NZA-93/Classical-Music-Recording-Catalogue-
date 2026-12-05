@@ -173,11 +173,6 @@ def main() -> None:
     )
     write(DOCS / "entries.html", entries)
 
-    root_works = ROOT / "works"
-    if root_works.exists():
-        shutil.rmtree(root_works)
-    shutil.copytree(docs_works, root_works)
-
 
 if __name__ == "__main__":
     main()
