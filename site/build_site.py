@@ -494,11 +494,6 @@ def main() -> None:
             "utf-8",
         )
 
-    root_comp = ROOT / "composers"
-    if root_comp.exists():
-        shutil.rmtree(root_comp)
-    shutil.copytree(COMP_DIR, root_comp)
-
     print(
         f"docs/index.html · {n_composers} composer pages in docs/composers/ · "
         f"{n_works} works · {n_done} assessed"
