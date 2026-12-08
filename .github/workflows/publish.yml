@@ -28,7 +28,7 @@ jobs:
       - name: Validate
         run: python3 agents/validate.py
       - name: Build site
-        run: make all
+        run: make site
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

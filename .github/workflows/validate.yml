@@ -1,4 +1,5 @@
-# Gate every pull request: tests, validation, and site build (no network).
+# Gate every pull request: tests, contribution validation, site build.
+# Publishing never depends on the network beyond the checkout.
 name: validate
 
 on:
@@ -14,12 +15,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
       - name: Tests
         run: python3 -m unittest discover -s tests -q
-      - name: Validate catalogue and editorial
+      - name: Validate contributions and editorial
         run: python3 agents/validate.py
       - name: Build site
-        run: make all
+        run: make site
