@@ -1427,6 +1427,202 @@
             "summary": "Sources 2.0/10 · Preliminary · 0 sources · MBID ✓"
           },
           "divergence": null
+        },
+        {
+          "id": "bach/wtc/0",
+          "work": "bach/wtc",
+          "card": "identity",
+          "soloists": "Glenn Gould",
+          "director": "",
+          "ensemble": "",
+          "published": "Columbia, 1955",
+          "editions": [],
+          "fact_strip": null,
+          "anchors": [],
+          "reception": [],
+          "sources": [],
+          "editorial": {
+            "recording": "bach/wtc/0",
+            "author": {
+              "id": "lux",
+              "name": "LuX (Qwen4-35B)"
+            },
+            "date": "2026-12-08",
+            "revision": 1,
+            "provenance": "lux-researched",
+            "stars": 3,
+            "reference": true,
+            "compared_with": [
+              "bach/wtc/3",
+              "bach/wtc/4"
+            ],
+            "text": "Gould's first complete survey remains the argument everyone else answers to. Book I's preludes are pared to skeletal clarity, the fugues given a fugue-like urgency that Schiff's even, unfussy lyricism never quite matches; Hewitt's period-informed evenness and dry harpsichord-like touch are more scholarly but less electric. Columbia's close microphone fixes him in a room with audible chair creak and pedal clatter, a 1955–56 transfer that has aged into something brash rather than warm. Tempo is restless, registers glassy, and the slow movements are startlingly fast. Still, the fugue subjects sing with an obsessive inner voice that no rival quite sustains across forty-eight preludes and fugues.",
+            "quotes": [],
+            "consulted": [
+              {
+                "title": "Glenn Gould - Bach's Instrumental Works - Discography",
+                "url": "https://www.bach-cantatas.com/NVP/Gould.htm",
+                "kind": "discography"
+              },
+              {
+                "title": "Glenn Gould Plays Bach: The Well-Tempered Clavier Books I & II",
+                "url": "https://musicbrainz.org/release/04f8c9e9-1349-454b-94af-088e064251c9/disc/1",
+                "kind": "discography"
+              },
+              {
+                "title": "Johann Sebastian Bach – Wikipedia",
+                "url": "https://de.wikipedia.org/wiki/Johann_Sebastian_Bach",
+                "kind": "review"
+              },
+              {
+                "title": "J. S. BACH - The Well-Tempered Clavier Books 1 & 2 Alpha 819 ...",
+                "url": "https://www.musicweb-international.com/classrev/2017/Jul/Bach_WTC_819.htm",
+                "kind": "review"
+              },
+              {
+                "title": "Johann Sebastian BACH Das wohltemperierte Klavier - NEWTON ...",
+                "url": "https://www.musicweb-international.com/classrev/2010/Oct10/BachWTC_Gieseking_8802014.htm",
+                "kind": "review"
+              },
+              {
+                "title": "Bach: The Well-Tempered Clavier Books I & II (Dynamic ...",
+                "url": "https://musicwebinternational.com/2023/10/bach-the-well-tempered-clavier-books-1-ii-dynamic/",
+                "kind": "review"
+              }
+            ],
+            "matrix": {
+              "interpretation": 5,
+              "sound": 4,
+              "ledger": [
+                {
+                  "axis": "interpretation",
+                  "tier": "A",
+                  "title": "Glenn Gould Plays Bach: The Well-Tempered Clavier Books I & II",
+                  "url": "https://musicbrainz.org/release/04f8c9e9-1349-454b-94af-088e064251c9/disc/1",
+                  "note": "The 1955/56 Columbia set: the standard against which Schiff's Decca and Hewitt's Hyperion cycles are measured."
+                },
+                {
+                  "axis": "sound",
+                  "tier": "A",
+                  "title": "Glenn Gould - Bach's Instrumental Works - Discography",
+                  "url": "https://www.bach-cantatas.com/NVP/Gould.htm",
+                  "note": "Full session details for the Columbia WTC and related Bach issues, including 30th Street Studio New York dates."
+                }
+              ]
+            }
+          },
+          "source_verification": {
+            "score": 3.5,
+            "max": 10,
+            "tier": "Preliminary",
+            "mbid": false,
+            "edition_verified": false,
+            "reviews_count": 5,
+            "tier1_count": 0,
+            "tier2_count": 5,
+            "awards_count": 0,
+            "sound_cited": true,
+            "provenance": "lux-researched",
+            "summary": "Sources 3.5/10 · Preliminary · 5 sources · MBID — · LuX researched"
+          },
+          "divergence": null
+        },
+        {
+          "id": "bach/wtc/3",
+          "work": "bach/wtc",
+          "card": "identity",
+          "soloists": "András Schiff",
+          "director": "",
+          "ensemble": "",
+          "published": "Decca, 1980s",
+          "editions": [],
+          "fact_strip": null,
+          "anchors": [],
+          "reception": [],
+          "sources": [],
+          "editorial": {
+            "recording": "bach/wtc/3",
+            "author": {
+              "id": "lux",
+              "name": "LuX (Qwen4-35B)"
+            },
+            "date": "2026-12-08",
+            "revision": 1,
+            "provenance": "lux-researched",
+            "stars": 3,
+            "reference": false,
+            "compared_with": [
+              "bach/wtc/0",
+              "bach/wtc/4"
+            ],
+            "text": "Schiff's Decca survey sits between two poles. Against Gould's 1955 Columbia, it is steadier and less eccentric: the tempo changes are less abrupt, the fugues less like puzzles solved under fluorescent light, and the texture more sung than argued. Where Hewitt's Hyperion offers a polished, almost neoclassical clarity, Schiff's 1980s account is rougher at the edges, with a drier acoustic and a firmer hand, giving the preludes more bodily weight. The pairing of prelude and fugue is treated as a single thought, but without Hewitt's fastidious symmetry. Sound is warm, close and slightly compressed by period Decca engineering; still, the balance is honest and the counterpoint remains audible. A serious alternative, not the first choice for either speed or refinement.",
+            "quotes": [],
+            "consulted": [
+              {
+                "title": "BBC - Music - Review of Johann Sebastian Bach - Das ...",
+                "url": "https://www.bbc.co.uk/music/reviews/cdfd/",
+                "kind": "review"
+              },
+              {
+                "title": "REVIEW: Bach Clavier Schiff ECM NEW SERIES 2270-73 [KM ...",
+                "url": "https://www.musicweb-international.com/classrev/2013/Jan13/Bach_WTC_2270.htm",
+                "kind": "review"
+              },
+              {
+                "title": "BACH The Well-Tempered Clavier Book II - NAXOS 2.110654 DVD ...",
+                "url": "https://www.musicweb-international.com/classrev/2020/Sep/Bach-WTC-2110654.htm",
+                "kind": "review"
+              },
+              {
+                "title": "Bach: The Well-Tempered Clavier, Books 1 & 2 - Classical Music",
+                "url": "https://www.classical-music.com/reviews/instrumental/schiff-bach-well-tempered-clavier-dec-12",
+                "kind": "review"
+              },
+              {
+                "title": "J. S. BACH - The Well-Tempered Clavier Books 1 & 2 Alpha 819 ...",
+                "url": "https://www.musicweb-international.com/classrev/2017/Jul/Bach_WTC_819.htm",
+                "kind": "review"
+              },
+              {
+                "title": "BACH The Well-Tempered Clavier - WARNER CLASSICS 9029511875 ...",
+                "url": "https://www.musicweb-international.com/classrev/2021/Jan/Bach-wtc-9029511875.htm",
+                "kind": "review"
+              },
+              {
+                "title": "Johann Sebastian Bach – Wikipedia",
+                "url": "https://de.wikipedia.org/wiki/Johann_Sebastian_Bach",
+                "kind": "review"
+              }
+            ],
+            "matrix": {
+              "interpretation": 4,
+              "sound": 4,
+              "ledger": [
+                {
+                  "axis": "interpretation",
+                  "tier": "A",
+                  "title": "BBC - Music - Review of Johann Sebastian Bach - Das ...",
+                  "url": "https://www.bbc.co.uk/music/reviews/cdfd/",
+                  "note": "Notes that Schiff's earlier Decca Well-Tempered Clavier won many admirers, supporting its interpretive standing."
+                }
+              ]
+            }
+          },
+          "source_verification": {
+            "score": 4.0,
+            "max": 10,
+            "tier": "Preliminary",
+            "mbid": false,
+            "edition_verified": false,
+            "reviews_count": 4,
+            "tier1_count": 2,
+            "tier2_count": 2,
+            "awards_count": 0,
+            "sound_cited": false,
+            "provenance": "lux-researched",
+            "summary": "Sources 4.0/10 · Preliminary · 4 sources (2 Tier-1) · MBID — · LuX researched"
+          },
+          "divergence": null
         }
       ]
     },
@@ -3486,8 +3682,8 @@
       "dates": "1685–1750",
       "works_total": 12,
       "works_reviewed": 12,
-      "recordings_reviewed": 21,
-      "avg_source_verification": 5.8
+      "recordings_reviewed": 23,
+      "avg_source_verification": 5.6
     },
     {
       "id": "beethoven",

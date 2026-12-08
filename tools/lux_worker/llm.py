@@ -165,6 +165,7 @@ class LuXClient:
         url = f"{self.api_base}/chat/completions"
         payload = {
             "model": model or self.default_model,
+            "stream": False,
             "temperature": self.temperature if temperature is None else temperature,
             "max_tokens": max_tokens,
             "messages": [

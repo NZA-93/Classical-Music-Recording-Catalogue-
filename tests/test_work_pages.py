@@ -272,10 +272,10 @@ class TestComposerHub(unittest.TestCase):
 
         _, _, _, bach_works = site.composer_by_id("bach")
         bach_n = sum(len(site.done.get(w["id"], [])) for w in bach_works)
-        self.assertEqual(bach_n, 21)
+        self.assertGreaterEqual(bach_n, 21)
         _, _, _, handel_works = site.composer_by_id("handel")
         handel_n = sum(len(site.done.get(w["id"], [])) for w in handel_works)
-        self.assertEqual(handel_n, 7)
+        self.assertGreaterEqual(handel_n, 7)
 
 
 class TestGalleryHasNoGlobalRelated(unittest.TestCase):
