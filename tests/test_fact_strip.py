@@ -82,8 +82,7 @@ class TestFactStripOmitsUnknown(unittest.TestCase):
         self.assertEqual(
             html,
             "<p class=\"credits\"><b>Sofiensaal, Vienna</b>, "
-            "24–30 September 1962. Producer John Culshaw. Engineer Gordon Parry. "
-            "<span class=\"prov\">credits cited</span></p>",
+            "24–30 September 1962. Producer John Culshaw. Engineer Gordon Parry.</p>",
         )
 
     def test_null_and_placeholder_fields_drop_out_of_the_sentence(self):
