@@ -126,11 +126,19 @@
   .scorebox .plain{font-family:"Newsreader",Georgia,serif;font-size:1rem;font-weight:500;
     color:var(--ink);line-height:1.3}
   .standing{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .75rem;
-    margin:0 0 1.15rem;max-width:28rem}
+    margin:0 0 .65rem;max-width:28rem}
   .standing .k{font-family:"IBM Plex Mono",monospace;font-size:.62rem;font-weight:600;
     letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
   .standing .plain{font-family:"Newsreader",Georgia,serif;font-size:1rem;font-weight:500;color:var(--ink)}
   .standing .stars{font-size:1.15rem;letter-spacing:.14em}
+  .src-verify{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .65rem;
+    margin:0 0 1.15rem;font-family:"IBM Plex Mono",monospace;font-size:.64rem;
+    font-weight:500;color:var(--ink-soft)}
+  .sv-tier{padding:.14rem .42rem;border:1px solid currentColor;font-size:.56rem;
+    font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+  .sv-tier.verified{color:var(--verdigris)}
+  .sv-tier.grounded{color:var(--ink)}
+  .sv-tier.preliminary{color:var(--ink-soft);border-style:dashed}
   .scorebox .sub{font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:500;
     color:var(--ink-soft);letter-spacing:.03em}
   .scorebox .stars{font-size:1.15rem;letter-spacing:.14em;line-height:1;color:var(--ink)}
@@ -373,7 +381,7 @@
 </div>
 
 <script>
-const CATALOGUE = {"algorithm_version": "2.0", "built": "2026-09-27", "works": [{"id": "bach/violin_concertos", "composer_id": "bach", "composer": "Johann Sebastian Bach", "dates": "1685–1750", "title": "Violin Concertos", "cat": "BWV 1041–1043 · c. 1730", "standfirst": "Including the Double Concerto, a repertory staple in every style.", "recordings": [{"id": "bach/violin_concertos/4", "work": "bach/violin_concertos", "card": "identity", "soloists": "Rachel Podger", "director": "", "ensemble": "Brecon Baroque", "published": "Channel Classics, 2009", "editions": [{"id": "4_preferred", "label": "Channel Classics", "year": "2010", "catno": "CCS SA 30910", "format": "Hybrid SACD", "mbid": "aedde372-197e-49bd-bc9f-4d036e592a27", "verified": true}], "fact_strip": {"soloists": "Rachel Podger", "ensemble": "Brecon Baroque", "label": "Channel Classics", "year": 2010, "published": "2010", "venue": "St John the Evangelist, Upper Norwood, London", "sessions": "May 2010", "format": "Hybrid SACD", "catno": "CCS SA 30910", "producer": "Jonathan Freeman-Attwood", "engineer": "C. Jared Sacks", "contents_note": "BWV 1041, 1042, 1056R, 1055R — not BWV 1043"}, "anchors": [], "reception": [], "sources": [], "editorial": {"recording": "bach/violin_concertos/4", "author": {"id": "cmrc", "name": "Classical Music Recording Critic"}, "date": "2026-09-08", "revision": 4, "stars": 3, "reference": true, "compared_with": [], "text": "Podger and Brecon Baroque treat the violin concertos as chamber music — one to a part, directed from the violin. The ear hears lithe, polished playing and a sweet Andante in BWV 1041; the harpsichord-derived reconstructions fill a programme where only two solo concertos survive. This is chamber HIP Bach, not a phantom complete triad of 1041–1043. For that approach, this is the Référence.", "quotes": [], "consulted": [{"title": "Bach Cantatas Website — Rachel Podger O-4", "url": "https://www.bach-cantatas.com/NVP/Podger-R.htm", "kind": "discography"}, {"title": "Channel Classics booklet PDF (via BCW)", "url": "https://www.bach-cantatas.com/Pic-NonVocal-BIG/Podger-R-O04c[Channel-SACD-booklet", "kind": "discography"}, {"title": "MusicBrainz release — Violin Concertos (CCS SA 30910)", "url": "https://musicbrainz.org/release/aedde372-197e-49bd-bc9f-4d036e592a27", "kind": "discography"}, {"title": "Presto Music — CCSSA30910", "url": "https://www.prestomusic.com/classical/products/7988378--js-bach-violin-concertos", "kind": "discography"}, {"title": "Presto — Recording of the Week (Chris O’Reilly)", "url": "https://www.prestomusic.com/classical/articles/189--recording-of-the-week-bachs-violin-concertos-from-rachel-podger-and-brecon-baroque", "kind": "discography"}, {"title": "AllMusic — Bach: Violin Concertos (Podger / Brecon Baroque)", "url": "https://www.allmusic.com/album/bach-violin-concertos-mw0002059032", "kind": "reference"}, {"title": "BBC Music — review of Podger / Brecon Baroque Violin Concertos", "url": "https://www.bbc.co.uk/music/reviews/gqj9/", "kind": "review"}, {"title": "BBC Radio 3 Record Review — BaL BWV 1041 (4 Nov 2023)", "url": "https://www.bbc.co.uk/programmes/m001ryw1", "kind": "review"}], "matrix": {"interpretation": 5, "sound": 4, "ledger": [{"axis": "interpretation", "tier": "A", "title": "BBC Music — review of Podger / Brecon Baroque Violin Concertos", "url": "https://www.bbc.co.uk/music/reviews/gqj9/", "note": "One-to-a-part chamber Bach; BaL-level case for BWV 1041 on this disc."}, {"axis": "sound", "tier": "A", "title": "MusicBrainz release — Violin Concertos (CCS SA 30910)", "url": "https://musicbrainz.org/release/aedde372-197e-49bd-bc9f-4d036e592a27", "note": "Channel hybrid SACD — lithe, polished, quiet enough for the approach."}]}}, "divergence": null, "on_this_disc": []}]}], "barcode_index": {}};
+const CATALOGUE = {"schema_version": "3.0", "built": "2026-12-08", "works": [{"id": "bach/violin_concertos", "composer_id": "bach", "composer": "Johann Sebastian Bach", "dates": "1685–1750", "title": "Violin Concertos", "cat": "BWV 1041–1043 · c. 1730", "standfirst": "Including the Double Concerto, a repertory staple in every style.", "recordings": [{"id": "bach/violin_concertos/4", "work": "bach/violin_concertos", "card": "identity", "soloists": "Rachel Podger", "director": "", "ensemble": "Brecon Baroque", "published": "Channel Classics, 2009", "editions": [{"id": "4_preferred", "label": "Channel Classics", "year": "2010", "format": "Hybrid SACD", "mbid": "aedde372-197e-49bd-bc9f-4d036e592a27", "verified": true, "catno": "CCS SA 30910"}], "fact_strip": {"soloists": "Rachel Podger", "ensemble": "Brecon Baroque", "label": "Channel Classics", "year": 2010, "published": "2010", "venue": "St John the Evangelist, Upper Norwood, London", "sessions": "May 2010", "format": "Hybrid SACD", "catno": "CCS SA 30910", "producer": "Jonathan Freeman-Attwood", "engineer": "C. Jared Sacks", "contents_note": "BWV 1041, 1042, 1056R, 1055R — not BWV 1043"}, "anchors": [], "reception": [], "sources": [], "editorial": {"recording": "bach/violin_concertos/4", "author": {"id": "cmrc", "name": "Classical Music Recording Critic"}, "date": "2026-09-08", "revision": 4, "stars": 3, "reference": true, "compared_with": [], "text": "Podger and Brecon Baroque treat the violin concertos as chamber music — one to a part, directed from the violin. The ear hears lithe, polished playing and a sweet Andante in BWV 1041; the harpsichord-derived reconstructions fill a programme where only two solo concertos survive. This is chamber HIP Bach, not a phantom complete triad of 1041–1043. For that approach, this is the Référence.", "quotes": [], "consulted": [{"title": "Bach Cantatas Website — Rachel Podger O-4", "url": "https://www.bach-cantatas.com/NVP/Podger-R.htm", "kind": "discography"}, {"title": "Channel Classics booklet PDF (via BCW)", "url": "https://www.bach-cantatas.com/Pic-NonVocal-BIG/Podger-R-O04c[Channel-SACD-booklet", "kind": "discography"}, {"title": "MusicBrainz release — Violin Concertos (CCS SA 30910)", "url": "https://musicbrainz.org/release/aedde372-197e-49bd-bc9f-4d036e592a27", "kind": "discography"}, {"title": "Presto Music — CCSSA30910", "url": "https://www.prestomusic.com/classical/products/7988378--js-bach-violin-concertos", "kind": "discography"}, {"title": "Presto — Recording of the Week (Chris O’Reilly)", "url": "https://www.prestomusic.com/classical/articles/189--recording-of-the-week-bachs-violin-concertos-from-rachel-podger-and-brecon-baroque", "kind": "discography"}, {"title": "AllMusic — Bach: Violin Concertos (Podger / Brecon Baroque)", "url": "https://www.allmusic.com/album/bach-violin-concertos-mw0002059032", "kind": "reference"}, {"title": "BBC Music — review of Podger / Brecon Baroque Violin Concertos", "url": "https://www.bbc.co.uk/music/reviews/gqj9/", "kind": "review"}, {"title": "BBC Radio 3 Record Review — BaL BWV 1041 (4 Nov 2023)", "url": "https://www.bbc.co.uk/programmes/m001ryw1", "kind": "review"}], "matrix": {"interpretation": 5, "sound": 4, "ledger": [{"axis": "interpretation", "tier": "A", "title": "BBC Music — review of Podger / Brecon Baroque Violin Concertos", "url": "https://www.bbc.co.uk/music/reviews/gqj9/", "note": "One-to-a-part chamber Bach; BaL-level case for BWV 1041 on this disc."}, {"axis": "sound", "tier": "A", "title": "MusicBrainz release — Violin Concertos (CCS SA 30910)", "url": "https://musicbrainz.org/release/aedde372-197e-49bd-bc9f-4d036e592a27", "note": "Channel hybrid SACD — lithe, polished, quiet enough for the approach."}]}, "provenance": "human-reviewed"}, "source_verification": {"score": 7.5, "max": 10, "tier": "Grounded", "mbid": true, "edition_verified": true, "reviews_count": 5, "tier1_count": 1, "tier2_count": 4, "awards_count": 0, "sound_cited": true, "provenance": "human-reviewed", "summary": "Sources 7.5/10 · Grounded · 5 sources (1 Tier-1) · MBID ✓ · Human reviewed"}, "divergence": null, "on_this_disc": []}]}], "barcode_index": {}};
 const WORK_INDEX = [];
 const BASE = "../";
 
@@ -795,9 +803,18 @@ function factStrip(r){
   return `<p class="credits fact-strip">${rows.join(" ")}</p>`;
 }
 
+function sourceVerifyBar(r){
+  const sv=r&&r.source_verification;
+  if(!sv||typeof sv!=="object") return "";
+  const tier=String(sv.tier||"Preliminary");
+  const cls=tier.toLowerCase();
+  return `<div class="src-verify" role="note" aria-label="Source verification">`+
+    `<span class="sv-tier ${esc(cls)}">${esc(tier)}</span>`+
+    `<span>${esc(sv.summary||"")}</span></div>`;
+}
+
 function identityLine(r){
-  /* Performers and label as seeded. Aggregate furniture stays off this card.
-     A Critic-signed entry (ADR-002) renders when present. */
+  /* Performers and label as seeded. Guide des disques entry and Source Verification render when present. */
   const who=[r.soloists,r.director,r.ensemble].filter(Boolean).map(esc).join(" — ");
   return `<article class="entry identity" id="${esc(r.id)}">
     ${plate(r)}
@@ -805,6 +822,7 @@ function identityLine(r){
       <p class="head-line">${who||esc(r.id)} <span class="pub">(${esc(r.published)})</span></p>
       ${factStrip(r)}
       <div class="standing" role="group" aria-label="Standing"><span class="k">Standing</span>${standingMarks(r)}</div>
+      ${sourceVerifyBar(r)}
       ${r.editorial?signed(r):""}
     </div>
   </article>`;
@@ -941,8 +959,9 @@ document.getElementById("works").innerHTML = pageWorks.length
   ? pageWorks.map(workSection).join("")
   : (WORK_INDEX.length ? renderWorkDirectory(WORK_INDEX) : "");
 
+const catVer = CATALOGUE.schema_version || CATALOGUE.algorithm_version || "3.0";
 document.getElementById("buildline").textContent =
-  `ALGORITHM V${CATALOGUE.algorithm_version} · BUILT ${CATALOGUE.built} · ${Object.keys(CATALOGUE.barcode_index||{}).length} BARCODES INDEXED · NO TRACKERS, NO AFFILIATE LINKS`;
+  `CATALOGUE V${catVer} · BUILT ${CATALOGUE.built} · ${Object.keys(CATALOGUE.barcode_index||{}).length} BARCODES INDEXED · NO TRACKERS, NO AFFILIATE LINKS`;
 
 /* ---- find by name: only what this page actually carries ---- */
 const FIND_INDEX=[];

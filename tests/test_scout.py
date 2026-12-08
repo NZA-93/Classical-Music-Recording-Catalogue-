@@ -237,7 +237,7 @@ class TestScoutNotInEditorialOrEngine(unittest.TestCase):
         self.assertNotIn("Abbado", blob)
 
     def test_engine_source_does_not_read_scout(self):
-        src = (ROOT / "engine/aggregation_engine_v2.py").read_text(encoding="utf-8")
+        src = (ROOT / "engine/build_catalogue.py").read_text(encoding="utf-8")
         self.assertNotIn("data/scout", src)
         self.assertNotIn("/scout/", src)
 

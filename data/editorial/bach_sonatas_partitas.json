@@ -3,12 +3,17 @@
   "entries": [
     {
       "recording": "bach/sonatas_partitas/0",
-      "author": {"id": "cmrc", "name": "Classical Music Recording Critic"},
+      "author": {
+        "id": "cmrc",
+        "name": "Classical Music Recording Critic"
+      },
       "date": "2026-09-08",
       "revision": 4,
       "stars": 3,
       "reference": false,
-      "compared_with": ["bach/sonatas_partitas/1"],
+      "compared_with": [
+        "bach/sonatas_partitas/1"
+      ],
       "text": "Milstein’s stereo remake of the complete sonatas and partitas is late modern-instrument Bach: polished, dance-aware, closer to the manuscript than his earlier Capitol mono cycle. Against Podger’s baroque-violin set it is the other side of the argument — the great modern statement rather than gut and implied polyphony. Not the Référence on this shelf — that goes to the HIP first choice.",
       "quotes": [],
       "consulted": [
@@ -72,16 +77,22 @@
             "note": "1973–74 DG stereo — clean Conway Hall capture for its generation."
           }
         ]
-      }
+      },
+      "provenance": "human-reviewed"
     },
     {
       "recording": "bach/sonatas_partitas/1",
-      "author": {"id": "cmrc", "name": "Classical Music Recording Critic"},
+      "author": {
+        "id": "cmrc",
+        "name": "Classical Music Recording Critic"
+      },
       "date": "2026-09-08",
       "revision": 4,
       "stars": 3,
       "reference": true,
-      "compared_with": ["bach/sonatas_partitas/0"],
+      "compared_with": [
+        "bach/sonatas_partitas/0"
+      ],
       "text": "Podger’s complete gut-strung cycle hears Bach’s counterpoint and implied polyphony on a baroque violin. Against Milstein’s DG remake it is the other stance: HIP clarity while modern staples still owned the shop. The Chaconne accumulates; ornamentation stays alive without fuss. Référence for the complete solo cycle on period violin.",
       "quotes": [],
       "consulted": [
@@ -145,7 +156,8 @@
             "note": "Channel Deventer sessions — natural church space, excellent for baroque violin."
           }
         ]
-      }
+      },
+      "provenance": "human-reviewed"
     }
   ]
 }

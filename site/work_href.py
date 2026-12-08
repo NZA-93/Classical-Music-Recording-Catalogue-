@@ -14,9 +14,8 @@ the same composer live on the hub, not on the work page.
 
 from __future__ import annotations
 
-# Historical ids in catalogue.json vs seed.json.
-ALIAS = {"bach_brandenburg": "bach/brandenburg", "puccini_tosca": "puccini/tosca"}
-REV_ALIAS = {v: k for k, v in ALIAS.items()}
+ALIAS: dict[str, str] = {}
+REV_ALIAS: dict[str, str] = {}
 
 
 def work_anchor(work_id: str) -> str:

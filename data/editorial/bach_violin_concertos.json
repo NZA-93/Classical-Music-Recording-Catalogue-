@@ -3,7 +3,10 @@
   "entries": [
     {
       "recording": "bach/violin_concertos/4",
-      "author": {"id": "cmrc", "name": "Classical Music Recording Critic"},
+      "author": {
+        "id": "cmrc",
+        "name": "Classical Music Recording Critic"
+      },
       "date": "2026-09-08",
       "revision": 4,
       "stars": 3,
@@ -72,7 +75,8 @@
             "note": "Channel hybrid SACD — lithe, polished, quiet enough for the approach."
           }
         ]
-      }
+      },
+      "provenance": "human-reviewed"
     }
   ]
 }

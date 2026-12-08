@@ -53,7 +53,11 @@ def seal_catalogue(cat: dict, work: dict) -> dict:
     for bc, hit in (cat.get("barcode_index") or {}).items():
         if not isinstance(hit, dict):
             continue
-        if hit.get("recording") in rec_ids or hit.get("edition") in ed_ids:
+        rec_id = hit.get("recording")
+        if rec_id:
+            if rec_id in rec_ids:
+                idx[bc] = hit
+        elif hit.get("edition") in ed_ids:
             idx[bc] = hit
     drop = ("works", "barcode_index", "composers")
     out = {k: v for k, v in cat.items() if k not in drop}
@@ -172,11 +176,6 @@ def main() -> None:
         crumb="",
     )
     write(DOCS / "entries.html", entries)
-
-    root_works = ROOT / "works"
-    if root_works.exists():
-        shutil.rmtree(root_works)
-    shutil.copytree(docs_works, root_works)
 
 
 if __name__ == "__main__":

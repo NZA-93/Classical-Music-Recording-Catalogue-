@@ -356,13 +356,17 @@ class TestLiveCriticMatrix(unittest.TestCase):
                 self.assertEqual(mx["sound"], LIVE_MATRIX[rid]["sound"], rid)
                 self.assertNotIn("overall", mx)
             elif ed is None:
-                # Bach batch 1 is identity only. Scores come later.
+                # Identity-only cards (Bach batch 1, Tosca, Shostakovich 5).
                 self.assertIn(rid, {
                     "bach/wtc/1",
                     "bach/harpsichord_concertos/0",
                     "bach/harpsichord_concertos/2",
                     "bach/suites/0",
                     "bach/suites/1",
+                    "puccini/tosca/0",
+                    "puccini/tosca/1",
+                    "shostakovich/sym5/0",
+                    "shostakovich/sym5/6",
                 }, rid)
             else:
                 self.assertNotIn("matrix", ed, rid)
@@ -711,12 +715,12 @@ class TestMatrixCardRender(unittest.TestCase):
         )
 
     def test_engine_assessed_without_critic_matrix_stays_unscored(self):
-        """Puccini and Shostakovich are assessed by the aggregate. No cell is invented."""
+        """Puccini and Shostakovich have no signed editorial matrix yet."""
         cat = json.loads((ROOT / "build" / "catalogue.json").read_text(encoding="utf-8"))
-        tosca = next(w for w in cat["works"] if w["id"] == "puccini_tosca")
+        tosca = next(w for w in cat["works"] if w["id"] == "puccini/tosca")
         shos = next(w for w in cat["works"] if w["id"] == "shostakovich/sym5")
         self.assertEqual(len(tosca["recordings"]), 2)
-        self.assertEqual(len(shos["recordings"]), 3)
+        self.assertEqual(len(shos["recordings"]), 2)
         for rec in tosca["recordings"] + shos["recordings"]:
             self.assertTrue(rec.get("editorial") in (None, {}))
             self.assertNotIn("matrix", rec.get("editorial") or {})
@@ -797,7 +801,7 @@ class TestReferenceBadgeIsSignedOnly(unittest.TestCase):
         self.assertLess(signed.index("if(!e)"), signed.index("Référence"))
         gallery = (ROOT / "site/build_gallery.py").read_text(encoding="utf-8")
         self.assertIn("function signedEntry(r)", gallery)
-        self.assertIn("r.reference && signedEntry(r)", gallery)
+        self.assertIn("const isRef = !!(e && e.reference);", gallery)
         self.assertIn("!signedEntry(r)", gallery)
         self.assertIn('<span class="plain">No signed entry</span>', gallery)
         self.assertNotIn("r.reference?'<span class=\"ref\">", gallery)
@@ -810,7 +814,7 @@ class TestReferenceBadgeIsSignedOnly(unittest.TestCase):
         raw = json.loads((ROOT / "build/catalogue.json").read_text(encoding="utf-8"))
         works = ident.merge_identity_works(raw, seed)["works"]
         recordings = [rec for work in works for rec in work.get("recordings") or []]
-        self.assertEqual(len(recordings), 33)
+        self.assertEqual(len(recordings), 32)
         unsigned = []
         signed_reference = []
         for rec in recordings:
@@ -840,24 +844,21 @@ class TestReferenceBadgeIsSignedOnly(unittest.TestCase):
                     card,
                     rec["id"],
                 )
-        self.assertIn("puccini_tosca_desabata", unsigned)
+        self.assertIn("puccini/tosca/0", unsigned)
         self.assertGreaterEqual(len(signed_reference), 1)
-        callas = next(r for r in recordings if r["id"] == "puccini_tosca_desabata")
-        self.assertTrue(callas["reference"])
+        callas = next(r for r in recordings if r["id"] == "puccini/tosca/0")
         self.assertIsNone(callas.get("editorial"))
         callas_card = _rendered_card(callas)
-        self.assertIn("Not yet scored", callas_card)
         self.assertNotIn("Référence", callas_card)
         self.assertNotIn("not a référence", callas_card)
         pinnock = next(r for r in recordings if r["id"] == "bach/brandenburg/0")
         self.assertTrue(_signed_editorial(pinnock)["reference"])
         self.assertIn("Référence", _rendered_card(pinnock))
         for rid in (
-            "puccini_tosca_desabata",
-            "puccini_tosca_karajan",
-            "shostakovich_sym5_mravinsky",
-            "shostakovich_sym5_nelsons",
-            "shostakovich_sym5_noseda",
+            "puccini/tosca/0",
+            "puccini/tosca/1",
+            "shostakovich/sym5/0",
+            "shostakovich/sym5/6",
         ):
             self.assertIn(rid, unsigned)
         for rid in (
@@ -870,7 +871,7 @@ class TestReferenceBadgeIsSignedOnly(unittest.TestCase):
             self.assertIn(rid, unsigned, rid)
 
     def test_gallery_standing_says_no_signed_entry(self):
-        """Gallery rows are the engine catalogue. None of them carry a signed entry."""
+        """Gallery Standing helper shows No signed entry for unsigned discs and signed marks otherwise."""
         raw = json.loads((ROOT / "build/catalogue.json").read_text(encoding="utf-8"))
         recordings = [rec for work in raw["works"] for rec in work.get("recordings") or []]
         self.assertGreaterEqual(len(recordings), 1)
@@ -883,26 +884,23 @@ class TestReferenceBadgeIsSignedOnly(unittest.TestCase):
         self.assertNotIn("not a référence", stand)
         self.assertNotIn("not a référence", gallery)
         for rec in recordings:
-            self.assertIsNone(_signed_editorial(rec), rec["id"])
             card = _rendered_card(rec)
-            self.assertIn("No signed entry", card, rec["id"])
             self.assertNotIn("not a référence", card, rec["id"])
-            self.assertNotIn("Référence", card, rec["id"])
+            if _signed_editorial(rec) is None:
+                self.assertIn("No signed entry", card, rec["id"])
+                self.assertNotIn("Référence", card, rec["id"])
 
 
-class TestRegressionAnchorsUntouched(unittest.TestCase):
-    def test_engine_anchors_still_match_agents_table(self):
-        eng = _load("engine_v2_matrix", "engine/aggregation_engine_v2.py")
-        by_id = {r["id"]: r for r in (eng.run(rec) for rec in eng.catalogue())}
-        self.assertAlmostEqual(by_id["bach_brandenburg_pinnock"]["interpretation"], 2.853, places=3)
-        self.assertFalse(by_id["bach_brandenburg_pinnock"]["reference"])
-        self.assertAlmostEqual(by_id["bach_brandenburg_harnoncourt"]["interpretation"], 2.814, places=3)
-        self.assertFalse(by_id["bach_brandenburg_harnoncourt"]["reference"])
-        self.assertAlmostEqual(by_id["puccini_tosca_desabata"]["interpretation"], 2.955, places=3)
-        self.assertTrue(by_id["puccini_tosca_desabata"]["reference"])
-        self.assertAlmostEqual(by_id["puccini_tosca_karajan"]["interpretation"], 2.848, places=3)
-        self.assertFalse(by_id["puccini_tosca_karajan"]["reference"])
-        self.assertEqual(eng.ALGORITHM_VERSION, "2.0")
+class TestSourceVerificationBuilt(unittest.TestCase):
+    def test_catalogue_builds_source_verification_without_aggregate(self):
+        cat = json.loads((ROOT / "build/catalogue.json").read_text(encoding="utf-8"))
+        self.assertEqual(cat["schema_version"], "3.0")
+        pinnock = next(
+            r for w in cat["works"] for r in w["recordings"]
+            if r["id"] == "bach/brandenburg/0"
+        )
+        self.assertEqual(pinnock["source_verification"]["max"], 10)
+        self.assertEqual(pinnock["source_verification"]["provenance"], "human-reviewed")
 
 
 if __name__ == "__main__":

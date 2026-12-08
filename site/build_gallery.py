@@ -219,13 +219,18 @@ function standingMarks(r){
 }
 
 /* rail */
-document.getElementById("rail").innerHTML = FLAT.map((r,i)=>`
+document.getElementById("rail").innerHTML = FLAT.map((r,i)=>{
+  const e = signedEntry(r) ? r.editorial : null;
+  const st = e && typeof e.stars === "number" ? "★".repeat(e.stars) : (r.stars ? "★".repeat(r.stars) : "—");
+  const isRef = !!(e && e.reference);
+  return `
   <button class="card" role="tab" aria-selected="${i===0}" data-i="${i}">
     <div class="art">${art(r)}</div>
-    <div class="who">${esc(r.director || r.soloists.split(",")[0])}</div>
-    <div class="meta"><span class="st">${r.stars?"★".repeat(r.stars):"—"}</span>
-      ${(r.reference && signedEntry(r))?'<span class="ref"> RÉF</span>':""} · ${esc(r.published.split(",").pop().trim())}</div>
-  </button>`).join("");
+    <div class="who">${esc(r.director || (r.soloists || "").split(",")[0] || r.id)}</div>
+    <div class="meta"><span class="st">${st}</span>
+      ${isRef?'<span class="ref"> RÉF</span>':""} · ${esc((r.published||"").split(",").pop().trim())}</div>
+  </button>`;
+}).join("");
 
 function influence(r){
   const tot = r.sources.reduce((a,s)=>a+s.weight,0)||1;
@@ -272,6 +277,7 @@ function madeBy(engineering){
 
 function render(i){
   const r = FLAT[i], w = r._w;
+  if(!r) return;
   document.querySelectorAll(".card").forEach((c,j)=>c.setAttribute("aria-selected", j===i));
   const url = cover(r);
   const heroArt = document.getElementById("hero-art");
@@ -281,56 +287,61 @@ function render(i){
   document.getElementById("hero-cat").textContent = `${w.composer} · ${w.cat}`;
   document.getElementById("hero-stand").textContent = w.standfirst;
 
-  const eds = r.editions.map(e=>`<tr>
-    <td>${esc(e.label)} <span class="n">${esc(e.catno)}</span><br>
-      <span class="lbl">${esc(e.format)}</span></td>
-    <td class="n">${esc(e.year)}</td>
-    <td>${esc(e.transfer)}</td>
+  const eds = (r.editions||[]).map(e=>`<tr>
+    <td>${esc(e.label||"")} <span class="n">${esc(e.catno||"")}</span><br>
+      <span class="lbl">${esc(e.format||e.fmt||"")}</span></td>
+    <td class="n">${esc(e.year||"")}</td>
+    <td>${esc(e.transfer||"")}</td>
     <td class="n">${e.sound!=null?e.sound.toFixed(2):"—"}</td>
-    <td><span class="chip ${CHIP[e.verdict]||"c-none"}">${esc(e.verdict)}</span></td></tr>`).join("");
+    <td><span class="chip ${CHIP[e.verdict]||"c-none"}">${esc(e.verdict||(e.verified?"verified":"unverified"))}</span></td></tr>`).join("");
 
-  const un = r.interpretation===null;
-  const st = [0,1,2].map(i=>`<span class="${!un&&i<r.stars?"on":"off"}">★</span>`).join("");
-  const confPct = un?0:Math.max(0,Math.min(100,r.confidence*100));
-  const soundCell = r.sound_best==null
-    ?`<span class="v muted">—</span><span class="sub">not yet assessed</span>`
-    :`<span class="v">${r.sound_best.toFixed(2)}</span><span class="sub">best edition</span>`;
-  const interpCell = un
-    ?`<span class="v muted">—</span><span class="sub">awaiting sources</span>`
-    :`<span class="stars">${st}</span><span class="v">${r.interpretation.toFixed(3)}</span>`;
+  const ed = signedEntry(r) ? r.editorial : null;
+  const m = ed && ed.matrix ? ed.matrix : null;
+  const sv = r.source_verification || null;
+  const interpVal = m && typeof m.interpretation === "number" ? m.interpretation : null;
+  const soundVal = m && typeof m.sound === "number" ? m.sound : null;
+
+  const interpCell = interpVal != null
+    ? `<span class="v">${interpVal}/5</span><span class="sub">Interpretation</span>`
+    : `<span class="v muted">—</span><span class="sub">awaiting review</span>`;
+  const soundCell = soundVal != null
+    ? `<span class="v">${soundVal}/5</span><span class="sub">Sound / edition</span>`
+    : `<span class="v muted">—</span><span class="sub">not yet scored</span>`;
+  const svScore = sv && typeof sv.score === "number" ? sv.score : null;
+  const svPct = svScore != null ? Math.max(0, Math.min(100, svScore * 10)) : 0;
   const stand = standingMarks(r);
+  const whoLine = [r.soloists, r.director ? `<span class="dir">${esc(r.director)}</span>` : "", r.ensemble].filter(Boolean).join(" — ");
 
   document.getElementById("report").innerHTML = `
-    <p class="headline">${esc(r.soloists)} — <span class="dir">${esc(r.director)}</span> —
-      ${esc(r.ensemble)} <span class="pub">(${esc(r.published)})</span></p>
+    <p class="headline">${whoLine || esc(r.id)} <span class="pub">(${esc(r.published||"")})</span></p>
     <div class="scorebox" role="group" aria-label="Recording scores">
       <div class="cell"><span class="k">Interpretation</span>${interpCell}</div>
       <div class="cell"><span class="k">Sound</span>${soundCell}</div>
-      <div class="cell"><span class="k">Confidence</span>
-        <span class="v">${un?"—":r.confidence.toFixed(2)}</span>
-        <span class="meter" aria-hidden="true"><i style="width:${confPct.toFixed(0)}%"></i></span>
+      <div class="cell"><span class="k">Source Verification</span>
+        <span class="v">${svScore != null ? svScore.toFixed(1) + "/10" : "—"}</span>
+        <span class="sub">${sv ? esc(sv.tier + " · " + (sv.provenance || "")) : ""}</span>
+        <span class="meter" aria-hidden="true"><i style="width:${svPct.toFixed(0)}%"></i></span>
       </div>
       <div class="cell"><span class="k">Standing</span>${stand}</div>
     </div>
-    <p class="lbl">What to listen for</p>
+    ${ed && ed.text ? `<p class="lbl">Guide des disques</p><p class="commentary">${esc(ed.text)}</p>` : ""}
+    ${(r.anchors||[]).length ? `<p class="lbl">What to listen for</p>
     <ul class="anchors">${r.anchors.map(a=>`<li><span class="w">${esc(a.where)}</span>
-      <span class="f">${esc(a.listen_for)}</span></li>`).join("")}</ul>
-    ${r.interpretation===null?"":`<p class="lbl">Influence — who this verdict rests on</p>
-    <div class="influence">${influence(r)}</div>`}
-    <p class="lbl" style="margin-top:1.4rem">Editions and transfers</p>
-    <table><thead><tr><th>Edition</th><th>Year</th><th>What it did to the sound</th>
-      <th>Sound</th><th>Verdict</th></tr></thead><tbody>${eds}</tbody></table>`;
+      <span class="f">${esc(a.listen_for)}</span></li>`).join("")}</ul>` : ""}
+    ${(r.sources||[]).length ? `<p class="lbl">Influence — who this verdict rests on</p>
+    <div class="influence">${influence(r)}</div>` : ""}
+    ${eds ? `<p class="lbl" style="margin-top:1.4rem">Editions and transfers</p>
+    <table><thead><tr><th>Edition</th><th>Year</th><th>Notes</th>
+      <th>Sound</th><th>Status</th></tr></thead><tbody>${eds}</tbody></table>` : ""}`;
 
-  /* D: no producer-across-works rail. Empty is preferred until a feed
-     can be scoped to this work. Unknown credit rows are left out; if none
-     remain, Made by itself is left out. */
+  const fs = r.fact_strip || r.engineering || {};
   document.getElementById("aside").innerHTML = `
-    ${madeBy(r.engineering)}
+    ${madeBy(fs)}
     <div class="panel">
-      <h3>Sound, best edition</h3>
-      <div class="meterline"><span class="meter"><i style="width:${r.sound_best!=null?(((r.sound_best-1.5)/1.5)*100).toFixed(0):0}%"></i></span>
-        ${r.sound_best!=null?r.sound_best.toFixed(2):"—"}</div>
-      <p class="lbl" style="margin-top:.7rem">${r.sound_best!=null?esc(r.sound_best_edition):"no edition assessed"}</p>
+      <h3>Source Verification</h3>
+      <div class="meterline"><span class="meter"><i style="width:${svPct.toFixed(0)}%"></i></span>
+        ${svScore != null ? svScore.toFixed(1) + "/10" : "—"}</div>
+      <p class="lbl" style="margin-top:.7rem">${sv ? esc(sv.summary) : "No verification data"}</p>
     </div>`;
 }
 

@@ -234,7 +234,6 @@ def shell(title: str, body: str, index_json: list, *, depth: int = 0,
         "catalogue": f'{prefix}index.html',
         "entries": f'{prefix}entries.html',
         "gallery": f'{prefix}gallery.html',
-        "review": f'{prefix}review/index.html',
     }
     def link(key, label):
         cur = ' aria-current="page"' if current == key else ""
@@ -264,7 +263,6 @@ def shell(title: str, body: str, index_json: list, *, depth: int = 0,
     {link("catalogue", "Catalogue")}
     {link("entries", "Entries")}
     {link("gallery", "Gallery")}
-    {link("review", "Review")}
   </nav>
   <div class="find">
     <input id="q" type="search" autocomplete="off" spellcheck="false"
@@ -313,14 +311,13 @@ def rollup_line(cid: str) -> str:
     c = composer_scores.get(cid)
     if not c:
         return ""
-    if c.get("interpretation") is None:
-        return (
-            f'<p class="meta">Rollup withheld · {c.get("n_strong", 0)} strong sources · '
-            f'{c.get("n_recordings_assessed", 0)} recordings assessed</p>'
-        )
+    avg = c.get("avg_source_verification")
+    reviewed = c.get("recordings_reviewed", 0)
+    if avg is None or not reviewed:
+        return '<p class="meta">Source verification: preliminary · awaiting reviews</p>'
     return (
-        f'<p class="meta">Composer rollup {c["interpretation"]:.3f} · '
-        f'confidence {c["confidence"]:.3f}</p>'
+        f'<p class="meta">Avg source verification {avg:.1f}/10 · '
+        f'{reviewed} reviewed recordings</p>'
     )
 
 
@@ -493,11 +490,6 @@ def main() -> None:
             composer_hub(cid, name, dates, works),
             "utf-8",
         )
-
-    root_comp = ROOT / "composers"
-    if root_comp.exists():
-        shutil.rmtree(root_comp)
-    shutil.copytree(COMP_DIR, root_comp)
 
     print(
         f"docs/index.html · {n_composers} composer pages in docs/composers/ · "

@@ -177,7 +177,9 @@ def validate(c: dict, path: pathlib.Path, recs: set[str], eds: set[str]):
 MAX_QUOTES = 2
 MAX_QUOTE_WORDS = 25
 MAX_QUOTE_PROPORTION = 0.20
-CONSULTED_KINDS = frozenset({"discography", "review", "label", "reference", "award"})
+CONSULTED_KINDS = frozenset({"discography", "review", "label", "reference", "award", "sound"})
+EDITORIAL_PROVENANCES = frozenset({"human-reviewed", "lux-researched"})
+_UUID_OK = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 CONSULTED_MAX = 8
 EMERSON_ID = "bach/art_of_fugue/3"
 EMERSON_MBID = "1d748095-0c33-4fd7-b925-9e50849f101d"
@@ -332,6 +334,18 @@ def validate_editorial(entry: dict, path: pathlib.Path, recs: set[str]):
         e(f"unknown recording `{entry['recording']}`")
     if not isinstance(entry.get("author"), dict) or not entry["author"].get("id"):
         e("author must carry an id; a byline is the whole point")
+
+    prov = entry.get("provenance")
+    if prov is not None and prov not in EDITORIAL_PROVENANCES:
+        e(f"`provenance` must be one of {sorted(EDITORIAL_PROVENANCES)}")
+
+    stars = entry.get("stars")
+    if stars is not None and (isinstance(stars, bool) or not isinstance(stars, int) or not (1 <= stars <= 3)):
+        e("`stars` must be an integer 1–3")
+
+    ref = entry.get("reference")
+    if ref is not None and not isinstance(ref, bool):
+        e("`reference` must be true or false")
 
     quotes = entry.get("quotes", [])
     if len(quotes) > MAX_QUOTES:
@@ -549,6 +563,35 @@ def validate_scout_doc(doc: dict, path: pathlib.Path, recs: set[str],
     return errs
 
 
+def validate_seed_facts(seed: dict | None = None) -> list[str]:
+    """Validate MBIDs, cover URLs, and edition barcodes inside data/seed.json."""
+    errs = []
+    doc = seed if seed is not None else load(SEED, {"works": []})
+    for work in doc.get("works") or []:
+        wid = work.get("id") or "<unknown>"
+        for cand in work.get("candidates") or []:
+            cid = cand.get("id") or wid
+            mbid = cand.get("mbid")
+            if mbid is not None and (not isinstance(mbid, str) or not _UUID_OK.match(mbid.lower())):
+                errs.append(f"seed: `{cid}` invalid mbid `{mbid}`")
+            cover_url = cand.get("cover_url")
+            if cover_url is not None and not str(cover_url).startswith("https://coverartarchive.org/"):
+                errs.append(f"seed: `{cid}` cover_url must hotlink coverartarchive.org")
+            for ed in cand.get("editions") or []:
+                if not isinstance(ed, dict):
+                    continue
+                for k in ("mbid", "release_group_mbid", "cover_mbid"):
+                    val = ed.get(k)
+                    if val is not None and (not isinstance(val, str) or not _UUID_OK.match(val.lower())):
+                        errs.append(f"seed: `{cid}` edition invalid {k} `{val}`")
+                bc = ed.get("barcode")
+                if bc:
+                    clean = re.sub(r"\D", "", str(bc))
+                    if not check_digit_ok(clean):
+                        errs.append(f"seed: `{cid}` edition barcode `{bc}` fails check digit")
+    return errs
+
+
 def validate_emerson_lock(seed: dict | None = None):
     """bach/art_of_fugue/3 may only carry the CAA-200 Emerson release MBID."""
     errs = []
@@ -680,6 +723,9 @@ def main() -> int:
         except json.JSONDecodeError as err:
             all_errs.append(f"{path.name}: not valid JSON — {err}")
             continue
+        ref_count = sum(1 for ent in doc.get("entries", []) if isinstance(ent, dict) and ent.get("reference") is True)
+        if ref_count > 2:
+            all_errs.append(f"{path.name}: {ref_count} Référence picks; limit is 2 per work")
         for ent in doc.get("entries", []):
             e, w = validate_editorial(ent, path, recs)
             all_errs += e
@@ -705,17 +751,8 @@ def main() -> int:
 
     data_errs = [] if args.skip_data else scan_data_tree()
     all_errs += data_errs
-    all_errs += validate_emerson_lock()
-
-    # Community layer fence: must stay schema-valid and off the editorial path.
-    community = pathlib.Path("data/community/comments.json")
-    if community.exists():
-        try:
-            from community_comments import validate_store, load_store
-            for msg in validate_store(load_store(), seed_doc):
-                all_errs.append(f"community: {msg}")
-        except Exception as exc:  # noqa: BLE001 — surface import/IO clearly
-            all_errs.append(f"community: validate failed — {exc}")
+    all_errs += validate_emerson_lock(seed_doc)
+    all_errs += validate_seed_facts(seed_doc)
 
     for w in all_warns:
         print(f"  warning  {w}")

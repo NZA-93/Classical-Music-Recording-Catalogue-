@@ -64,7 +64,8 @@
             "note": "Grace over attack; refined HIP studio baseline."
           }
         ]
-      }
+      },
+      "provenance": "human-reviewed"
     },
     {
       "recording": "handel/water_music/2",
@@ -129,7 +130,8 @@
             "note": "Excellent balance on reissue; ADD source — serviceable to good, not 1983 Archiv digital."
           }
         ]
-      }
+      },
+      "provenance": "human-reviewed"
     }
   ]
 }

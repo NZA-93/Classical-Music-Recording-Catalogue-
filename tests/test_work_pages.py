@@ -278,7 +278,7 @@ class TestComposerHub(unittest.TestCase):
         self.assertEqual(handel_n, 7)
 
 
-class TestGalleryAndReviewHaveNoGlobalRelated(unittest.TestCase):
+class TestGalleryHasNoGlobalRelated(unittest.TestCase):
     def test_gallery_builder_dropped_follow_the_thread(self):
         src = (ROOT / "site/build_gallery.py").read_text(encoding="utf-8")
         self.assertNotIn("Follow the thread", src)
@@ -286,35 +286,6 @@ class TestGalleryAndReviewHaveNoGlobalRelated(unittest.TestCase):
         low = src.lower()
         for phrase in ("you may also like", "trending", "related works"):
             self.assertNotIn(phrase, low)
-
-    def test_review_board_has_no_cross_work_suggestion_rail(self):
-        src = (ROOT / "site/build_review.py").read_text(encoding="utf-8")
-        low = src.lower()
-        for phrase in FEED_PHRASES:
-            self.assertNotIn(phrase, low, phrase)
-        # Remake siblings stay same-composer; they are not a related-work feed.
-        # Collapse whitespace so a wrapped f-string still matches.
-        collapsed = " ".join(src.split())
-        self.assertIn("Remake siblings", collapsed)
-        self.assertIn("same composer", collapsed)
-        self.assertIn("same forces, different year", collapsed)
-
-    def test_live_seed_siblings_never_cross_composers(self):
-        ib = _load("identity_board_under_test", "agents/identity_board.py")
-        seed = json.loads((ROOT / "data/seed.json").read_text(encoding="utf-8"))
-        by_id, all_cands, _ = _index_seed(seed)
-        for cand in all_cands:
-            composer = (cand.get("composer") or "").strip()
-            if not composer:
-                continue
-            sibs = ib.remake_siblings(cand, all_cands, exclude_id=str(cand.get("id") or ""))
-            for sib in sibs:
-                other = by_id.get(sib["id"]) or {}
-                other_composer = (other.get("composer") or "").strip()
-                self.assertEqual(
-                    other_composer, composer,
-                    f"{cand.get('id')} sibling {sib['id']} crossed composers",
-                )
 
 
 def _index_seed(seed: dict) -> tuple[dict, list, None]:

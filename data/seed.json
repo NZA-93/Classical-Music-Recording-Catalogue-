@@ -249,7 +249,11 @@
           "status": "candidate"
         }
       ],
-      "assessed": ["bach/brandenburg/0", "bach/brandenburg/1", "bach/brandenburg/4"]
+      "assessed": [
+        "bach/brandenburg/0",
+        "bach/brandenburg/1",
+        "bach/brandenburg/4"
+      ]
     },
     {
       "id": "bach/suites",
@@ -362,7 +366,10 @@
           "status": "candidate"
         }
       ],
-      "assessed": ["bach/suites/0", "bach/suites/1"]
+      "assessed": [
+        "bach/suites/0",
+        "bach/suites/1"
+      ]
     },
     {
       "id": "bach/violin_concertos",
@@ -456,7 +463,9 @@
           }
         }
       ],
-      "assessed": ["bach/violin_concertos/4"]
+      "assessed": [
+        "bach/violin_concertos/4"
+      ]
     },
     {
       "id": "bach/cello_suites",
@@ -549,7 +558,9 @@
           "status": "candidate"
         }
       ],
-      "assessed": ["bach/cello_suites/1"]
+      "assessed": [
+        "bach/cello_suites/1"
+      ]
     },
     {
       "id": "bach/sonatas_partitas",
@@ -652,7 +663,10 @@
           "status": "candidate"
         }
       ],
-      "assessed": ["bach/sonatas_partitas/0", "bach/sonatas_partitas/1"]
+      "assessed": [
+        "bach/sonatas_partitas/0",
+        "bach/sonatas_partitas/1"
+      ]
     },
     {
       "id": "bach/goldberg",
@@ -788,7 +802,11 @@
           }
         }
       ],
-      "assessed": ["bach/goldberg/0", "bach/goldberg/1", "bach/goldberg/4"]
+      "assessed": [
+        "bach/goldberg/0",
+        "bach/goldberg/1",
+        "bach/goldberg/4"
+      ]
     },
     {
       "id": "bach/wtc",
@@ -898,7 +916,9 @@
           "status": "candidate"
         }
       ],
-      "assessed": ["bach/wtc/1"]
+      "assessed": [
+        "bach/wtc/1"
+      ]
     },
     {
       "id": "bach/mass_b_minor",
@@ -978,7 +998,9 @@
           "status": "candidate"
         }
       ],
-      "assessed": ["bach/mass_b_minor/0"]
+      "assessed": [
+        "bach/mass_b_minor/0"
+      ]
     },
     {
       "id": "bach/matthew",
@@ -1083,7 +1105,10 @@
           "status": "candidate"
         }
       ],
-      "assessed": ["bach/matthew/0", "bach/matthew/1"]
+      "assessed": [
+        "bach/matthew/0",
+        "bach/matthew/1"
+      ]
     },
     {
       "id": "bach/john",
@@ -1174,7 +1199,9 @@
           "status": "candidate"
         }
       ],
-      "assessed": ["bach/john/1"]
+      "assessed": [
+        "bach/john/1"
+      ]
     },
     {
       "id": "bach/art_of_fugue",
@@ -1288,7 +1315,10 @@
           "status": "candidate"
         }
       ],
-      "assessed": ["bach/art_of_fugue/0", "bach/art_of_fugue/3"]
+      "assessed": [
+        "bach/art_of_fugue/0",
+        "bach/art_of_fugue/3"
+      ]
     },
     {
       "id": "bach/harpsichord_concertos",
@@ -3030,7 +3060,42 @@
           "year": "1953",
           "verified": false,
           "mbid": null,
-          "status": "candidate"
+          "status": "candidate",
+          "fact_strip": {
+            "soloists": "Maria Callas, Giuseppe Di Stefano, Tito Gobbi",
+            "director": "Victor de Sabata",
+            "ensemble": "Orchestra e Coro del Teatro alla Scala",
+            "label": "EMI / Columbia",
+            "year": 1953,
+            "venue": "Teatro alla Scala, Milan",
+            "sessions": "10–21 August 1953",
+            "producer": "Walter Legge"
+          },
+          "editions": [
+            {
+              "id": "tosca53_columbia_lp",
+              "label": "Columbia",
+              "catno": "33CX 1094-95",
+              "year": "1953",
+              "format": "2×LP",
+              "verified": false
+            },
+            {
+              "id": "tosca53_emi_groc",
+              "label": "EMI",
+              "year": "1997",
+              "format": "2×CD",
+              "mbid": "90c4d760-736f-3dc3-8657-15dd4f0eb289",
+              "verified": false
+            },
+            {
+              "id": "tosca53_warner_2014",
+              "label": "Warner Classics",
+              "year": "2014",
+              "format": "2×CD",
+              "verified": false
+            }
+          ]
         },
         {
           "id": "puccini/tosca/1",
@@ -3041,7 +3106,44 @@
           "year": "1962",
           "verified": false,
           "mbid": null,
-          "status": "candidate"
+          "status": "candidate",
+          "fact_strip": {
+            "soloists": "Leontyne Price, Giuseppe Di Stefano, Giuseppe Taddei",
+            "director": "Herbert von Karajan",
+            "ensemble": "Wiener Philharmoniker",
+            "label": "Decca",
+            "year": 1962,
+            "venue": "Sofiensaal, Vienna",
+            "sessions": "24–30 September 1962",
+            "producer": "John Culshaw",
+            "engineer": "Gordon Parry"
+          },
+          "editions": [
+            {
+              "id": "tosca62_decca_lp",
+              "label": "Decca",
+              "catno": "5BB 123-4",
+              "year": "1963",
+              "format": "2×LP",
+              "verified": true
+            },
+            {
+              "id": "tosca62_decca_2006",
+              "label": "Decca",
+              "catno": "475 7522",
+              "year": "2006",
+              "format": "2×CD",
+              "verified": false
+            },
+            {
+              "id": "tosca62_pristine",
+              "label": "Pristine Audio",
+              "catno": "PACO223",
+              "year": "2020s",
+              "format": "download / CD-R",
+              "verified": true
+            }
+          ]
         },
         {
           "id": "puccini/tosca/2",
@@ -3077,7 +3179,10 @@
           "status": "candidate"
         }
       ],
-      "assessed": []
+      "assessed": [
+        "puccini/tosca/0",
+        "puccini/tosca/1"
+      ]
     },
     {
       "id": "puccini/butterfly",
@@ -3756,7 +3861,47 @@
           "year": "1954",
           "verified": false,
           "mbid": null,
-          "status": "candidate"
+          "status": "candidate",
+          "fact_strip": {
+            "director": "Yevgeny Mravinsky",
+            "ensemble": "Leningrad Philharmonic Orchestra",
+            "label": "various",
+            "year": 1954,
+            "venue": "Moscow (1954); Tokyo (1973); Vienna (1978)",
+            "sessions": "1954 studio; later live performances",
+            "engineer": "D. Gaklin (1954)"
+          },
+          "editions": [
+            {
+              "id": "sym5_altus_alt002",
+              "label": "Altus",
+              "catno": "ALT002",
+              "year": "2002",
+              "format": "CD",
+              "mbid": "2ff96318-7c8b-47d5-9532-daf88fafd07e",
+              "verified": true
+            },
+            {
+              "id": "sym5_altus_alt289",
+              "label": "Altus",
+              "catno": "ALT289",
+              "year": "2014",
+              "format": "CD",
+              "barcode": "4543638002894",
+              "mbid": "e9d634b2-aa6b-4aab-8c95-0823cd8bcaf5",
+              "verified": true
+            },
+            {
+              "id": "sym5_praga",
+              "label": "Praga",
+              "catno": "PR 7250 085",
+              "year": "1995",
+              "format": "CD",
+              "barcode": "794881605422",
+              "mbid": "8113cf4a-dc95-49ec-8782-e38d6fbf33f8",
+              "verified": true
+            }
+          ]
         },
         {
           "id": "shostakovich/sym5/1",
@@ -3822,10 +3967,33 @@
           "year": "2016",
           "verified": false,
           "mbid": null,
-          "status": "candidate"
+          "status": "candidate",
+          "fact_strip": {
+            "director": "Andris Nelsons",
+            "ensemble": "Boston Symphony Orchestra",
+            "label": "Deutsche Grammophon",
+            "year": 2016,
+            "venue": "Symphony Hall, Boston",
+            "sessions": "live, 2015",
+            "catno": "479 5201",
+            "format": "2×CD"
+          },
+          "editions": [
+            {
+              "id": "sym5_dg_2016",
+              "label": "Deutsche Grammophon",
+              "catno": "479 5201",
+              "year": "2016",
+              "format": "2×CD",
+              "verified": false
+            }
+          ]
         }
       ],
-      "assessed": []
+      "assessed": [
+        "shostakovich/sym5/0",
+        "shostakovich/sym5/6"
+      ]
     },
     {
       "id": "shostakovich/sym6",

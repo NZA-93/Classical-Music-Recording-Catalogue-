@@ -65,7 +65,8 @@
             "note": "Early-80s Philips digital — clear, present; excellent for its generation."
           }
         ]
-      }
+      },
+      "provenance": "human-reviewed"
     },
     {
       "recording": "handel/messiah/1",
@@ -131,7 +132,8 @@
             "note": "Kingsway/EMI analogue of its day — clean enough on CD; not reference digital."
           }
         ]
-      }
+      },
+      "provenance": "human-reviewed"
     },
     {
       "recording": "handel/messiah/3",
@@ -197,7 +199,8 @@
             "note": "Mid-90s Harmonia Mundi — warm, homogeneous strings; exemplary for approach."
           }
         ]
-      }
+      },
+      "provenance": "human-reviewed"
     }
   ]
 }

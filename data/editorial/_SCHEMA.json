@@ -1,5 +1,5 @@
 {
-  "_comment": "Signed editorial entries. See docs/adr/ADR-002-editorial-voice.md and docs/automation/CRITIC.md. An entry without author, date and revision does not publish. Only the Classical Music Recording Critic (named editorial role) may author `text`, `stars`, `reference` or `matrix`. Other agents must not draft, complete or suggest those fields. Critic (or Developer shipping Critic content) lands the entry on main / Pages. Scout candidate pools (ADR-004) live in data/scout/ — they are not signed entries, must not appear in this schema, and never carry stars, reference, matrix or text.",
+  "_comment": "Guide des disques entries. See RULES.md. Each entry separates Interpretation (1-5) and Sound (1-5), declares provenance ('lux-researched' or 'human-reviewed'), and links only to verified external sources.",
   "work_id": "composer/work",
   "entries": [
     {
@@ -10,15 +10,16 @@
       },
       "date": "YYYY-MM-DD",
       "revision": 1,
+      "provenance": "human-reviewed",
       "stars": 3,
       "reference": false,
       "compared_with": [
         "other_recording_id"
       ],
-      "text": "The entry. Comparative by reflex — Diapason never assessed a recording in isolation, and neither should this. Say what it does that the alternatives do not, and be willing to prefer.",
+      "text": "The entry. Comparative by reflex — say what this recording does that its rivals do not.",
       "consulted": [
         {
-          "_comment": "User-visible links consulted when writing the entry. Not ADR-003 quotes and not aggregate sources. Pages renders a References block under the signed prose, never inside the verdict paragraph. title, url and kind are required. kind is discography | review | label | reference | award. At most 8 items.",
+          "_comment": "Live HTTP-verified public links consulted when writing the entry. kind is discography | review | label | reference | award | sound. At most 8 items.",
           "title": "Source title",
           "url": "https://example.org/locator",
           "kind": "discography"

@@ -3,7 +3,10 @@
   "entries": [
     {
       "recording": "bach/cello_suites/1",
-      "author": {"id": "cmrc", "name": "Classical Music Recording Critic"},
+      "author": {
+        "id": "cmrc",
+        "name": "Classical Music Recording Critic"
+      },
       "date": "2026-09-08",
       "revision": 4,
       "stars": 3,
@@ -72,7 +75,8 @@
             "note": "Archiv Beethovensaal — clean for its date; solid transfer, not an audiophile summit."
           }
         ]
-      }
+      },
+      "provenance": "human-reviewed"
     }
   ]
 }

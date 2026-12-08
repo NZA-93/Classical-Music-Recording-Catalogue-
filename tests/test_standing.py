@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -59,6 +60,7 @@ def _signed(stars, reference):
     return {"editorial": entry, "reference": True, "stars": 1}
 
 
+@unittest.skipUnless(shutil.which("node"), "node not installed")
 class TestStandingMarks(unittest.TestCase):
     def setUp(self):
         self.template = (ROOT / "site/template.html").read_text(encoding="utf-8")

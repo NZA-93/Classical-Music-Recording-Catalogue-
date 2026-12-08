@@ -64,7 +64,8 @@
             "note": "Early-90s Harmonia Mundi — clear, present; excellent for period-opera studio."
           }
         ]
-      }
+      },
+      "provenance": "human-reviewed"
     },
     {
       "recording": "handel/giulio_cesare/0",
@@ -129,7 +130,8 @@
             "note": "Label identity/cast only — does not lift score alone."
           }
         ]
-      }
+      },
+      "provenance": "human-reviewed"
     }
   ]
 }

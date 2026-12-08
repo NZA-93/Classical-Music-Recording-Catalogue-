@@ -126,11 +126,19 @@
   .scorebox .plain{font-family:"Newsreader",Georgia,serif;font-size:1rem;font-weight:500;
     color:var(--ink);line-height:1.3}
   .standing{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .75rem;
-    margin:0 0 1.15rem;max-width:28rem}
+    margin:0 0 .65rem;max-width:28rem}
   .standing .k{font-family:"IBM Plex Mono",monospace;font-size:.62rem;font-weight:600;
     letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
   .standing .plain{font-family:"Newsreader",Georgia,serif;font-size:1rem;font-weight:500;color:var(--ink)}
   .standing .stars{font-size:1.15rem;letter-spacing:.14em}
+  .src-verify{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .65rem;
+    margin:0 0 1.15rem;font-family:"IBM Plex Mono",monospace;font-size:.64rem;
+    font-weight:500;color:var(--ink-soft)}
+  .sv-tier{padding:.14rem .42rem;border:1px solid currentColor;font-size:.56rem;
+    font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+  .sv-tier.verified{color:var(--verdigris)}
+  .sv-tier.grounded{color:var(--ink)}
+  .sv-tier.preliminary{color:var(--ink-soft);border-style:dashed}
   .scorebox .sub{font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:500;
     color:var(--ink-soft);letter-spacing:.03em}
   .scorebox .stars{font-size:1.15rem;letter-spacing:.14em;line-height:1;color:var(--ink)}
@@ -373,7 +381,7 @@
 </div>
 
 <script>
-const CATALOGUE = {"algorithm_version": "2.0", "built": "2026-10-03", "works": [{"id": "bach/suites", "composer_id": "bach", "composer": "Johann Sebastian Bach", "dates": "1685–1750", "title": "Orchestral Suites", "cat": "BWV 1066–1069 · c. 1725–39", "standfirst": "French overture style; the Air of No. 3 and the B minor flute suite.", "recordings": [{"id": "bach/suites/0", "work": "bach/suites", "card": "identity", "soloists": "", "director": "Trevor Pinnock", "ensemble": "The English Concert", "published": "Archiv, 1978–1979", "editions": [{"id": "0_preferred", "label": "Archiv", "year": "1979", "catno": "2533 411", "format": "LP", "verified": false}], "fact_strip": {"director": "Trevor Pinnock", "ensemble": "The English Concert", "label": "Archiv", "year": "1978–1979", "published": "1979", "venue": "Henry Wood Hall; Herkulessaal", "sessions": "June 1978; Suite no. 4 on 3 August 1979", "format": "LP", "catno": "2533 411", "contents_note": "First LP of Suites nos. 1 and 3, Archiv 2533 411 (1979)."}, "anchors": [], "reception": [], "sources": [], "editorial": null, "divergence": null, "on_this_disc": []}, {"id": "bach/suites/1", "work": "bach/suites", "card": "identity", "soloists": "", "director": "Nikolaus Harnoncourt", "ensemble": "Concentus Musicus Wien", "published": "Telefunken, 1966", "editions": [{"id": "1_preferred", "label": "Telefunken Das Alte Werk", "year": "1967", "catno": "SAWT 9509/10-A", "format": "LP", "verified": false}], "fact_strip": {"director": "Nikolaus Harnoncourt", "ensemble": "Concentus Musicus Wien", "label": "Telefunken Das Alte Werk", "year": 1966, "published": "1967", "venue": "Casino Zögernitz", "sessions": "December 1966", "format": "LP", "catno": "SAWT 9509/10-A", "contents_note": "First issue Telefunken Das Alte Werk SAWT 9509/10-A (℗ 1967)."}, "anchors": [], "reception": [], "sources": [], "editorial": null, "divergence": null, "on_this_disc": []}]}], "barcode_index": {}};
+const CATALOGUE = {"schema_version": "3.0", "built": "2026-12-08", "works": [{"id": "bach/suites", "composer_id": "bach", "composer": "Johann Sebastian Bach", "dates": "1685–1750", "title": "Orchestral Suites", "cat": "BWV 1066–1069 · c. 1725–39", "standfirst": "French overture style; the Air of No. 3 and the B minor flute suite.", "recordings": [{"id": "bach/suites/0", "work": "bach/suites", "card": "identity", "soloists": "", "director": "Trevor Pinnock", "ensemble": "The English Concert", "published": "Archiv, 1978–1979", "editions": [{"id": "0_preferred", "label": "Archiv", "year": "1979", "format": "LP", "verified": false, "catno": "2533 411"}], "fact_strip": {"director": "Trevor Pinnock", "ensemble": "The English Concert", "label": "Archiv", "year": "1978–1979", "published": "1979", "venue": "Henry Wood Hall; Herkulessaal", "sessions": "June 1978; Suite no. 4 on 3 August 1979", "format": "LP", "catno": "2533 411", "contents_note": "First LP of Suites nos. 1 and 3, Archiv 2533 411 (1979)."}, "anchors": [], "reception": [], "sources": [], "editorial": null, "source_verification": {"score": 1.0, "max": 10, "tier": "Preliminary", "mbid": false, "edition_verified": true, "reviews_count": 0, "tier1_count": 0, "tier2_count": 0, "awards_count": 0, "sound_cited": false, "provenance": "unreviewed", "summary": "Sources 1.0/10 · Preliminary · 0 sources · MBID —"}, "divergence": null, "on_this_disc": []}, {"id": "bach/suites/1", "work": "bach/suites", "card": "identity", "soloists": "", "director": "Nikolaus Harnoncourt", "ensemble": "Concentus Musicus Wien", "published": "Telefunken, 1966", "editions": [{"id": "1_preferred", "label": "Telefunken Das Alte Werk", "year": "1967", "format": "LP", "verified": false, "catno": "SAWT 9509/10-A"}], "fact_strip": {"director": "Nikolaus Harnoncourt", "ensemble": "Concentus Musicus Wien", "label": "Telefunken Das Alte Werk", "year": 1966, "published": "1967", "venue": "Casino Zögernitz", "sessions": "December 1966", "format": "LP", "catno": "SAWT 9509/10-A", "contents_note": "First issue Telefunken Das Alte Werk SAWT 9509/10-A (℗ 1967)."}, "anchors": [], "reception": [], "sources": [], "editorial": null, "source_verification": {"score": 1.0, "max": 10, "tier": "Preliminary", "mbid": false, "edition_verified": true, "reviews_count": 0, "tier1_count": 0, "tier2_count": 0, "awards_count": 0, "sound_cited": false, "provenance": "unreviewed", "summary": "Sources 1.0/10 · Preliminary · 0 sources · MBID —"}, "divergence": null, "on_this_disc": []}]}], "barcode_index": {}};
 const WORK_INDEX = [];
 const BASE = "../";
 
@@ -795,9 +803,18 @@ function factStrip(r){
   return `<p class="credits fact-strip">${rows.join(" ")}</p>`;
 }
 
+function sourceVerifyBar(r){
+  const sv=r&&r.source_verification;
+  if(!sv||typeof sv!=="object") return "";
+  const tier=String(sv.tier||"Preliminary");
+  const cls=tier.toLowerCase();
+  return `<div class="src-verify" role="note" aria-label="Source verification">`+
+    `<span class="sv-tier ${esc(cls)}">${esc(tier)}</span>`+
+    `<span>${esc(sv.summary||"")}</span></div>`;
+}
+
 function identityLine(r){
-  /* Performers and label as seeded. Aggregate furniture stays off this card.
-     A Critic-signed entry (ADR-002) renders when present. */
+  /* Performers and label as seeded. Guide des disques entry and Source Verification render when present. */
   const who=[r.soloists,r.director,r.ensemble].filter(Boolean).map(esc).join(" — ");
   return `<article class="entry identity" id="${esc(r.id)}">
     ${plate(r)}
@@ -805,6 +822,7 @@ function identityLine(r){
       <p class="head-line">${who||esc(r.id)} <span class="pub">(${esc(r.published)})</span></p>
       ${factStrip(r)}
       <div class="standing" role="group" aria-label="Standing"><span class="k">Standing</span>${standingMarks(r)}</div>
+      ${sourceVerifyBar(r)}
       ${r.editorial?signed(r):""}
     </div>
   </article>`;
@@ -941,8 +959,9 @@ document.getElementById("works").innerHTML = pageWorks.length
   ? pageWorks.map(workSection).join("")
   : (WORK_INDEX.length ? renderWorkDirectory(WORK_INDEX) : "");
 
+const catVer = CATALOGUE.schema_version || CATALOGUE.algorithm_version || "3.0";
 document.getElementById("buildline").textContent =
-  `ALGORITHM V${CATALOGUE.algorithm_version} · BUILT ${CATALOGUE.built} · ${Object.keys(CATALOGUE.barcode_index||{}).length} BARCODES INDEXED · NO TRACKERS, NO AFFILIATE LINKS`;
+  `CATALOGUE V${catVer} · BUILT ${CATALOGUE.built} · ${Object.keys(CATALOGUE.barcode_index||{}).length} BARCODES INDEXED · NO TRACKERS, NO AFFILIATE LINKS`;
 
 /* ---- find by name: only what this page actually carries ---- */
 const FIND_INDEX=[];

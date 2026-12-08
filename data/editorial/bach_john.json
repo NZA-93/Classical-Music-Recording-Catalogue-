@@ -3,7 +3,10 @@
   "entries": [
     {
       "recording": "bach/john/1",
-      "author": {"id": "cmrc", "name": "Classical Music Recording Critic"},
+      "author": {
+        "id": "cmrc",
+        "name": "Classical Music Recording Critic"
+      },
       "date": "2026-09-08",
       "revision": 4,
       "stars": 3,
@@ -72,7 +75,8 @@
             "note": "All Saints Tooting Archiv — clean, present, balanced for mid-1980s HIP."
           }
         ]
-      }
+      },
+      "provenance": "human-reviewed"
     }
   ]
 }

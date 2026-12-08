@@ -22,6 +22,11 @@ _ROOT = _SITE.parent
 if str(_SITE) not in sys.path:
     sys.path.insert(0, str(_SITE))
 
+_ENGINE = _ROOT / "engine"
+if str(_ENGINE) not in sys.path:
+    sys.path.insert(0, str(_ENGINE))
+
+from verify_sources import score_sources  # noqa: E402
 from work_href import composer_id_of, work_anchor  # noqa: E402
 
 # Emerson Quartet Art of Fugue — only this MusicBrainz release (CAA front).
@@ -69,37 +74,9 @@ def identity_fact_strip(candidate: dict) -> dict | None:
     return out or None
 
 
-# Works that may emit identity-only public pages this slice. Content is
-# always the work's assessed IDs; add a work id here to publish it.
-# Goldberg stays on ( /0, /1, /4 — seed.assessed excludes /3 Perahia ).
-# Brandenburg: /0 Pinnock 1982, /1 Harnoncourt 1964, /4 Richter 1967.
-# Holds /2 Abbado, /3 Britten, /5 Gardiner stay off the public cards.
-# Handel week-1: Messiah /2 Gardiner, /1 Mackerras, /3 Christie;
-# Water Music /0 Pinnock, /2 Harnoncourt; Giulio Cesare /1 Jacobs,
-# /0 Mackerras ENO. Identity/editions from the UX-SIGNed seed cut.
-# Mackerras Messiah complete-set MBID stays null. Signed entries attach
-# from data/editorial/; scout pools from data/scout/.
-# Bach batch 1 (facts only, no signed entry yet): WTC /1 Gould;
-# harpsichord concertos /0 Pinnock and /2 Leonhardt; suites /0 Pinnock
-# and /1 Harnoncourt. Suite edition MBIDs stay empty. Holds stay off
-# the cards: WTC /0, harpsichord /1 /3 /4, suites /2 /3 /4.
-FIRST_SLICE_WORKS = frozenset({
-    "bach/brandenburg",
-    "bach/goldberg",
-    "bach/cello_suites",
-    "bach/violin_concertos",
-    "bach/sonatas_partitas",
-    "bach/matthew",
-    "bach/john",
-    "bach/mass_b_minor",
-    "bach/art_of_fugue",
-    "bach/wtc",
-    "bach/harpsichord_concertos",
-    "bach/suites",
-    "handel/messiah",
-    "handel/water_music",
-    "handel/giulio_cesare",
-})
+# Any work in seed.json with an `assessed` list or entries in data/editorial/
+# publishes automatically — no allowlist required.
+FIRST_SLICE_WORKS = frozenset()
 
 
 def published_line(candidate: dict) -> str:
@@ -148,6 +125,7 @@ def identity_recording(
         "reception": [],
         "sources": [],
         "editorial": editorial,
+        "source_verification": score_sources(candidate, editorial),
         "divergence": None,  # no aggregate on an identity card
     }
 
@@ -184,13 +162,10 @@ def _work_payload(work: dict, editorial: dict[str, dict] | None = None) -> dict 
 def public_identity_works(
     seed: dict, editorial: dict[str, dict] | None = None
 ) -> list[dict]:
-    """First-slice works whose public cards are the signed assessed IDs."""
+    """All works whose public cards are their assessed/reviewed recordings."""
     signed = editorial if editorial is not None else load_signed_editorial()
     out = []
     for work in seed.get("works") or []:
-        wid = work.get("id") or ""
-        if wid not in FIRST_SLICE_WORKS:
-            continue
         payload = _work_payload(work, signed)
         if payload:
             out.append(payload)

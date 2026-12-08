@@ -3,12 +3,17 @@
   "entries": [
     {
       "recording": "bach/art_of_fugue/0",
-      "author": {"id": "cmrc", "name": "Classical Music Recording Critic"},
+      "author": {
+        "id": "cmrc",
+        "name": "Classical Music Recording Critic"
+      },
       "date": "2026-09-08",
       "revision": 4,
       "stars": 2,
       "reference": false,
-      "compared_with": ["bach/art_of_fugue/3"],
+      "compared_with": [
+        "bach/art_of_fugue/3"
+      ],
       "text": "Gould’s only commercial organ recording stops at Contrapunctus IX: Volume I of an Art of Fugue that never continued. The approach is pianist’s counterpoint transferred to the organ, not a finished cycle. Against the Emersons’ complete quartet it is an incomplete experiment — interesting as documentary Gould. Keep it for Gould’s oddities, not as the Art of Fugue.",
       "quotes": [],
       "consulted": [
@@ -72,16 +77,22 @@
             "note": "1962 organ capture — serviceable document; not an audiophile listening choice."
           }
         ]
-      }
+      },
+      "provenance": "human-reviewed"
     },
     {
       "recording": "bach/art_of_fugue/3",
-      "author": {"id": "cmrc", "name": "Classical Music Recording Critic"},
+      "author": {
+        "id": "cmrc",
+        "name": "Classical Music Recording Critic"
+      },
       "date": "2026-09-08",
       "revision": 4,
       "stars": 3,
       "reference": true,
-      "compared_with": ["bach/art_of_fugue/0"],
+      "compared_with": [
+        "bach/art_of_fugue/0"
+      ],
       "text": "The Emersons play the Art of Fugue as a modern string quartet: clear voice colouring, unfinished Contrapunctus XIV left mid-phrase, deathbed chorale at the close. Against Gould’s unfinished organ Volume I this is a complete argument for open-score Bach heard as four strings. Clarity without mixed-ensemble colour fights. Référence on this shelf.",
       "quotes": [],
       "consulted": [
@@ -145,7 +156,8 @@
             "note": "2003 DG studio — transparent quartet balance."
           }
         ]
-      }
+      },
+      "provenance": "human-reviewed"
     }
   ]
 }

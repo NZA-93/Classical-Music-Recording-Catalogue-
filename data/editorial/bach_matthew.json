@@ -3,12 +3,17 @@
   "entries": [
     {
       "recording": "bach/matthew/0",
-      "author": {"id": "cmrc", "name": "Classical Music Recording Critic"},
+      "author": {
+        "id": "cmrc",
+        "name": "Classical Music Recording Critic"
+      },
       "date": "2026-09-08",
       "revision": 4,
       "stars": 3,
       "reference": false,
-      "compared_with": ["bach/matthew/1"],
+      "compared_with": [
+        "bach/matthew/1"
+      ],
       "text": "Klemperer’s Philharmonia Matthew Passion is the monumental modern studio reading: slow from the first chorus, star opera and lieder cast, large choir with boys’ ripieno. Against Gardiner’s period Archiv set it is the opposite stance — opera-house weight rather than workshop clarity. Tempo remains contested; the cast still justifies the disc. The modern monument, not the Référence on this cut.",
       "quotes": [],
       "consulted": [
@@ -72,16 +77,22 @@
             "note": "Early-sixties EMI/Columbia — serviceable to clean; not a modern audiophile summit."
           }
         ]
-      }
+      },
+      "provenance": "human-reviewed"
     },
     {
       "recording": "bach/matthew/1",
-      "author": {"id": "cmrc", "name": "Classical Music Recording Critic"},
+      "author": {
+        "id": "cmrc",
+        "name": "Classical Music Recording Critic"
+      },
       "date": "2026-09-08",
       "revision": 4,
       "stars": 3,
       "reference": true,
-      "compared_with": ["bach/matthew/0"],
+      "compared_with": [
+        "bach/matthew/0"
+      ],
       "text": "Gardiner’s 1988 Archiv Matthew Passion restored the work to period instruments and a tighter drama after the large modern monuments. The Monteverdi Choir and English Baroque Soloists play with theatrical sense; Rolfe Johnson and Schmidt hold the narrative clean. Against Klemperer’s Philharmonia epic it is the other stance — workshop clarity rather than opera-house weight. Référence for the HIP studio side: start here if that is the approach you want.",
       "quotes": [],
       "consulted": [
@@ -145,7 +156,8 @@
             "note": "Snape Maltings Archiv — clear workshop balance, excellent digital-era capture."
           }
         ]
-      }
+      },
+      "provenance": "human-reviewed"
     }
   ]
 }

@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 img/
 covers.json
+outbox/
+MORNING_DIGEST.md
