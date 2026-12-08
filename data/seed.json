@@ -244,9 +244,22 @@
           "ensemble": "English Baroque Soloists",
           "label": "Archiv",
           "year": "1990s",
-          "verified": false,
-          "mbid": null,
-          "status": "candidate"
+          "verified": true,
+          "mbid": "7c701643-df97-40dd-919f-d51a052836d2",
+          "status": "candidate",
+          "editions": [
+            {
+              "id": "mb_273d767b",
+              "label": "Soli Deo Gloria",
+              "year": "2009",
+              "catno": "SDG 707",
+              "format": "CD",
+              "mbid": "273d767b-a653-4194-8df9-f34dd8b3483d",
+              "release_group_mbid": "7c701643-df97-40dd-919f-d51a052836d2",
+              "verified": true,
+              "barcode": "843183070725"
+            }
+          ]
         }
       ],
       "assessed": [
@@ -917,7 +930,9 @@
         }
       ],
       "assessed": [
-        "bach/wtc/1"
+        "bach/wtc/1",
+        "bach/wtc/0",
+        "bach/wtc/3"
       ]
     },
     {
