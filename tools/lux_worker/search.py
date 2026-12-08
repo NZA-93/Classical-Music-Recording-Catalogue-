@@ -61,6 +61,8 @@ def is_blocked_url(url: str) -> bool:
     dom = domain_of(url)
     if not dom:
         return True
+    if dom.endswith(".wikipedia.org") and dom != "en.wikipedia.org":
+        return True
     return any(dom == b or dom.endswith("." + b) for b in BLOCKED_DOMAINS)
 
 

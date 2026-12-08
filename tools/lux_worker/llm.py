@@ -211,6 +211,9 @@ class LuXClient:
                 raise PreemptedError("connection_closed", retry_after=None) from exc
             raise LLMError(f"{type(exc).__name__}: {exc}") from exc
 
+        if not raw or not raw.strip():
+            raise PreemptedError("empty_response", retry_after=5.0)
+
         try:
             data = json.loads(raw)
         except json.JSONDecodeError as exc:
