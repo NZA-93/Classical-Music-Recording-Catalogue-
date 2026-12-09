@@ -56,6 +56,11 @@ def _build_parser() -> argparse.ArgumentParser:
 
     dig_p = sub.add_parser("digest", help="Print the latest Morning Digest markdown")
     dig_p.add_argument("--state-dir", type=pathlib.Path, default=pathlib.Path(DEFAULT_STATE_DIR))
+
+    tel_p = sub.add_parser("telemetry", help="Report recent LuX WP telemetry from telemetry.jsonl")
+    tel_p.add_argument("--state-dir", type=pathlib.Path, default=pathlib.Path(DEFAULT_STATE_DIR))
+    tel_p.add_argument("--limit", type=int, default=10)
+    tel_p.add_argument("--json", action="store_true", help="Print raw JSON records")
     return ap
 
 
@@ -88,6 +93,33 @@ def main(argv: Optional[list[str]] = None) -> int:
             print("No morning digests found.", file=sys.stderr)
             return 1
         print(files[-1].read_text(encoding="utf-8"))
+        return 0
+
+    if args.cmd == "telemetry":
+        tel_path = args.state_dir.expanduser() / "telemetry.jsonl"
+        if not tel_path.is_file():
+            print("No telemetry records found.", file=sys.stderr)
+            return 1
+        rows = [json.loads(line) for line in tel_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        rows = rows[-max(1, args.limit) :]
+        if args.json:
+            print(json.dumps(rows, indent=2, ensure_ascii=False))
+            return 0
+        print("| Date | Mode | Duration | MBIDs | Works | Calls (ok/tot) | Tokens | Avg tok/s | Preempt | Checks |")
+        print("|---|---|---:|---:|---:|---:|---:|---:|---:|---|")
+        for r in rows:
+            t = r.get("telemetry") or {}
+            llm_s = t.get("llm") or {}
+            chk = r.get("checks") or {}
+            chk_str = f"V:{int(bool(chk.get('validate_ok')))}/T:{int(bool(chk.get('test_ok')))}/S:{int(bool(chk.get('site_ok')))}"
+            mode = ("dry " if r.get("dry_run") else "") + str(t.get("priority", "?"))
+            print(
+                f"| {r.get('date', '?')} | {mode} | {t.get('duration_seconds', 0.0):.1f}s | "
+                f"{r.get('identities_resolved', 0)} | {r.get('works_drafted', 0)} | "
+                f"{llm_s.get('calls_ok', 0)}/{llm_s.get('calls_total', 0)} | "
+                f"{llm_s.get('total_tokens', 0)} | {llm_s.get('avg_tok_per_sec', 0.0):.1f} | "
+                f"{r.get('preemptions', 0)} | {chk_str} |"
+            )
         return 0
 
     if args.cmd == "run":

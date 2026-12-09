@@ -622,6 +622,7 @@ def _render_digest(
     cat_works: list[dict[str, Any]],
     checks: dict[str, Any],
     counters: dict[str, int],
+    telemetry: Optional[dict[str, Any]] = None,
 ) -> str:
     by_wid = {w["id"]: w for w in cat_works}
     rows: list[tuple[float, str]] = []
@@ -679,6 +680,37 @@ def _render_digest(
             lines.append(f"- {err}")
         lines.append("")
 
+    if telemetry:
+        phases = telemetry.get("phases_seconds") or {}
+        llm_s = telemetry.get("llm") or {}
+        lines += [
+            "## LuX Performance & Telemetry",
+            f"- **Runtime:** {telemetry.get('duration_seconds', 0.0):.1f}s "
+            f"(identities {phases.get('identities', 0.0):.1f}s · "
+            f"drafting {phases.get('drafting', 0.0):.1f}s · "
+            f"checks {phases.get('checks', 0.0):.1f}s)",
+            f"- **LLM calls:** {llm_s.get('calls_ok', 0)}/{llm_s.get('calls_total', 0)} ok · "
+            f"preempted={llm_s.get('calls_preempted', 0)} · errors={llm_s.get('calls_error', 0)} · "
+            f"LLM time={llm_s.get('llm_seconds', 0.0):.1f}s",
+            f"- **Throughput:** {llm_s.get('prompt_tokens', 0)} prompt + "
+            f"{llm_s.get('completion_tokens', 0)} completion = {llm_s.get('total_tokens', 0)} tokens "
+            f"(avg {llm_s.get('avg_tok_per_sec', 0.0):.1f} tok/s)",
+        ]
+        by_model = llm_s.get("by_model") or {}
+        if by_model:
+            lines += [
+                "",
+                "| Model | Calls (ok/total) | Prompt tok | Completion tok | LLM time | Avg tok/s |",
+                "|---|---:|---:|---:|---:|---:|",
+            ]
+            for mname, m in sorted(by_model.items()):
+                lines.append(
+                    f"| `{mname}` | {m.get('ok', 0)}/{m.get('calls', 0)} | "
+                    f"{m.get('prompt_tokens', 0)} | {m.get('completion_tokens', 0)} | "
+                    f"{m.get('llm_seconds', 0.0):.1f}s | {m.get('avg_tok_per_sec', 0.0):.1f} |"
+                )
+        lines.append("")
+
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -697,17 +729,27 @@ def run_nightly(
     seed = json.loads(orig_seed_text)
     state = WorkerState(cfg.state_dir / "state.json")
     counters: dict[str, int] = {"preemptions": 0}
+    if hasattr(llm, "reset_stats"):
+        llm.reset_stats()
 
+    started_at = now_fn()
+    t_run0 = time.monotonic()
+
+    t_id0 = time.monotonic()
     id_res = resolve_identities(
         seed, state, cfg, llm, mb, now_fn=now_fn, sleep_fn=sleep_fn, counters=counters
     )
+    id_seconds = time.monotonic() - t_id0
     seed_path.write_text(json.dumps(seed, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    t_draft0 = time.monotonic()
     draft_res = draft_works(
         seed, repo, state, cfg, llm, verifier, now_fn=now_fn, sleep_fn=sleep_fn, counters=counters
     )
+    draft_seconds = time.monotonic() - t_draft0
     seed_path.write_text(json.dumps(seed, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    t_chk0 = time.monotonic()
     # Per-work validation guard: if overall validation fails, test/roll back invalid drafted works.
     v_rc, v_out = _run_cmd([cfg.python_bin, "agents/validate.py"], repo)
     if v_rc != 0 and draft_res["drafted"]:
@@ -750,8 +792,25 @@ def run_nightly(
         # Re-run validate on clean repo
         v_rc2, _ = _run_cmd([cfg.python_bin, "agents/validate.py"], repo)
         checks["validate_ok"] = v_rc2 == 0
+    checks_seconds = time.monotonic() - t_chk0
 
-    stamp = now_fn().strftime("%Y-%m-%d")
+    finished_at = now_fn()
+    total_seconds = time.monotonic() - t_run0
+    llm_stats = llm.stats_snapshot() if hasattr(llm, "stats_snapshot") else {}
+    telemetry: dict[str, Any] = {
+        "started_at": started_at.isoformat(),
+        "finished_at": finished_at.isoformat(),
+        "duration_seconds": round(total_seconds, 2),
+        "phases_seconds": {
+            "identities": round(id_seconds, 2),
+            "drafting": round(draft_seconds, 2),
+            "checks": round(checks_seconds, 2),
+        },
+        "priority": getattr(llm, "priority", "unknown"),
+        "llm": llm_stats,
+    }
+
+    stamp = finished_at.strftime("%Y-%m-%d")
     digest_md = _render_digest(
         stamp=stamp,
         dry_run=cfg.dry_run,
@@ -760,6 +819,7 @@ def run_nightly(
         cat_works=cat.get("works") or [],
         checks=checks,
         counters=counters,
+        telemetry=telemetry,
     )
     digest_dir = cfg.state_dir / "digests"
     digest_dir.mkdir(parents=True, exist_ok=True)
@@ -811,7 +871,7 @@ def run_nightly(
     if not cfg.dry_run:
         state.save()
 
-    return {
+    summary = {
         "schema": "lux-worker-summary/2",
         "version": VERSION,
         "date": stamp,
@@ -825,4 +885,12 @@ def run_nightly(
         "checks": checks,
         "digest_path": str(digest_path),
         "pr_url": pr_url,
+        "telemetry": telemetry,
     }
+
+    telemetry_path = cfg.state_dir / "telemetry.jsonl"
+    telemetry_path.parent.mkdir(parents=True, exist_ok=True)
+    with telemetry_path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(summary, ensure_ascii=False) + "\n")
+
+    return summary

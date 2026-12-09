@@ -219,6 +219,79 @@ class TestSearchVerifyAndDrafting(unittest.TestCase):
             self.assertNotIn("otto.de", json.dumps(e0))
             self.assertNotIn("dead.example.com", json.dumps(e0))
 
+    def test_llm_client_tracks_telemetry(self):
+        import io
+        from unittest.mock import patch
+        from tools.lux_worker.llm import LuXClient, PreemptedError
+
+        client = LuXClient(api_base="http://127.0.0.1:8080/v1", default_model="lux-code")
+
+        class _Resp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                self.close()
+
+        ok_payload = json.dumps({
+            "choices": [{"message": {"content": '{"ok": true}'}}],
+            "usage": {"prompt_tokens": 120, "completion_tokens": 40, "total_tokens": 160},
+        }).encode("utf-8")
+
+        with patch("urllib.request.urlopen", return_value=_Resp(ok_payload)):
+            out = client.chat_json("sys", "usr")
+        self.assertEqual(out, {"ok": True})
+
+        with patch("urllib.request.urlopen", return_value=_Resp(b"")):
+            with self.assertRaises(PreemptedError):
+                client.chat_json("sys", "usr", model="lux-code-think")
+
+        snap = client.stats_snapshot()
+        self.assertEqual(snap["calls_total"], 2)
+        self.assertEqual(snap["calls_ok"], 1)
+        self.assertEqual(snap["calls_preempted"], 1)
+        self.assertEqual(snap["calls_error"], 0)
+        self.assertEqual(snap["prompt_tokens"], 120)
+        self.assertEqual(snap["completion_tokens"], 40)
+        self.assertEqual(snap["total_tokens"], 160)
+        self.assertIn("lux-code", snap["by_model"])
+        self.assertIn("lux-code-think", snap["by_model"])
+
+    def test_digest_renders_telemetry_section(self):
+        from tools.lux_worker.pipeline import _render_digest
+
+        md = _render_digest(
+            stamp="2026-12-09",
+            dry_run=False,
+            id_res={"resolved": [], "flagged": [], "covers_added": 0},
+            draft_res={"drafted": [], "errors": []},
+            cat_works=[],
+            checks={"validate_ok": True, "test_ok": True, "site_ok": True},
+            counters={"preemptions": 0},
+            telemetry={
+                "duration_seconds": 178.4,
+                "phases_seconds": {"identities": 42.1, "drafting": 130.0, "checks": 6.3},
+                "llm": {
+                    "calls_total": 12,
+                    "calls_ok": 12,
+                    "calls_preempted": 0,
+                    "calls_error": 0,
+                    "prompt_tokens": 15000,
+                    "completion_tokens": 3000,
+                    "total_tokens": 18000,
+                    "llm_seconds": 150.0,
+                    "avg_tok_per_sec": 20.0,
+                    "by_model": {
+                        "lux-code": {"calls": 8, "ok": 8, "prompt_tokens": 8000, "completion_tokens": 1000, "llm_seconds": 50.0, "avg_tok_per_sec": 20.0},
+                    },
+                },
+            },
+        )
+        self.assertIn("## LuX Performance & Telemetry", md)
+        self.assertIn("178.4s", md)
+        self.assertIn("15000 prompt + 3000 completion = 18000 tokens", md)
+        self.assertIn("`lux-code`", md)
+
 
 if __name__ == "__main__":
     unittest.main()

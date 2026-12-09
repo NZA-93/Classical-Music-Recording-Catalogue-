@@ -8,6 +8,7 @@ import json
 import os
 import re
 import socket
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -143,6 +144,102 @@ class LuXClient:
         self.api_key = api_key if api_key is not None else os.environ.get("LUX_API_KEY")
         self.timeout = timeout
         self.temperature = temperature
+        self.reset_stats()
+
+    def reset_stats(self) -> None:
+        self._stats: dict[str, Any] = {
+            "calls_total": 0,
+            "calls_ok": 0,
+            "calls_preempted": 0,
+            "calls_error": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "llm_seconds": 0.0,
+            "ok_llm_seconds": 0.0,
+            "by_model": {},
+        }
+
+    def _record_call(
+        self,
+        model_name: str,
+        elapsed: float,
+        outcome: str,
+        usage: Optional[dict[str, Any]] = None,
+    ) -> None:
+        s = self._stats
+        s["calls_total"] += 1
+        s["llm_seconds"] += elapsed
+        if outcome == "ok":
+            s["calls_ok"] += 1
+            s["ok_llm_seconds"] += elapsed
+        elif outcome == "preempted":
+            s["calls_preempted"] += 1
+        else:
+            s["calls_error"] += 1
+
+        pt = int((usage or {}).get("prompt_tokens") or 0)
+        ct = int((usage or {}).get("completion_tokens") or 0)
+        tt = int((usage or {}).get("total_tokens") or (pt + ct))
+        s["prompt_tokens"] += pt
+        s["completion_tokens"] += ct
+        s["total_tokens"] += tt
+
+        m = s["by_model"].setdefault(
+            model_name,
+            {
+                "calls": 0,
+                "ok": 0,
+                "preempted": 0,
+                "errors": 0,
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "llm_seconds": 0.0,
+                "ok_llm_seconds": 0.0,
+            },
+        )
+        m["calls"] += 1
+        m["llm_seconds"] += elapsed
+        if outcome == "ok":
+            m["ok"] += 1
+            m["ok_llm_seconds"] += elapsed
+        elif outcome == "preempted":
+            m["preempted"] += 1
+        else:
+            m["errors"] += 1
+        m["prompt_tokens"] += pt
+        m["completion_tokens"] += ct
+
+    def stats_snapshot(self) -> dict[str, Any]:
+        s = self._stats
+        ok_s = s["ok_llm_seconds"]
+        avg_tps = round(s["completion_tokens"] / ok_s, 1) if ok_s > 0 and s["completion_tokens"] > 0 else 0.0
+        by_model = {}
+        for name, m in s["by_model"].items():
+            m_ok_s = m["ok_llm_seconds"]
+            m_tps = round(m["completion_tokens"] / m_ok_s, 1) if m_ok_s > 0 and m["completion_tokens"] > 0 else 0.0
+            by_model[name] = {
+                "calls": m["calls"],
+                "ok": m["ok"],
+                "preempted": m["preempted"],
+                "errors": m["errors"],
+                "prompt_tokens": m["prompt_tokens"],
+                "completion_tokens": m["completion_tokens"],
+                "llm_seconds": round(m["llm_seconds"], 2),
+                "avg_tok_per_sec": m_tps,
+            }
+        return {
+            "calls_total": s["calls_total"],
+            "calls_ok": s["calls_ok"],
+            "calls_preempted": s["calls_preempted"],
+            "calls_error": s["calls_error"],
+            "prompt_tokens": s["prompt_tokens"],
+            "completion_tokens": s["completion_tokens"],
+            "total_tokens": s["total_tokens"],
+            "llm_seconds": round(s["llm_seconds"], 2),
+            "avg_tok_per_sec": avg_tps,
+            "by_model": by_model,
+        }
 
     def health(self) -> bool:
         base = self.api_base[:-3] if self.api_base.endswith("/v1") else self.api_base
@@ -162,9 +259,10 @@ class LuXClient:
         max_tokens: int = 1600,
         temperature: Optional[float] = None,
     ) -> dict[str, Any]:
+        model_name = model or self.default_model
         url = f"{self.api_base}/chat/completions"
         payload = {
-            "model": model or self.default_model,
+            "model": model_name,
             "temperature": self.temperature if temperature is None else temperature,
             "max_tokens": max_tokens,
             "messages": [
@@ -186,12 +284,15 @@ class LuXClient:
         req = urllib.request.Request(
             url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST"
         )
+        t0 = time.monotonic()
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                 raw = resp.read().decode("utf-8")
         except urllib.error.HTTPError as exc:
+            elapsed = time.monotonic() - t0
             try:
                 if exc.code in (503, 429):
+                    self._record_call(model_name, elapsed, "preempted")
                     retry_hdr = exc.headers.get("Retry-After") if exc.headers else None
                     raise PreemptedError(
                         f"http_{exc.code}", retry_after=parse_retry_after(retry_hdr)
@@ -201,26 +302,41 @@ class LuXClient:
                     detail = exc.read().decode("utf-8", errors="replace")[:300]
                 except Exception:
                     pass
+                self._record_call(model_name, elapsed, "error")
                 raise LLMError(f"HTTP {exc.code}: {detail}") from exc
             finally:
                 exc.close()
         except (socket.timeout, TimeoutError) as exc:
+            self._record_call(model_name, time.monotonic() - t0, "preempted")
             raise PreemptedError("timeout", retry_after=None) from exc
         except Exception as exc:
+            elapsed = time.monotonic() - t0
             if _is_connection_preemption(exc):
+                self._record_call(model_name, elapsed, "preempted")
                 raise PreemptedError("connection_closed", retry_after=None) from exc
+            self._record_call(model_name, elapsed, "error")
             raise LLMError(f"{type(exc).__name__}: {exc}") from exc
 
+        elapsed = time.monotonic() - t0
         if not raw or not raw.strip():
+            self._record_call(model_name, elapsed, "preempted")
             raise PreemptedError("empty_response", retry_after=5.0)
 
         try:
             data = json.loads(raw)
         except json.JSONDecodeError as exc:
+            self._record_call(model_name, elapsed, "error")
             raise LLMError(f"non-JSON response from endpoint: {exc}") from exc
 
         choices = data.get("choices") or []
         if not choices or not isinstance(choices[0], dict):
+            self._record_call(model_name, elapsed, "error")
             raise LLMError("endpoint response missing choices[0]")
         content = (choices[0].get("message") or {}).get("content") or ""
-        return extract_json_object(content)
+        try:
+            parsed = extract_json_object(content)
+        except LLMError:
+            self._record_call(model_name, elapsed, "error", data.get("usage"))
+            raise
+        self._record_call(model_name, elapsed, "ok", data.get("usage"))
+        return parsed
