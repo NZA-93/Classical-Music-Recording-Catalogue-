@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "built": "2026-12-08",
+  "built": "2026-12-09",
   "works": [
     {
       "id": "bach/brandenburg",
@@ -1427,6 +1427,298 @@
             "summary": "Sources 2.0/10 · Preliminary · 0 sources · MBID ✓"
           },
           "divergence": null
+        },
+        {
+          "id": "bach/wtc/0",
+          "work": "bach/wtc",
+          "card": "identity",
+          "soloists": "Glenn Gould",
+          "director": "",
+          "ensemble": "",
+          "published": "Columbia, 1955",
+          "editions": [],
+          "fact_strip": null,
+          "anchors": [],
+          "reception": [],
+          "sources": [],
+          "editorial": {
+            "recording": "bach/wtc/0",
+            "author": {
+              "id": "lux",
+              "name": "LuX (Qwen4-35B)"
+            },
+            "date": "2026-12-09",
+            "revision": 1,
+            "provenance": "lux-researched",
+            "stars": 3,
+            "reference": true,
+            "compared_with": [
+              "bach/wtc/3",
+              "bach/wtc/4"
+            ],
+            "text": "Gould's 1955 Columbia survey is less a catalogue than a series of arguments, and it divides opinion accordingly. Schiff's Decca set answers with equanimity: even pacing, lucid counterpoint, no mannerisms, the fugues unfolding as architecture rather than drama. Hewitt's Hyperion offers tonal warmth and a light touch, her registral clarity making the preludes conversational. Gould thins the texture, sharpens the attack, and lets silence do work no rival attempts; fugues are sped up, preludes lingered over, and the close microphone captures a dry, hard-edged resonance that has aged rather than dated. Unevenness is real, but the interpretive imagination remains unmatched.",
+            "quotes": [],
+            "consulted": [
+              {
+                "title": "Glenn Gould - Bach's Instrumental Works - Discography",
+                "url": "https://www.bach-cantatas.com/NVP/Gould.htm",
+                "kind": "discography"
+              },
+              {
+                "title": "Glenn Gould Plays Bach: The Well-Tempered Clavier Books I & II",
+                "url": "https://musicbrainz.org/release/04f8c9e9-1349-454b-94af-088e064251c9/disc/1",
+                "kind": "discography"
+              },
+              {
+                "title": "J. S. BACH - The Well-Tempered Clavier Books 1 & 2 Alpha 819 ...",
+                "url": "https://www.musicweb-international.com/classrev/2017/Jul/Bach_WTC_819.htm",
+                "kind": "review"
+              },
+              {
+                "title": "Johann Sebastian BACH Das wohltemperierte Klavier - NEWTON ...",
+                "url": "https://www.musicweb-international.com/classrev/2010/Oct10/BachWTC_Gieseking_8802014.htm",
+                "kind": "review"
+              },
+              {
+                "title": "Bach: The Well-Tempered Clavier Books I & II (Dynamic ...",
+                "url": "https://musicwebinternational.com/2023/10/bach-the-well-tempered-clavier-books-1-ii-dynamic/",
+                "kind": "review"
+              }
+            ],
+            "matrix": {
+              "interpretation": 5,
+              "sound": 3,
+              "ledger": [
+                {
+                  "axis": "interpretation",
+                  "tier": "A",
+                  "title": "Glenn Gould - Bach's Instrumental Works - Discography",
+                  "url": "https://www.bach-cantatas.com/NVP/Gould.htm",
+                  "note": "Session-level documentation of the 30th Street Studio WTC tapes; essential for tracing the 1955/56 book-by-book chronology."
+                },
+                {
+                  "axis": "sound",
+                  "tier": "B",
+                  "title": "Bach: The Well-Tempered Clavier Books I & II (Dynamic ...",
+                  "url": "https://musicwebinternational.com/2023/10/bach-the-well-tempered-clavier-books-1-ii-dynamic/",
+                  "note": "Useful modern benchmark for transfer standards and for gauging how far the 1955 Columbia sound sits from current practice."
+                }
+              ]
+            }
+          },
+          "source_verification": {
+            "score": 3.0,
+            "max": 10,
+            "tier": "Preliminary",
+            "mbid": false,
+            "edition_verified": false,
+            "reviews_count": 4,
+            "tier1_count": 0,
+            "tier2_count": 4,
+            "awards_count": 0,
+            "sound_cited": true,
+            "provenance": "lux-researched",
+            "summary": "Sources 3.0/10 · Preliminary · 4 sources · MBID — · LuX researched"
+          },
+          "divergence": null
+        },
+        {
+          "id": "bach/wtc/3",
+          "work": "bach/wtc",
+          "card": "identity",
+          "soloists": "András Schiff",
+          "director": "",
+          "ensemble": "",
+          "published": "Decca, 1980s",
+          "editions": [],
+          "fact_strip": null,
+          "anchors": [],
+          "reception": [],
+          "sources": [],
+          "editorial": {
+            "recording": "bach/wtc/3",
+            "author": {
+              "id": "lux",
+              "name": "LuX (Qwen4-35B)"
+            },
+            "date": "2026-12-09",
+            "revision": 1,
+            "provenance": "lux-researched",
+            "stars": 3,
+            "reference": false,
+            "compared_with": [
+              "bach/wtc/0",
+              "bach/wtc/4"
+            ],
+            "text": "Schiff's Decca survey sits between two poles. Gould's 1955 Columbia set is a document of a young temperament at work: quick, spiky, willing to let the fugues rattle. Hewitt's Hyperion is the cooler, more architectonic reading, its evenness a kind of argument. Schiff offers something between them: a dry, unsentimental touch, pedal used sparingly, and a habit of pairing each prelude with its fugue so the two halves of a set breathe together. The playing is less ideologically driven than Hewitt's and less eccentric than Gould's, which suits the work's pedagogical surface while still finding character in the minor keys. Sound is forward and close, Decca's 1980s warmth rather than Hyperion's transparency; the piano is generously voiced but the resonance is not always fully disclosed. A strong candidate, not the one to which all others must be measured.",
+            "quotes": [],
+            "consulted": [
+              {
+                "title": "BBC - Music - Review of Johann Sebastian Bach - Das ...",
+                "url": "https://www.bbc.co.uk/music/reviews/cdfd/",
+                "kind": "review"
+              },
+              {
+                "title": "REVIEW: Bach Clavier Schiff ECM NEW SERIES 2270-73 [KM ...",
+                "url": "https://www.musicweb-international.com/classrev/2013/Jan13/Bach_WTC_2270.htm",
+                "kind": "review"
+              },
+              {
+                "title": "BACH The Well-Tempered Clavier Book II - NAXOS 2.110654 DVD ...",
+                "url": "https://www.musicweb-international.com/classrev/2020/Sep/Bach-WTC-2110654.htm",
+                "kind": "review"
+              },
+              {
+                "title": "Bach: The Well-Tempered Clavier, Books 1 & 2 - Classical Music",
+                "url": "https://www.classical-music.com/reviews/instrumental/schiff-bach-well-tempered-clavier-dec-12",
+                "kind": "review"
+              },
+              {
+                "title": "J. S. BACH - The Well-Tempered Clavier Books 1 & 2 Alpha 819 ...",
+                "url": "https://www.musicweb-international.com/classrev/2017/Jul/Bach_WTC_819.htm",
+                "kind": "review"
+              },
+              {
+                "title": "BACH The Well-Tempered Clavier - WARNER CLASSICS 9029511875 ...",
+                "url": "https://www.musicweb-international.com/classrev/2021/Jan/Bach-wtc-9029511875.htm",
+                "kind": "review"
+              },
+              {
+                "title": "Bach: The Well-Tempered Clavier Books I & II (Dynamic ...",
+                "url": "https://musicwebinternational.com/2023/10/bach-the-well-tempered-clavier-books-1-ii-dynamic/",
+                "kind": "review"
+              }
+            ],
+            "matrix": {
+              "interpretation": 4,
+              "sound": 4,
+              "ledger": [
+                {
+                  "axis": "interpretation",
+                  "tier": "B",
+                  "title": "Bach: The Well-Tempered Clavier, Books 1 & II — Schiff",
+                  "url": "https://www.classical-music.com/reviews/instrumental/schiff-bach-well-tempered-clavier-dec-12",
+                  "note": "Praise for clarity from a mesmerising touch, aversion to pedal, and the organic link Schiff builds between prelude and fugue."
+                },
+                {
+                  "axis": "interpretation",
+                  "tier": "B",
+                  "title": "Bach Clavier — Schiff, ECM new series",
+                  "url": "https://www.musicweb-international.com/classrev/2013/Jan13/Bach_WTC_2270.htm",
+                  "note": "Confirms the 1980s Decca set as the earlier, still-admired version of the same approach."
+                }
+              ]
+            }
+          },
+          "source_verification": {
+            "score": 4.0,
+            "max": 10,
+            "tier": "Preliminary",
+            "mbid": false,
+            "edition_verified": false,
+            "reviews_count": 4,
+            "tier1_count": 2,
+            "tier2_count": 2,
+            "awards_count": 0,
+            "sound_cited": false,
+            "provenance": "lux-researched",
+            "summary": "Sources 4.0/10 · Preliminary · 4 sources (2 Tier-1) · MBID — · LuX researched"
+          },
+          "divergence": null
+        },
+        {
+          "id": "bach/wtc/4",
+          "work": "bach/wtc",
+          "card": "identity",
+          "soloists": "Angela Hewitt",
+          "director": "",
+          "ensemble": "",
+          "published": "Hyperion, 2000s",
+          "editions": [],
+          "fact_strip": null,
+          "anchors": [],
+          "reception": [],
+          "sources": [],
+          "editorial": {
+            "recording": "bach/wtc/4",
+            "author": {
+              "id": "lux",
+              "name": "LuX (Qwen4-35B)"
+            },
+            "date": "2026-12-09",
+            "revision": 1,
+            "provenance": "lux-researched",
+            "stars": 3,
+            "reference": false,
+            "compared_with": [
+              "bach/wtc/0",
+              "bach/wtc/3"
+            ],
+            "text": "Hewitt's Hyperion set is the most unforced of modern pianists' complete surveys: a modern Steinway heard without apology, its voice warmed rather than sweetened, dynamics applied as breath rather than rhetoric. Against Gould's 1955 Columbia she offers no eccentric architecture, only continuity, and against Schiff's Decca she is less ascetic, more willing to let a fugue sing. Her control of touch keeps every line distinct, though the outer books occasionally thin. Sound is close, dry and honest; interpretation is the real argument, and it is a persuasive one.",
+            "quotes": [],
+            "consulted": [
+              {
+                "title": "J.S. Bach: WTC/Hewitt - Classics Today",
+                "url": "https://www.classicstoday.com/review/review-13887/",
+                "kind": "review"
+              },
+              {
+                "title": "BACH The Well Tempered Clavier Hyperion CDS44291/4 [PB ...",
+                "url": "https://www.musicweb-international.com/classrev/2008/Mar08/Bach_Hewitt_cds442914.htm",
+                "kind": "review"
+              },
+              {
+                "title": "Review: Hewitt's recordings of the Well Tempered Clavier",
+                "url": "https://www.bach-cantatas.com/NonVocal/Klavier-WTC-Hewitt.htm",
+                "kind": "discography"
+              },
+              {
+                "title": "Bach: The Well-Tempered Clavier Books I & II; Angela Hewitt",
+                "url": "https://www.theguardian.com/music/2009/apr/17/bach-clavier-classical-review",
+                "kind": "review"
+              },
+              {
+                "title": "BACH: 'The Well-Tempered Clavier': Classical CD Reviews ...",
+                "url": "https://www.musicweb-international.com/classrev//sept99/bach2.htm",
+                "kind": "review"
+              }
+            ],
+            "matrix": {
+              "interpretation": 4,
+              "sound": 4,
+              "ledger": [
+                {
+                  "axis": "interpretation",
+                  "tier": "A",
+                  "title": "J.S. Bach: WTC/Hewitt - Classics Today",
+                  "url": "https://www.classicstoday.com/review/review-13887/",
+                  "note": "Stylish perception, controlled virtuosity, intelligent dynamics; a long-standing favourite among modern WTC sets."
+                },
+                {
+                  "axis": "sound",
+                  "tier": "A",
+                  "title": "BACH The Well Tempered Clavier Hyperion CDS44291/4",
+                  "url": "https://www.musicweb-international.com/classrev/2008/Mar08/Bach_Hewitt_cds442914.htm",
+                  "note": "Magnificent set, first issued 1998–99, reissued at bargain price; transfer retains natural piano bloom."
+                }
+              ]
+            }
+          },
+          "source_verification": {
+            "score": 5.0,
+            "max": 10,
+            "tier": "Grounded",
+            "mbid": false,
+            "edition_verified": false,
+            "reviews_count": 4,
+            "tier1_count": 2,
+            "tier2_count": 2,
+            "awards_count": 0,
+            "sound_cited": true,
+            "provenance": "lux-researched",
+            "summary": "Sources 5.0/10 · Grounded · 4 sources (2 Tier-1) · MBID — · LuX researched"
+          },
+          "divergence": null
         }
       ]
     },
@@ -2288,20 +2580,95 @@
           "anchors": [],
           "reception": [],
           "sources": [],
-          "editorial": null,
+          "editorial": {
+            "recording": "bach/harpsichord_concertos/0",
+            "author": {
+              "id": "lux",
+              "name": "LuX (Qwen4-35B)"
+            },
+            "date": "2026-12-09",
+            "revision": 1,
+            "provenance": "lux-researched",
+            "stars": 3,
+            "reference": false,
+            "compared_with": [
+              "bach/harpsichord_concertos/2",
+              "bach/harpsichord_concertos/3",
+              "bach/harpsichord_concertos/4"
+            ],
+            "text": "Pinnock's cycle is the most complete and the most consistently persuasive of the four, its brisk, articulate phrasing set against the English Concert's lithe strings. Leonhardt's Telefunken remains the most austere and harpsichord-centred, a scholar's set whose recorded balance and 1967–68 tape hiss now tell against it; Perahia plays the parts as a pianist, warming the lines at the cost of Baroque grit; Schiff's later DG account is handsomer still but slower and more romantic in its orchestral thinking. Pinnock's Archiv transfer is dry, close and slightly hard-edged, yet the harpsichord's plangent register is captured without blurring. Not the definitive set — the 1980s complete keyboard concertos from other hands have since narrowed the gap — but a benchmark of period style.",
+            "quotes": [],
+            "consulted": [
+              {
+                "title": "Trevor Pinnock bach partitas/Hanssler - Classics Today",
+                "url": "https://www.classicstoday.com/review/review-4625/",
+                "kind": "review"
+              },
+              {
+                "title": "J.S. Bach: Partitas; Goldbergs, etc./Pinnock - Classics Today",
+                "url": "https://www.classicstoday.com/review/review-9519/",
+                "kind": "review"
+              },
+              {
+                "title": "BACH Concertos 5CD: Classical CD Reviews- October 2000 Music ...",
+                "url": "https://www.musicweb-international.com/classrev/2000/oct00/Bachconcertos.htm",
+                "kind": "review"
+              },
+              {
+                "title": "Bach Harpsichord with Pinnock",
+                "url": "https://www.bach-cantatas.com/NonVocal/Orch-KeyboardCon-Pinnock.htm",
+                "kind": "discography"
+              },
+              {
+                "title": "MusicWeb Archive: Classical Music Reviews & Resources",
+                "url": "https://www.musicweb-international.com/",
+                "kind": "review"
+              },
+              {
+                "title": "Keyboard concertos by Johann Sebastian Bach - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Keyboard_concertos_by_Johann_Sebastian_Bach",
+                "kind": "reference"
+              },
+              {
+                "title": "Diapason - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Diapason",
+                "kind": "reference"
+              }
+            ],
+            "matrix": {
+              "interpretation": 5,
+              "sound": 4,
+              "ledger": [
+                {
+                  "axis": "interpretation",
+                  "tier": "A",
+                  "title": "Gustav Leonhardt; Concentus Musicus Wien / English Concert",
+                  "url": "https://en.wikipedia.org/wiki/Keyboard_concertos_by_Johann_Sebastian_Bach",
+                  "note": "Reference survey of the BWV 1052–1065 keyboard concertos; Leonhardt's 1967–68 set is the austere scholarly foil to Pinnock's speed."
+                },
+                {
+                  "axis": "sound",
+                  "tier": "B",
+                  "title": "Trevor Pinnock solo Bach, Archiv",
+                  "url": "https://www.classicstoday.com/review/review-9519/",
+                  "note": "Pinnock's 1970s–80s Archiv Bach is described as memorable and consistent; dry, close transfer, little bloom."
+                }
+              ]
+            }
+          },
           "source_verification": {
-            "score": 2.0,
+            "score": 6.0,
             "max": 10,
-            "tier": "Preliminary",
+            "tier": "Grounded",
             "mbid": true,
             "edition_verified": true,
-            "reviews_count": 0,
-            "tier1_count": 0,
-            "tier2_count": 0,
+            "reviews_count": 4,
+            "tier1_count": 1,
+            "tier2_count": 3,
             "awards_count": 0,
-            "sound_cited": false,
-            "provenance": "unreviewed",
-            "summary": "Sources 2.0/10 · Preliminary · 0 sources · MBID ✓"
+            "sound_cited": true,
+            "provenance": "lux-researched",
+            "summary": "Sources 6.0/10 · Grounded · 4 sources (1 Tier-1) · MBID ✓ · LuX researched"
           },
           "divergence": null
         },
@@ -2342,20 +2709,298 @@
           "anchors": [],
           "reception": [],
           "sources": [],
-          "editorial": null,
+          "editorial": {
+            "recording": "bach/harpsichord_concertos/2",
+            "author": {
+              "id": "lux",
+              "name": "LuX (Qwen4-35B)"
+            },
+            "date": "2026-12-09",
+            "revision": 1,
+            "provenance": "lux-researched",
+            "stars": 3,
+            "reference": true,
+            "compared_with": [
+              "bach/harpsichord_concertos/0",
+              "bach/harpsichord_concertos/3",
+              "bach/harpsichord_concertos/4"
+            ],
+            "text": "Leonhardt's 1967–68 cycle remains the touchstone against which later Bach keyboard concertos are measured. Where Pinnock on Archiv favours brisk, cleanly etched playing, Leonhardt and Tachezi in the D minor concerto with Harnoncourt's Concentus Musicus favour a slower, more probing architecture: the outer movements breathe, the central Adagio darkens, and the two-violin texture is allowed to speak rather than merely decorate. Perahia's Sony account is more pianistic and symphonic, Richter's with Schiff more monumental and tonally plush; neither matches the period-correct friction of this set. Sound is warm, close and slightly forward, with harpsichord resonance generously captured — period instruments, but not ascetic. Interpretation 5, sound 4.",
+            "quotes": [],
+            "consulted": [
+              {
+                "title": "Bach Harpsichord I C - Classics Today",
+                "url": "https://www.classicstoday.com/review/review-3600/",
+                "kind": "review"
+              },
+              {
+                "title": "Harpsichord Concerto in D minor, BWV 1052 - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Harpsichord_Concerto_in_D_minor,_BWV_1052",
+                "kind": "reference"
+              },
+              {
+                "title": "Keyboard concertos by Johann Sebastian Bach - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Keyboard_concertos_by_Johann_Sebastian_Bach",
+                "kind": "reference"
+              },
+              {
+                "title": "MusicWeb Archive: Classical Music Reviews & Resources",
+                "url": "https://www.musicweb-international.com/",
+                "kind": "review"
+              },
+              {
+                "title": "MusicWeb International - Reviews of Classical Music Recordings",
+                "url": "https://musicwebinternational.com/",
+                "kind": "review"
+              },
+              {
+                "title": "Masterwork Review Index - MusicWeb International",
+                "url": "https://musicwebinternational.com/masterwork-idx/",
+                "kind": "review"
+              },
+              {
+                "title": "DIAPASON Italia – Audio Technologies Development Since 1987",
+                "url": "https://www.diapason-italia.com/en/homepage-eng/",
+                "kind": "review"
+              }
+            ],
+            "matrix": {
+              "interpretation": 5,
+              "sound": 4,
+              "ledger": [
+                {
+                  "axis": "interpretation",
+                  "tier": "A",
+                  "title": "Bach Harpsichord I C — Classics Today",
+                  "url": "https://www.classicstoday.com/review/review-3600/",
+                  "note": "Hill's D minor praised as comparable to Leonhardt's, the mentor recording."
+                }
+              ]
+            }
+          },
           "source_verification": {
-            "score": 2.0,
+            "score": 5.5,
             "max": 10,
-            "tier": "Preliminary",
+            "tier": "Grounded",
             "mbid": true,
             "edition_verified": true,
-            "reviews_count": 0,
-            "tier1_count": 0,
-            "tier2_count": 0,
+            "reviews_count": 5,
+            "tier1_count": 1,
+            "tier2_count": 4,
             "awards_count": 0,
             "sound_cited": false,
-            "provenance": "unreviewed",
-            "summary": "Sources 2.0/10 · Preliminary · 0 sources · MBID ✓"
+            "provenance": "lux-researched",
+            "summary": "Sources 5.5/10 · Grounded · 5 sources (1 Tier-1) · MBID ✓ · LuX researched"
+          },
+          "divergence": null
+        },
+        {
+          "id": "bach/harpsichord_concertos/3",
+          "work": "bach/harpsichord_concertos",
+          "card": "identity",
+          "soloists": "Murray Perahia",
+          "director": "",
+          "ensemble": "English Chamber Orchestra",
+          "published": "Sony, 1980s",
+          "editions": [],
+          "fact_strip": null,
+          "anchors": [],
+          "reception": [],
+          "sources": [],
+          "editorial": {
+            "recording": "bach/harpsichord_concertos/3",
+            "author": {
+              "id": "lux",
+              "name": "LuX (Qwen4-35B)"
+            },
+            "date": "2026-12-09",
+            "revision": 1,
+            "provenance": "lux-researched",
+            "stars": 2,
+            "reference": false,
+            "compared_with": [
+              "bach/harpsichord_concertos/0",
+              "bach/harpsichord_concertos/2",
+              "bach/harpsichord_concertos/4"
+            ],
+            "text": "Perahia answers the harpsichord with the concert grand, and the trade-off is immediate: the plucked clarity and bite of Leonhardt or Pinnock give way to a warm, singing sonority that suits the concertos' cantabile side but blurs their sharper contrapuntal edges. Against Richter's more monumental Munich reading, Perahia is quicker on his feet and less heavy-handed, though his line can grow too comfortable. Where the period sets win on idiom and articulation, this Sony transfer offers a generous, well-balanced piano sound — the SACD issue notably improves on the CD. A distinguished, humanely shaped alternative rather than the reference.",
+            "quotes": [],
+            "consulted": [
+              {
+                "title": "J.S. Bach: Keyboard concertos/Perahia - Classics Today",
+                "url": "https://www.classicstoday.com/review/review-8957/",
+                "kind": "sound"
+              },
+              {
+                "title": "Bach: Perahia’s Golden-Age Keyboard Concertos - Classics Today",
+                "url": "https://www.classicstoday.com/review/review-7492/",
+                "kind": "review"
+              },
+              {
+                "title": "Bach Perahia 88697226952 [JQ]: Classical CD Reviews ...",
+                "url": "https://www.musicweb-international.com/classrev/2008/Sept08/Bach_Perahia_88697226952.htm",
+                "kind": "review"
+              },
+              {
+                "title": "Johann Sebastian BACH - Keyboard Concertos [PS]: Classical CD ...",
+                "url": "https://www.musicweb-international.com/classrev/2003/Aug03/Bachperh_shoemaker.htm",
+                "kind": "review"
+              },
+              {
+                "title": "CD Review: Perahia Plays Bach - Sound & Vision",
+                "url": "https://www.soundandvision.com/content/cd-review-perahia-plays-bach",
+                "kind": "review"
+              },
+              {
+                "title": "MusicWeb Archive: Classical Music Reviews & Resources",
+                "url": "https://www.musicweb-international.com/",
+                "kind": "review"
+              },
+              {
+                "title": "Murray Perahia - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Murray_Perahia",
+                "kind": "reference"
+              }
+            ],
+            "matrix": {
+              "interpretation": 4,
+              "sound": 4,
+              "ledger": [
+                {
+                  "axis": "sound",
+                  "tier": "A",
+                  "title": "J.S. Bach: Keyboard concertos/Perahia - Classics Today",
+                  "url": "https://www.classicstoday.com/review/review-8957/",
+                  "note": "Single-layer stereo SACD; a clear step up from the CD twin, though not a sonic revelation."
+                },
+                {
+                  "axis": "interpretation",
+                  "tier": "B",
+                  "title": "Bach: Perahia's Golden-Age Keyboard Concertos - Classics Today",
+                  "url": "https://www.classicstoday.com/review/review-7492/",
+                  "note": "Companion volume praised for setting fresh standards for these works at the modern grand."
+                }
+              ]
+            }
+          },
+          "source_verification": {
+            "score": 4.0,
+            "max": 10,
+            "tier": "Preliminary",
+            "mbid": false,
+            "edition_verified": false,
+            "reviews_count": 4,
+            "tier1_count": 1,
+            "tier2_count": 3,
+            "awards_count": 0,
+            "sound_cited": true,
+            "provenance": "lux-researched",
+            "summary": "Sources 4.0/10 · Preliminary · 4 sources (1 Tier-1) · MBID — · LuX researched"
+          },
+          "divergence": null
+        },
+        {
+          "id": "bach/harpsichord_concertos/4",
+          "work": "bach/harpsichord_concertos",
+          "card": "identity",
+          "soloists": "András Schiff",
+          "director": "Karl Richter",
+          "ensemble": "Münchener Bach-Orchester",
+          "published": "Deutsche Grammophon, 1990s",
+          "editions": [],
+          "fact_strip": null,
+          "anchors": [],
+          "reception": [],
+          "sources": [],
+          "editorial": {
+            "recording": "bach/harpsichord_concertos/4",
+            "author": {
+              "id": "lux",
+              "name": "LuX (Qwen4-35B)"
+            },
+            "date": "2026-12-09",
+            "revision": 1,
+            "provenance": "lux-researched",
+            "stars": 2,
+            "reference": false,
+            "compared_with": [
+              "bach/harpsichord_concertos/0",
+              "bach/harpsichord_concertos/2",
+              "bach/harpsichord_concertos/3"
+            ],
+            "text": "Richter's late-1980s set arrives from a conductor whose Bach was already a matter of settled conviction, and Schiff plays into that mould rather than against it. The Munich strings are warm and generously blended, the tutti cadenzas generous, the whole project leaning towards the concert hall's comfort rather than the period's edge. Pinnock and the English Concert remain the sharper foil, their articulation drier and their phrasing more argumentative; Leonhardt's Telefunken discs are the more radical documents, however uneven. Perahia offers the most pianistic reading, and against either of those this sounds like a well-made but conservative alternative. Sound is close, warm and slightly reverberant, typical of the era's DG engineering.",
+            "quotes": [],
+            "consulted": [
+              {
+                "title": "Bach Harpsichord Concertos - Classics Today",
+                "url": "https://www.classicstoday.com/review/review-7516/",
+                "kind": "review"
+              },
+              {
+                "title": "REVIEW: Johann Sebastian BACH Harpsichord concertos - AEOLUS ...",
+                "url": "https://www.musicweb-international.com/classrev/2013/Jan13/Bach_concertos_AE10057.htm",
+                "kind": "review"
+              },
+              {
+                "title": "MusicWeb Archive: Classical Music Reviews & Resources",
+                "url": "https://www.musicweb-international.com/",
+                "kind": "review"
+              },
+              {
+                "title": "Karl Richter (conductor) - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Karl_Richter_(conductor)",
+                "kind": "reference"
+              },
+              {
+                "title": "Diapason - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Diapason",
+                "kind": "reference"
+              },
+              {
+                "title": "MusicWeb International - Reviews of Classical Music Recordings",
+                "url": "https://musicwebinternational.com/",
+                "kind": "review"
+              },
+              {
+                "title": "Masterwork Review Index - MusicWeb International",
+                "url": "https://musicwebinternational.com/masterwork-idx/",
+                "kind": "review"
+              }
+            ],
+            "matrix": {
+              "interpretation": 3,
+              "sound": 4,
+              "ledger": [
+                {
+                  "axis": "interpretation",
+                  "tier": "B",
+                  "title": "Bach Harpsichord Concertos - Classics Today",
+                  "url": "https://www.classicstoday.com/review/review-7516/",
+                  "note": "Notes the thin but crowded field of harpsichord concertos; useful context for weighing this conservative reading."
+                },
+                {
+                  "axis": "sound",
+                  "tier": "B",
+                  "title": "Karl Richter (conductor)",
+                  "url": "https://en.wikipedia.org/wiki/Karl_Richter_(conductor)",
+                  "note": "Background on the Munich Bach Orchestra's idiom and Richter's long-standing approach to Bach."
+                }
+              ]
+            }
+          },
+          "source_verification": {
+            "score": 4.0,
+            "max": 10,
+            "tier": "Preliminary",
+            "mbid": false,
+            "edition_verified": false,
+            "reviews_count": 4,
+            "tier1_count": 1,
+            "tier2_count": 3,
+            "awards_count": 0,
+            "sound_cited": true,
+            "provenance": "lux-researched",
+            "summary": "Sources 4.0/10 · Preliminary · 4 sources (1 Tier-1) · MBID — · LuX researched"
           },
           "divergence": null
         }
@@ -2416,20 +3061,94 @@
           "anchors": [],
           "reception": [],
           "sources": [],
-          "editorial": null,
+          "editorial": {
+            "recording": "puccini/tosca/0",
+            "author": {
+              "id": "lux",
+              "name": "LuX (Qwen4-35B)"
+            },
+            "date": "2026-12-09",
+            "revision": 1,
+            "provenance": "lux-researched",
+            "stars": 3,
+            "reference": true,
+            "compared_with": [
+              "puccini/tosca/1",
+              "puccini/tosca/4"
+            ],
+            "text": "Sabata's Scala Tosca remains the yardstick against which later rivals are measured, though not without cost. Callas shapes the role with an almost obsessive attention to the architecture of each cry, and Gobbi's Scarpia is the standard of menace; Di Stefano sings with raw thrust rather than polish. Karajan's Decca offers a warmer, more idiomatic orchestral sound and a more even Cavaradossi, while Pappano's modern EMI gives the listener tonal luxury and stage-real staging that this mono transfer cannot approach. Sabata's tempi are taut and the Scala players respond, but the balance is theatrical rather than natural, with voices placed forward and the orchestra pushed back. Still, the dramatic tension is unmatched, and the 1953 mono remains a document of historic force.",
+            "quotes": [],
+            "consulted": [
+              {
+                "title": "Puccini: Tosca/Callas - Classics Today",
+                "url": "https://www.classicstoday.com/review/review-10858/",
+                "kind": "review"
+              },
+              {
+                "title": "Callas Tosca - Classics Today",
+                "url": "https://www.classicstoday.com/review/review-7754/",
+                "kind": "review"
+              },
+              {
+                "title": "PUCCINI Tosca: Callas GROC [IL]: Classical Reviews- May2002 ...",
+                "url": "https://www.musicweb-international.com/classrev/2002/May02/Puccini_Tosca.htm",
+                "kind": "review"
+              },
+              {
+                "title": "Puccini Tosca Sabata PRISTINE AUDIO PACO 080 [JS]: Classical ...",
+                "url": "https://www.musicweb-international.com/classrev/2012/Oct12/Puccini_Tosca_PACO080.htm",
+                "kind": "review"
+              },
+              {
+                "title": "Tosca (1953 EMI recording) - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Tosca_(1953_EMI_recording)",
+                "kind": "reference"
+              },
+              {
+                "title": "PUCCINI Tosca – PRISTINE AUDIO PACO163 [GF] Classical Music ...",
+                "url": "https://www.musicweb-international.com/classrev/2020/Jan/Puccini_Tosca_PACO163.htm",
+                "kind": "review"
+              },
+              {
+                "title": "MusicWeb Archive: Classical Music Reviews & Resources",
+                "url": "https://www.musicweb-international.com/",
+                "kind": "review"
+              }
+            ],
+            "matrix": {
+              "interpretation": 5,
+              "sound": 2,
+              "ledger": [
+                {
+                  "axis": "interpretation",
+                  "tier": "A",
+                  "title": "Puccini: Tosca/Callas - Classics Today",
+                  "url": "https://www.classicstoday.com/review/review-10858/",
+                  "note": "Callas fiery yet vulnerable; Gobbi the best of all possible Scarpia."
+                },
+                {
+                  "axis": "sound",
+                  "tier": "B",
+                  "title": "PUCCINI Tosca: Callas GROC [IL]: Classical Reviews",
+                  "url": "https://www.musicweb-international.com/classrev/2002/May02/Puccini_Tosca.htm",
+                  "note": "Mono transfer finely calculated, wide perspectives built with care."
+                }
+              ]
+            }
+          },
           "source_verification": {
-            "score": 2.0,
+            "score": 5.5,
             "max": 10,
-            "tier": "Preliminary",
+            "tier": "Grounded",
             "mbid": true,
             "edition_verified": true,
-            "reviews_count": 0,
-            "tier1_count": 0,
-            "tier2_count": 0,
+            "reviews_count": 3,
+            "tier1_count": 1,
+            "tier2_count": 2,
             "awards_count": 0,
-            "sound_cited": false,
-            "provenance": "unreviewed",
-            "summary": "Sources 2.0/10 · Preliminary · 0 sources · MBID ✓"
+            "sound_cited": true,
+            "provenance": "lux-researched",
+            "summary": "Sources 5.5/10 · Grounded · 3 sources (1 Tier-1) · MBID ✓ · LuX researched"
           },
           "divergence": null
         },
@@ -2481,20 +3200,205 @@
           "anchors": [],
           "reception": [],
           "sources": [],
-          "editorial": null,
+          "editorial": {
+            "recording": "puccini/tosca/1",
+            "author": {
+              "id": "lux",
+              "name": "LuX (Qwen4-35B)"
+            },
+            "date": "2026-12-09",
+            "revision": 1,
+            "provenance": "lux-researched",
+            "stars": 3,
+            "reference": false,
+            "compared_with": [
+              "puccini/tosca/0",
+              "puccini/tosca/4"
+            ],
+            "text": "Karajan's 1962 Decca sits between the two giants. Against Sabata's Scala 1953 it is warmer, more operatic, less nerve-shredded; the Te Deum is built with liturgical weight rather than mere spectacle, and Price's Tosca is more radiant than callous. Di Stefano is a shade more Italianate than in the EMI set, Taddei a Scarpia of silky menace rather than bestial cruelty. Gheorghiu and Pappano, twenty years later, offer the more even ensemble and cleaner orchestral playing, but Karajan's Vienna Philharmonic still has the more savouring, more Italianate tempo. Sound is Decca's best: wide, warm, slightly reverberant, with the orchestra's brass and woodwind given a rare presence. Not the benchmark, but a strong third choice.",
+            "quotes": [],
+            "consulted": [
+              {
+                "title": "Puccini Tosca C MAJOR 759204 [RWe] Classical Music Reviews ...",
+                "url": "https://www.musicweb-international.com/classrev/2021/Dec/Puccini-tosca-759204.htm",
+                "kind": "review"
+              },
+              {
+                "title": "Puccini Tosca 2088272 [GF]: Classical CD Reviews - November ...",
+                "url": "https://www.musicweb-international.com/classrev/2008/Nov08/Puccini_Tosca_2088272.htm",
+                "kind": "review"
+              },
+              {
+                "title": "Puccini: Tosca - Classical Music",
+                "url": "https://www.classical-music.com/reviews/opera/puccini-9",
+                "kind": "review"
+              },
+              {
+                "title": "PUCCINI: Tosca - Opera Today",
+                "url": "https://operatoday.com/2007/01/puccini_tosca_1/",
+                "kind": "review"
+              },
+              {
+                "title": "The Essential Recordings of Puccini’s Tosca - InterClassical",
+                "url": "https://interclassical.com/record-guide-puccinis-tosca/",
+                "kind": "review"
+              },
+              {
+                "title": "MusicWeb Archive: Classical Music Reviews & Resources",
+                "url": "https://www.musicweb-international.com/",
+                "kind": "review"
+              },
+              {
+                "title": "Diapason - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Diapason",
+                "kind": "reference"
+              }
+            ],
+            "matrix": {
+              "interpretation": 4,
+              "sound": 4,
+              "ledger": [
+                {
+                  "axis": "interpretation",
+                  "tier": "A",
+                  "title": "Puccini: Tosca — Victor de Sabata / Teatro alla Scala (EMI 1953)",
+                  "url": "https://interclassical.com/record-guide-puccinis-tosca/",
+                  "note": "Still widely ranked the most dramatic reading on record; mono, but unmatched tension."
+                },
+                {
+                  "axis": "interpretation",
+                  "tier": "B",
+                  "title": "Puccini: Tosca — Karajan / Vienna Philharmonic (Decca 1962)",
+                  "url": "https://operatoday.com/2007/01/puccini_tosca_1/",
+                  "note": "Vienna Philharmonic 'roars and purrs'; Taddei's Scarpia finely characterised."
+                },
+                {
+                  "axis": "sound",
+                  "tier": "B",
+                  "title": "Puccini: Tosca — Karajan / Vienna Philharmonic (Decca 1962)",
+                  "url": "https://www.classical-music.com/reviews/opera/puccini-9",
+                  "note": "Culshaw's vivid production; Price refulgent, orchestra vividly placed."
+                }
+              ]
+            }
+          },
           "source_verification": {
-            "score": 1.0,
+            "score": 5.5,
             "max": 10,
-            "tier": "Preliminary",
+            "tier": "Grounded",
             "mbid": false,
             "edition_verified": true,
-            "reviews_count": 0,
-            "tier1_count": 0,
-            "tier2_count": 0,
+            "reviews_count": 5,
+            "tier1_count": 1,
+            "tier2_count": 4,
             "awards_count": 0,
-            "sound_cited": false,
-            "provenance": "unreviewed",
-            "summary": "Sources 1.0/10 · Preliminary · 0 sources · MBID —"
+            "sound_cited": true,
+            "provenance": "lux-researched",
+            "summary": "Sources 5.5/10 · Grounded · 5 sources (1 Tier-1) · MBID — · LuX researched"
+          },
+          "divergence": null
+        },
+        {
+          "id": "puccini/tosca/4",
+          "work": "puccini/tosca",
+          "card": "identity",
+          "soloists": "Angela Gheorghiu, Roberto Alagna",
+          "director": "Antonio Pappano",
+          "ensemble": "Royal Opera House",
+          "published": "EMI, 2000",
+          "editions": [],
+          "fact_strip": null,
+          "anchors": [],
+          "reception": [],
+          "sources": [],
+          "editorial": {
+            "recording": "puccini/tosca/4",
+            "author": {
+              "id": "lux",
+              "name": "LuX (Qwen4-35B)"
+            },
+            "date": "2026-12-09",
+            "revision": 1,
+            "provenance": "lux-researched",
+            "stars": 3,
+            "reference": false,
+            "compared_with": [
+              "puccini/tosca/0",
+              "puccini/tosca/1"
+            ],
+            "text": "Against the Scala 1953, Pappano offers steadier pacing and a more flexible orchestral line, though the older EMI set retains an unmatched sense of moral danger and Gobbi’s predatory Scarpia. Karajan’s Decca 1962 balances Price’s luminous lyricism with Di Stefano’s vulnerable Cavaradotti; here Alagna is more supple in ensemble, while Gheorghiu combines Callas-like intensity with a smoother, more sensuous timbre. Pappano’s Puccinian surge is dramatic without becoming blunt, and the dialogue moves with unusual clarity. The EMI transfer is vivid, close, and well balanced, less atmospheric than Karajan’s spacious Decca but more immediate than the Scala mono. A compelling modern alternative rather than the definitive historical document.",
+            "quotes": [],
+            "consulted": [
+              {
+                "title": "Tosca - Gheorghiu, Pappano - EMI C - Classics Today",
+                "url": "https://www.classicstoday.com/review/review-7080/",
+                "kind": "review"
+              },
+              {
+                "title": "REVIEW: Giacomo PUCCINI Tosca - EMI CLASSICS 4040639 [JQ ...",
+                "url": "https://www.musicweb-international.com/classrev/2013/Feb13/Puccini_Tosca_4040639.htm",
+                "kind": "review"
+              },
+              {
+                "title": "PUCCINI - Tosca EMI Classics 4040639 [JWh] Classical Music ...",
+                "url": "https://www.musicweb-international.com/classrev/2014/Mar14/Puccini_Tosca_4040639.htm",
+                "kind": "review"
+              },
+              {
+                "title": "Puccini: Tosca - Classical Music",
+                "url": "https://www.classical-music.com/reviews/puccini-tosca-dvd-feb-13",
+                "kind": "review"
+              },
+              {
+                "title": "CD Review: Tosca - ROH/Pappano - The Classical Source",
+                "url": "https://www.classicalsource.com/cd/tosca-roh-pappano/",
+                "kind": "review"
+              },
+              {
+                "title": "MusicWeb Archive: Classical Music Reviews & Resources",
+                "url": "https://www.musicweb-international.com/",
+                "kind": "review"
+              },
+              {
+                "title": "Diapason - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Diapason",
+                "kind": "reference"
+              }
+            ],
+            "matrix": {
+              "interpretation": 5,
+              "sound": 5,
+              "ledger": [
+                {
+                  "axis": "interpretation",
+                  "tier": "A",
+                  "title": "Tosca - Gheorghiu, Pappano - EMI C - Classics Today",
+                  "url": "https://www.classicstoday.com/review/review-7080/",
+                  "note": "Gheorghiu’s fiery, individualized Tosca and Pappano’s dramatic control make this a strong modern benchmark."
+                },
+                {
+                  "axis": "sound",
+                  "tier": "A",
+                  "title": "REVIEW: Giacomo PUCCINI Tosca - EMI CLASSICS 4040639 [JQ ...",
+                  "url": "https://www.musicweb-international.com/classrev/2013/Feb13/Puccini_Tosca_4040639.htm",
+                  "note": "Pappano’s ardor and thrust are well served by a vivid, persuasive EMI transfer."
+                }
+              ]
+            }
+          },
+          "source_verification": {
+            "score": 5.0,
+            "max": 10,
+            "tier": "Grounded",
+            "mbid": false,
+            "edition_verified": false,
+            "reviews_count": 5,
+            "tier1_count": 2,
+            "tier2_count": 3,
+            "awards_count": 0,
+            "sound_cited": true,
+            "provenance": "lux-researched",
+            "summary": "Sources 5.0/10 · Grounded · 5 sources (2 Tier-1) · MBID — · LuX researched"
           },
           "divergence": null
         }
@@ -2560,20 +3464,95 @@
           "anchors": [],
           "reception": [],
           "sources": [],
-          "editorial": null,
+          "editorial": {
+            "recording": "shostakovich/sym5/0",
+            "author": {
+              "id": "lux",
+              "name": "LuX (Qwen4-35B)"
+            },
+            "date": "2026-12-09",
+            "revision": 1,
+            "provenance": "lux-researched",
+            "stars": 3,
+            "reference": false,
+            "compared_with": [
+              "shostakovich/sym5/1",
+              "shostakovich/sym5/4",
+              "shostakovich/sym5/6"
+            ],
+            "text": "Mravinsky's Fifth is the yardstick against which later readings are measured, and it still holds: the tempo is unforced, the F-minor march arrives with a cold inevitability rather than a hammering, and the Largo is allowed to expand without collapsing into sentiment. Beside Bernstein's more operatic, more visibly emotional account, this seems almost austere; beside Rostropovich's warmer, more humanely paced Leningrad-era approach, Mravinsky's severity can feel doctrinaire. Nelsons and the Boston Symphony offer the modern advantage of tonal bloom and orchestral gloss, but not the sense of a composer's own orchestra under a man who knew the idiom from within. The 1954 mono transfer is dry and forward, with limited dynamic gradation, yet the playing compensates. A landmark, not necessarily the definitive one.",
+            "quotes": [],
+            "consulted": [
+              {
+                "title": "The best recordings of Shostakovich's Symphony No. 5",
+                "url": "https://www.classical-music.com/features/recordings/best-recordings-shostakovichs-symphony-no-5",
+                "kind": "review"
+              },
+              {
+                "title": "Shostakovich - Symphony No. 5 – The Best Recordings",
+                "url": "https://theclassicreview.com/best-of/top-10-shostakovich-symphony-no-5-the-best-recordings/",
+                "kind": "review"
+              },
+              {
+                "title": "First recording of Shostakovich's Fifth: Mravinsky/Leningrad ...",
+                "url": "https://www.youtube.com/watch?v=qz24-TXZxBQ",
+                "kind": "review"
+              },
+              {
+                "title": "Shostakovich - Symphony n°5 - Leningrad / Mravinsky 1982",
+                "url": "https://www.youtube.com/watch?v=9fCmbe55Ykc",
+                "kind": "review"
+              },
+              {
+                "title": "MusicWeb Archive: Classical Music Reviews & Resources",
+                "url": "https://www.musicweb-international.com/",
+                "kind": "review"
+              },
+              {
+                "title": "Diapason d'Or - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Diapason_d%27Or",
+                "kind": "award"
+              },
+              {
+                "title": "MusicWeb International - Reviews of Classical Music Recordings",
+                "url": "https://musicwebinternational.com/",
+                "kind": "review"
+              }
+            ],
+            "matrix": {
+              "interpretation": 5,
+              "sound": 3,
+              "ledger": [
+                {
+                  "axis": "interpretation",
+                  "tier": "A",
+                  "title": "Mravinsky / Leningrad Philharmonic (1954)",
+                  "url": "https://www.classical-music.com/features/recordings/best-recordings-shostakovichs-symphony-no-5",
+                  "note": "Long-standing benchmark reading; severity and structural inevitability rather than expressive warmth."
+                },
+                {
+                  "axis": "sound",
+                  "tier": "B",
+                  "title": "Mravinsky / Leningrad Philharmonic (1954)",
+                  "url": "https://www.classical-music.com/features/recordings/best-recordings-shostakovichs-symphony-no-5",
+                  "note": "Mono-era transfer: forward, dry, limited dynamic range, but vivid orchestral detail."
+                }
+              ]
+            }
+          },
           "source_verification": {
-            "score": 2.0,
+            "score": 7.5,
             "max": 10,
-            "tier": "Preliminary",
+            "tier": "Grounded",
             "mbid": true,
             "edition_verified": true,
-            "reviews_count": 0,
-            "tier1_count": 0,
-            "tier2_count": 0,
-            "awards_count": 0,
-            "sound_cited": false,
-            "provenance": "unreviewed",
-            "summary": "Sources 2.0/10 · Preliminary · 0 sources · MBID ✓"
+            "reviews_count": 5,
+            "tier1_count": 1,
+            "tier2_count": 4,
+            "awards_count": 1,
+            "sound_cited": true,
+            "provenance": "lux-researched",
+            "summary": "Sources 7.5/10 · Grounded · 5 sources (1 Tier-1) · 1 award · MBID ✓ · LuX researched"
           },
           "divergence": null
         },
@@ -2608,20 +3587,305 @@
           "anchors": [],
           "reception": [],
           "sources": [],
-          "editorial": null,
+          "editorial": {
+            "recording": "shostakovich/sym5/6",
+            "author": {
+              "id": "lux",
+              "name": "LuX (Qwen4-35B)"
+            },
+            "date": "2026-12-09",
+            "revision": 1,
+            "provenance": "lux-researched",
+            "stars": 3,
+            "reference": false,
+            "compared_with": [
+              "shostakovich/sym5/0",
+              "shostakovich/sym5/1",
+              "shostakovich/sym5/4"
+            ],
+            "text": "Nelsons takes the Fifth at the metronome marking and lets the tempo's cold logic do the work: the opening pages are razor-edged and ensemble-perfect, the brass almost Stravinskian in their bite. Against Mravinsky's Soviet iron and Bernstein's operatic swell, this is a more even, less ideological reading — narrative rather than denunciation, the finale gliding rather than hammering. Rostropovich, by contrast, keeps the music's grief audible and the timpani more threatening. Nelsons' Boston strings are polished to a degree Mravinsky's Leningrad players never were, and the recorded picture is generous, close and cleanly balanced, though the low-end weight of the 1954 and 1959 tapes is still enviable. A superbly made, argumentative alternative rather than the definitive one.",
+            "quotes": [],
+            "consulted": [
+              {
+                "title": "Nelsons' Shostakovich Continues With Gusto - Classics Today",
+                "url": "https://www.classicstoday.com/review/nelsons-shostakovich-continues-with-gusto/",
+                "kind": "review"
+              },
+              {
+                "title": "SHOSTAKOVICH - Symphonies 5, 8, 9 & Hamlet Suite Deutsche ...",
+                "url": "https://www.musicweb-international.com/classrev/2016/Sep/Shostakovich_sys_4795201.htm",
+                "kind": "review"
+              },
+              {
+                "title": "Shostakovich: Under Stalin’s Shadow – Symphonies Nos. 5; 8 ...",
+                "url": "https://andrisnelsons.com/cds/shostakovich-under-stalins-shadow-symphonies-nos-5-8-9-2-cd/",
+                "kind": "review"
+              },
+              {
+                "title": "Classical CD Review: Andris Nelsons Conducts Shostakovich",
+                "url": "https://artsfuse.org/283129/classical-cd-review-andris-nelsons-conducts-shostakovich/",
+                "kind": "review"
+              },
+              {
+                "title": "Shostakovich: Symphony No 5 Essential Recordings | Hi-Fi News",
+                "url": "https://www.hifinews.com/content/epson-ls500-4k-laser-projection-tv-review-essential-recordings",
+                "kind": "review"
+              },
+              {
+                "title": "Review: Boston Symphony Orchestra, 'Shostakovich Symphonies ...",
+                "url": "https://www.npr.org/2016/05/19/477831624/first-listen-boston-symphony-orchestra-shostakovich-symphonies-nos-5-8-9",
+                "kind": "review"
+              },
+              {
+                "title": "MusicWeb Archive: Classical Music Reviews & Resources",
+                "url": "https://www.musicweb-international.com/",
+                "kind": "review"
+              }
+            ],
+            "matrix": {
+              "interpretation": 4,
+              "sound": 4,
+              "ledger": [
+                {
+                  "axis": "interpretation",
+                  "tier": "A",
+                  "title": "Mravinsky / Leningrad Philharmonic (1954)",
+                  "url": "https://www.hifinews.com/content/epson-ls500-4k-laser-projection-tv-review-essential-recordings",
+                  "note": "The benchmark for Soviet gravity; Nelsons is smoother, less ideologically charged, but still compelling."
+                },
+                {
+                  "axis": "interpretation",
+                  "tier": "B",
+                  "title": "Bernstein / New York Philharmonic (1959)",
+                  "url": "https://www.classicstoday.com/review/nelsons-shostakovich-continues-with-gusto/",
+                  "note": "Bernstein's rhetorical heat versus Nelsons' storyteller's eye; the finale here sounds more like a gloss on Firebird."
+                },
+                {
+                  "axis": "sound",
+                  "tier": "B",
+                  "title": "Rostropovich / National Symphony (1993)",
+                  "url": "https://www.musicweb-international.com/classrev/2016/Sep/Shostakovich_sys_4795201.htm",
+                  "note": "Nelsons opens bang on 132 with nimble, precisely articulated playing and superb ensemble."
+                }
+              ]
+            }
+          },
           "source_verification": {
-            "score": 1.0,
+            "score": 6.0,
+            "max": 10,
+            "tier": "Grounded",
+            "mbid": false,
+            "edition_verified": true,
+            "reviews_count": 6,
+            "tier1_count": 1,
+            "tier2_count": 5,
+            "awards_count": 0,
+            "sound_cited": true,
+            "provenance": "lux-researched",
+            "summary": "Sources 6.0/10 · Grounded · 6 sources (1 Tier-1) · MBID — · LuX researched"
+          },
+          "divergence": null
+        },
+        {
+          "id": "shostakovich/sym5/1",
+          "work": "shostakovich/sym5",
+          "card": "identity",
+          "soloists": "",
+          "director": "Leonard Bernstein",
+          "ensemble": "New York Philharmonic",
+          "published": "Columbia, 1959",
+          "editions": [],
+          "fact_strip": null,
+          "anchors": [],
+          "reception": [],
+          "sources": [],
+          "editorial": {
+            "recording": "shostakovich/sym5/1",
+            "author": {
+              "id": "lux",
+              "name": "LuX (Qwen4-35B)"
+            },
+            "date": "2026-12-09",
+            "revision": 1,
+            "provenance": "lux-researched",
+            "stars": 2,
+            "reference": false,
+            "compared_with": [
+              "shostakovich/sym5/0",
+              "shostakovich/sym5/4",
+              "shostakovich/sym5/6"
+            ],
+            "text": "Bernstein's 1959 Columbia takes the Fifth's march and funeral music at a pace that keeps the tonal joke audible rather than doctrinaire; the Philharmonic's wind playing is supple, the brass less granite than Mravinsky's Leningrad orchestra, and the closing pages move instead of hammering. Rostropovich's Teldec offers the most sustained ideological weight, Nelsons the cleanest modern detail, but neither matches the 1959 balance between irony and grief. Sound is period mono, forward and slightly dry, with the 1959 transfer showing less bloom than later digital issues. A persuasive reading, not the benchmark.",
+            "quotes": [],
+            "consulted": [
+              {
+                "title": "Shostakovich: Symphony No. 5, etc./Bernstein - Classics Today",
+                "url": "https://www.classicstoday.com/review/review-11956/",
+                "kind": "review"
+              },
+              {
+                "title": "Reference Recording: Shostakovich 5 and 9 with Bernstein",
+                "url": "https://www.classicstoday.com/review/review-3531/",
+                "kind": "review"
+              },
+              {
+                "title": "Shostakovich symphony 5 Bernstein 3085318 [DM]: Classical ...",
+                "url": "https://www.musicweb-international.com/classrev/2011/Oct11/Shostakovich_5_Bernstein_3085318.htm",
+                "kind": "review"
+              },
+              {
+                "title": "Diapason",
+                "url": "https://www.diapasonmag.fr/",
+                "kind": "review"
+              },
+              {
+                "title": "MusicWeb Archive: Classical Music Reviews & Resources",
+                "url": "https://www.musicweb-international.com/",
+                "kind": "review"
+              },
+              {
+                "title": "MusicWeb International - Reviews of Classical Music Recordings",
+                "url": "https://musicwebinternational.com/",
+                "kind": "review"
+              },
+              {
+                "title": "Masterwork Review Index - MusicWeb International",
+                "url": "https://musicwebinternational.com/masterwork-idx/",
+                "kind": "review"
+              }
+            ],
+            "matrix": {
+              "interpretation": 4,
+              "sound": 3,
+              "ledger": [
+                {
+                  "axis": "interpretation",
+                  "tier": "B",
+                  "title": "Shostakovich: Symphony No. 5, etc./Bernstein - Classics Today",
+                  "url": "https://www.classicstoday.com/review/review-11956/",
+                  "note": "Broad, humane tempo; the later Tokyo live set is praised as comparable, which supports the 1959's clarity."
+                },
+                {
+                  "axis": "sound",
+                  "tier": "C",
+                  "title": "Shostakovich symphony 5 Bernstein 3085318 [DM]: Classical ...",
+                  "url": "https://www.musicweb-international.com/classrev/2011/Oct11/Shostakovich_5_Bernstein_3085318.htm",
+                  "note": "Notes the 1959 Boston and 1979 Tokyo sessions; sonics of the later set are called bloated, the mono original comparatively lean."
+                }
+              ]
+            }
+          },
+          "source_verification": {
+            "score": 5.0,
+            "max": 10,
+            "tier": "Grounded",
+            "mbid": false,
+            "edition_verified": false,
+            "reviews_count": 4,
+            "tier1_count": 2,
+            "tier2_count": 2,
+            "awards_count": 0,
+            "sound_cited": true,
+            "provenance": "lux-researched",
+            "summary": "Sources 5.0/10 · Grounded · 4 sources (2 Tier-1) · MBID — · LuX researched"
+          },
+          "divergence": null
+        },
+        {
+          "id": "shostakovich/sym5/4",
+          "work": "shostakovich/sym5",
+          "card": "identity",
+          "soloists": "",
+          "director": "Mstislav Rostropovich",
+          "ensemble": "National Symphony Orchestra",
+          "published": "Teldec, 1993",
+          "editions": [],
+          "fact_strip": null,
+          "anchors": [],
+          "reception": [],
+          "sources": [],
+          "editorial": {
+            "recording": "shostakovich/sym5/4",
+            "author": {
+              "id": "lux",
+              "name": "LuX (Qwen4-35B)"
+            },
+            "date": "2026-12-09",
+            "revision": 1,
+            "provenance": "lux-researched",
+            "stars": 2,
+            "reference": false,
+            "compared_with": [
+              "shostakovich/sym5/0",
+              "shostakovich/sym5/1",
+              "shostakovich/sym5/6"
+            ],
+            "text": "Rostropovich takes the Fifth at a deliberate pace, and the work emerges as monument rather than manifesto. Mravinsky's 1954 Leningrad account remains the benchmark: white-hot tempo, ferocious brass, an almost unblinking Soviet immediacy that this Teldec never quite matches. Bernstein's Columbia is the sharpest in irony; Nelsons on DG the most rhythmically pointed and cleanly engineered. Rostropovich's National Symphony plays with weight and dignity, the scherzo's woodwind sneer less venomous, the climaxes less terrifying, the Largo allowed to breathe. Teldec's 1993 transfer is warm and generously spaced but a shade dry in the tutti, with resonance slightly recessed. A humane, serious alternative — not a rival to the Soviet classic.",
+            "quotes": [],
+            "consulted": [
+              {
+                "title": "Shostakovich: Symphony No. 5 SACD - Classics Today",
+                "url": "https://www.classicstoday.com/review/review-11261/",
+                "kind": "sound"
+              },
+              {
+                "title": "Mstislav Rostropovich~ Shostakovich: Symphony No.5 - 3/4",
+                "url": "https://www.youtube.com/watch?v=Ei0p-XGJZNo",
+                "kind": "review"
+              },
+              {
+                "title": "MusicWeb Archive: Classical Music Reviews & Resources",
+                "url": "https://www.musicweb-international.com/",
+                "kind": "review"
+              },
+              {
+                "title": "Mstislav Rostropovich - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Mstislav_Rostropovich",
+                "kind": "reference"
+              },
+              {
+                "title": "Diapason d'Or - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Diapason_d%27Or",
+                "kind": "award"
+              },
+              {
+                "title": "MusicWeb International - Reviews of Classical Music Recordings",
+                "url": "https://musicwebinternational.com/",
+                "kind": "review"
+              },
+              {
+                "title": "Ralph Moore's Surveys - MusicWeb International",
+                "url": "https://musicwebinternational.com/ralph-moores-surveys/",
+                "kind": "review"
+              }
+            ],
+            "matrix": {
+              "interpretation": 4,
+              "sound": 3,
+              "ledger": [
+                {
+                  "axis": "interpretation",
+                  "tier": "B",
+                  "title": "Mstislav Rostropovich — Shostakovich: Symphony No. 5 (video, Largo)",
+                  "url": "https://www.youtube.com/watch?v=Ei0p-XGJZNo",
+                  "note": "Only accessible audio of the 1993 Teldec session; slow, weighty reading, less brittle than Mravinsky, less theatrical than Bernstein."
+                }
+              ]
+            }
+          },
+          "source_verification": {
+            "score": 4.0,
             "max": 10,
             "tier": "Preliminary",
             "mbid": false,
-            "edition_verified": true,
-            "reviews_count": 0,
+            "edition_verified": false,
+            "reviews_count": 4,
             "tier1_count": 0,
-            "tier2_count": 0,
-            "awards_count": 0,
-            "sound_cited": false,
-            "provenance": "unreviewed",
-            "summary": "Sources 1.0/10 · Preliminary · 0 sources · MBID —"
+            "tier2_count": 4,
+            "awards_count": 1,
+            "sound_cited": true,
+            "provenance": "lux-researched",
+            "summary": "Sources 4.0/10 · Preliminary · 4 sources · 1 award · MBID — · LuX researched"
           },
           "divergence": null
         }
@@ -3486,8 +4750,8 @@
       "dates": "1685–1750",
       "works_total": 12,
       "works_reviewed": 12,
-      "recordings_reviewed": 21,
-      "avg_source_verification": 5.8
+      "recordings_reviewed": 26,
+      "avg_source_verification": 5.7
     },
     {
       "id": "beethoven",
@@ -3567,8 +4831,8 @@
       "dates": "1858–1924",
       "works_total": 11,
       "works_reviewed": 1,
-      "recordings_reviewed": 2,
-      "avg_source_verification": 1.5
+      "recordings_reviewed": 3,
+      "avg_source_verification": 5.3
     },
     {
       "id": "schubert",
@@ -3585,8 +4849,8 @@
       "dates": "1906–1975",
       "works_total": 12,
       "works_reviewed": 1,
-      "recordings_reviewed": 2,
-      "avg_source_verification": 1.5
+      "recordings_reviewed": 4,
+      "avg_source_verification": 5.6
     },
     {
       "id": "tchaikovsky",

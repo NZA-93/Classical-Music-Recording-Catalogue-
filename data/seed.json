@@ -485,9 +485,22 @@
           "ensemble": "",
           "label": "EMI",
           "year": "1936–39",
-          "verified": false,
-          "mbid": null,
-          "status": "candidate"
+          "verified": true,
+          "mbid": "4861dd4d-67d9-4a02-994f-d838e00c8e63",
+          "status": "candidate",
+          "editions": [
+            {
+              "id": "mb_88048480",
+              "label": "His Master’s Voice",
+              "year": "1974",
+              "catno": "RLS 712",
+              "format": "12\" Vinyl",
+              "mbid": "88048480-0ac0-42f8-97a5-011bb4d9c8de",
+              "release_group_mbid": "4861dd4d-67d9-4a02-994f-d838e00c8e63",
+              "verified": true,
+              "cover_mbid": "88048480-0ac0-42f8-97a5-011bb4d9c8de"
+            }
+          ]
         },
         {
           "id": "bach/cello_suites/1",
@@ -647,9 +660,19 @@
           "ensemble": "",
           "label": "Philips",
           "year": "1960s",
-          "verified": false,
-          "mbid": null,
-          "status": "candidate"
+          "verified": true,
+          "mbid": "badac2e9-2d4e-38c1-8131-b760a26b5e54",
+          "status": "candidate",
+          "editions": [
+            {
+              "id": "mb_286250a1",
+              "year": "1988",
+              "format": "CD",
+              "mbid": "286250a1-78ff-491d-ad46-00db8289ccd3",
+              "release_group_mbid": "badac2e9-2d4e-38c1-8131-b760a26b5e54",
+              "verified": true
+            }
+          ]
         },
         {
           "id": "bach/sonatas_partitas/3",
@@ -658,9 +681,23 @@
           "ensemble": "",
           "label": "Philips",
           "year": "1970s",
-          "verified": false,
-          "mbid": null,
-          "status": "candidate"
+          "verified": true,
+          "mbid": "dfc6574b-1952-369d-bd16-1227c6c3929a",
+          "status": "candidate",
+          "editions": [
+            {
+              "id": "mb_94a3a89e",
+              "label": "Philips Classics",
+              "year": "2001",
+              "catno": "464 673-2",
+              "format": "CD",
+              "mbid": "94a3a89e-c3dd-4dfc-9cf2-9af120574e9f",
+              "release_group_mbid": "dfc6574b-1952-369d-bd16-1227c6c3929a",
+              "verified": true,
+              "barcode": "028946467329",
+              "cover_mbid": "94a3a89e-c3dd-4dfc-9cf2-9af120574e9f"
+            }
+          ]
         }
       ],
       "assessed": [
@@ -762,9 +799,22 @@
           "ensemble": "",
           "label": "Deutsche Grammophon",
           "year": "2000",
-          "verified": false,
-          "mbid": null,
-          "status": "candidate"
+          "verified": true,
+          "mbid": "50b9063a-f8be-3bdc-994d-767eea756bee",
+          "status": "candidate",
+          "editions": [
+            {
+              "id": "mb_386201cd",
+              "label": "Sony Classical",
+              "year": "2000",
+              "catno": "SS 89243",
+              "format": "SACD",
+              "mbid": "386201cd-6524-49dd-8ee6-616fc2345080",
+              "release_group_mbid": "50b9063a-f8be-3bdc-994d-767eea756bee",
+              "verified": true,
+              "barcode": "696998924369"
+            }
+          ]
         },
         {
           "id": "bach/goldberg/4",
@@ -917,7 +967,10 @@
         }
       ],
       "assessed": [
-        "bach/wtc/1"
+        "bach/wtc/1",
+        "bach/wtc/0",
+        "bach/wtc/3",
+        "bach/wtc/4"
       ]
     },
     {
@@ -993,9 +1046,22 @@
           "ensemble": "Collegium Vocale Gent",
           "label": "Harmonia Mundi",
           "year": "1990s",
-          "verified": false,
-          "mbid": null,
-          "status": "candidate"
+          "verified": true,
+          "mbid": "5e89c6b4-cb89-3744-b7a0-81ad7629cd95",
+          "status": "candidate",
+          "editions": [
+            {
+              "id": "mb_a8798203",
+              "label": "harmonia mundi",
+              "year": "2000",
+              "format": "Digital Media",
+              "mbid": "a8798203-309d-4526-b794-97ea37bb79c6",
+              "release_group_mbid": "5e89c6b4-cb89-3744-b7a0-81ad7629cd95",
+              "verified": true,
+              "barcode": "5414939985003",
+              "cover_mbid": "a8798203-309d-4526-b794-97ea37bb79c6"
+            }
+          ]
         }
       ],
       "assessed": [
@@ -1254,9 +1320,23 @@
           "ensemble": "",
           "label": "Hyperion",
           "year": "1980s",
-          "verified": false,
-          "mbid": null,
-          "status": "candidate"
+          "verified": true,
+          "mbid": "d9924029-22ac-3700-9455-91f17f515129",
+          "status": "candidate",
+          "editions": [
+            {
+              "id": "mb_cf562783",
+              "label": "Hyperion",
+              "year": "1992",
+              "catno": "CDA66631",
+              "format": "CD",
+              "mbid": "cf562783-9f13-4404-8d62-5968ef1117e5",
+              "release_group_mbid": "d9924029-22ac-3700-9455-91f17f515129",
+              "verified": true,
+              "barcode": "034571166315",
+              "cover_mbid": "cf562783-9f13-4404-8d62-5968ef1117e5"
+            }
+          ]
         },
         {
           "id": "bach/art_of_fugue/2",
@@ -1441,7 +1521,9 @@
       ],
       "assessed": [
         "bach/harpsichord_concertos/0",
-        "bach/harpsichord_concertos/2"
+        "bach/harpsichord_concertos/2",
+        "bach/harpsichord_concertos/3",
+        "bach/harpsichord_concertos/4"
       ]
     },
     {
@@ -1669,8 +1751,8 @@
           "ensemble": "Berliner Philharmoniker",
           "label": "Deutsche Grammophon",
           "year": "1960s",
-          "verified": false,
-          "mbid": null,
+          "verified": true,
+          "mbid": "98caf1a3-0720-44d5-a062-ac3a080054f4",
           "status": "candidate"
         },
         {
@@ -3181,7 +3263,8 @@
       ],
       "assessed": [
         "puccini/tosca/0",
-        "puccini/tosca/1"
+        "puccini/tosca/1",
+        "puccini/tosca/4"
       ]
     },
     {
@@ -3992,7 +4075,9 @@
       ],
       "assessed": [
         "shostakovich/sym5/0",
-        "shostakovich/sym5/6"
+        "shostakovich/sym5/6",
+        "shostakovich/sym5/1",
+        "shostakovich/sym5/4"
       ]
     },
     {
