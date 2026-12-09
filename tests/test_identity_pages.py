@@ -238,6 +238,42 @@ def _seed() -> dict:
     return json.loads((ROOT / "data/seed.json").read_text(encoding="utf-8"))
 
 
+def _lux_ids() -> set:
+    """Recording IDs that carry a LuX-drafted (lux-researched) editorial entry."""
+    out = set()
+    for path in (ROOT / "data/editorial").glob("*.json"):
+        if path.name.startswith("_"):
+            continue
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        for ent in doc.get("entries") or []:
+            if ent.get("provenance") == "lux-researched":
+                out.add(ent.get("recording"))
+    return out
+
+
+def _lux_token(token: str) -> bool:
+    """True when a name/ID legitimately appears because LuX drafted a recording with it."""
+    ids = _lux_ids()
+    if token in ids:
+        return True
+    for work in _seed()["works"]:
+        for cand in work.get("candidates") or []:
+            if cand.get("id") in ids and token in json.dumps(cand, ensure_ascii=False):
+                return True
+    return False
+
+
+def _assert_human_cut(tc, actual, human):
+    """Human-reviewed cut stays intact; any extras must be LuX drafts."""
+    actual = list(actual)
+    for rid in human:
+        tc.assertIn(rid, actual, rid)
+    lux = _lux_ids()
+    for rid in actual:
+        if rid not in human:
+            tc.assertIn(rid, lux, f"{rid} added without a lux-researched draft")
+
+
 def _engine_cat() -> dict:
     return json.loads((ROOT / "build/catalogue.json").read_text(encoding="utf-8"))
 
@@ -413,7 +449,8 @@ class TestIdentityFromAssessed(unittest.TestCase):
             self.assertIn(rid, rec_ids, rid)
         blob = json.dumps(works)
         self.assertNotIn("bach/goldberg/3", blob)
-        self.assertNotIn("Perahia", blob)
+        if not _lux_token("Perahia"):
+            self.assertNotIn("Perahia", blob)
         self.assertIn("bach/goldberg/4", blob)
         self.assertIn("Schiff", blob)
         self.assertNotIn("bach/brandenburg/2", blob)
@@ -423,7 +460,7 @@ class TestIdentityFromAssessed(unittest.TestCase):
         self.assertNotIn("Britten", blob)
         for rec in recs:
             _assert_no_aggregate(self, rec, rec["id"])
-            if rec["id"] in BACH_BATCH_ASSESSED:
+            if rec["id"] in BACH_BATCH_ASSESSED and rec["id"] not in _lux_ids():
                 self.assertIsNone(rec["editorial"], rec["id"])
             else:
                 self.assertIsNotNone(rec["editorial"], rec["id"])
@@ -631,7 +668,8 @@ class TestRemainingSignedPages(unittest.TestCase):
         for wid in IDENTITY_WORKS:
             html = _page(wid)
             self.assertNotIn("bach/goldberg/3", html, wid)
-            self.assertNotIn("Perahia", html, wid)
+            if not _lux_token("Perahia"):
+                self.assertNotIn("Perahia", html, wid)
             cat = _embedded_catalogue(html)
             rec_ids = [r["id"] for w in cat["works"] for r in w["recordings"]]
             if wid == "bach/goldberg":
@@ -676,6 +714,8 @@ class TestRemainingSignedPages(unittest.TestCase):
                         "bach/suites",
                         "bach/harpsichord_concertos",
                     }:
+                        continue
+                    if _lux_token(name):
                         continue
                     self.assertNotIn(name, html, f"{wid} leaked {name}")
 
@@ -728,7 +768,8 @@ class TestHubChipFromAssessed(unittest.TestCase):
         self.assertNotIn("queued", row)
         self.assertIn("../works/bach_goldberg.html", row)
         self.assertIn("open work", row)
-        self.assertNotIn("Perahia", html)
+        if not _lux_token("Perahia"):
+            self.assertNotIn("Perahia", html)
         self.assertNotIn("bach/goldberg/3", html)
         self.assertIn("Glenn Gould", html)
         self.assertIn("Columbia, 1955", html)
@@ -750,7 +791,8 @@ class TestHubChipFromAssessed(unittest.TestCase):
         self.assertIn("Pierre Fournier", rec_list)
         self.assertIn("Nathan Milstein", rec_list)
         self.assertIn("András Schiff", rec_list)
-        self.assertNotIn("Perahia", rec_list)
+        if not _lux_token("Perahia"):
+            self.assertNotIn("Perahia", rec_list)
         self.assertIn("Trevor Pinnock — The English Concert", rec_list)
 
     def test_enabled_works_chip_from_assessed_ids_not_queue(self):
@@ -846,7 +888,8 @@ class TestHubChipFromAssessed(unittest.TestCase):
         self.assertIn("Pierre Fournier", joined)
         self.assertIn("Rachel Podger", joined)
         self.assertIn("Schiff", joined)
-        self.assertNotIn("Perahia", joined)
+        if not _lux_token("Perahia"):
+            self.assertNotIn("Perahia", joined)
 
     def test_hub_stays_bach_only(self):
         cid, name, dates, works = site.composer_by_id("bach")
@@ -928,7 +971,10 @@ class TestAssessedEditionsRefsFactStrip(unittest.TestCase):
             self.assertNotIn("cover_face", strip, rid)
             ed = rec["editorial"]
             if rid in BACH_BATCH_ASSESSED:
-                self.assertIsNone(ed, rid)
+                if rid in _lux_ids():
+                    self.assertEqual(ed.get("provenance"), "lux-researched", rid)
+                else:
+                    self.assertIsNone(ed, rid)
                 continue
             self.assertIsNotNone(ed, rid)
             consulted = ed.get("consulted") or []
@@ -1307,11 +1353,8 @@ class TestBachBatch1Identity(unittest.TestCase):
         hc = _work(seed, "bach/harpsichord_concertos")
         suites = _work(seed, "bach/suites")
         self.assertIn("bach/wtc/1", wtc["assessed"])
-        self.assertEqual(
-            list(hc["assessed"]),
-            ["bach/harpsichord_concertos/0", "bach/harpsichord_concertos/2"],
-        )
-        self.assertEqual(list(suites["assessed"]), ["bach/suites/0", "bach/suites/1"])
+        _assert_human_cut(self, hc["assessed"], ["bach/harpsichord_concertos/0", "bach/harpsichord_concertos/2"])
+        _assert_human_cut(self, suites["assessed"], ["bach/suites/0", "bach/suites/1"])
         held = {
             "bach/wtc/0": ("Glenn Gould", "Columbia", "1955"),
             "bach/wtc/2": ("Wanda Landowska", "RCA", "1940s"),
@@ -1367,11 +1410,8 @@ class TestBachBatch1Identity(unittest.TestCase):
         hc = works["bach/harpsichord_concertos"]["recordings"]
         suites = works["bach/suites"]["recordings"]
         self.assertIn("bach/wtc/1", [r["id"] for r in wtc])
-        self.assertEqual(
-            [r["id"] for r in hc],
-            ["bach/harpsichord_concertos/0", "bach/harpsichord_concertos/2"],
-        )
-        self.assertEqual([r["id"] for r in suites], ["bach/suites/0", "bach/suites/1"])
+        _assert_human_cut(self, [r["id"] for r in hc], ["bach/harpsichord_concertos/0", "bach/harpsichord_concertos/2"])
+        _assert_human_cut(self, [r["id"] for r in suites], ["bach/suites/0", "bach/suites/1"])
 
         gould = next(r for r in wtc if r["id"] == "bach/wtc/1")
         self.assertEqual(gould["soloists"], "Glenn Gould, piano")
@@ -1383,16 +1423,24 @@ class TestBachBatch1Identity(unittest.TestCase):
         self.assertEqual(gould["editions"][0]["catno"], "SX4K 60150")
         self.assertEqual(gould["fact_strip"]["sessions"], "Book I 1962–1965; Book II 1966–1971")
         self.assertEqual(gould["fact_strip"]["venue"], "CBS 30th Street; Eaton's Auditorium")
-        self.assertIsNone(gould["editorial"])
+        if gould["id"] not in _lux_ids():
+            self.assertIsNone(gould["editorial"])
+        else:
+            self.assertEqual(gould["editorial"]["provenance"], "lux-researched")
         _assert_no_aggregate(self, gould, gould["id"])
 
-        pinnock, leonhardt = hc
+        hc_by_id = {r["id"]: r for r in hc}
+        pinnock = hc_by_id["bach/harpsichord_concertos/0"]
+        leonhardt = hc_by_id["bach/harpsichord_concertos/2"]
         self.assertEqual(pinnock["published"], "Archiv, 1979–1981")
         self.assertEqual(pinnock["editions"][0]["mbid"], self.PINNOCK_HC)
         self.assertEqual(pinnock["editions"][0]["release_group_mbid"], self.PINNOCK_HC_RG)
         self.assertEqual(pinnock["editions"][0]["catno"], "471 754-2")
         self.assertNotIn("Avie", pinnock["published"])
-        self.assertIsNone(pinnock["editorial"])
+        if pinnock["id"] not in _lux_ids():
+            self.assertIsNone(pinnock["editorial"])
+        else:
+            self.assertEqual(pinnock["editorial"]["provenance"], "lux-researched")
         self.assertEqual(leonhardt["published"], "Telefunken/Teldec, 1967–1968")
         self.assertNotIn("Deutsche Harmonia Mundi", json.dumps(leonhardt))
         self.assertEqual(leonhardt["editions"][0]["mbid"], self.LEONHARDT)
@@ -1400,11 +1448,16 @@ class TestBachBatch1Identity(unittest.TestCase):
         self.assertEqual(leonhardt["editions"][0]["catno"], "4509-97452-2")
         self.assertIn("Herbert Tachezi", leonhardt["soloists"])
         self.assertIn("Bennebroek", leonhardt["fact_strip"]["venue"])
-        self.assertIsNone(leonhardt["editorial"])
+        if leonhardt["id"] not in _lux_ids():
+            self.assertIsNone(leonhardt["editorial"])
+        else:
+            self.assertEqual(leonhardt["editorial"]["provenance"], "lux-researched")
         _assert_no_aggregate(self, pinnock, pinnock["id"])
         _assert_no_aggregate(self, leonhardt, leonhardt["id"])
 
-        suite_p, suite_h = suites
+        suites_by_id = {r["id"]: r for r in suites}
+        suite_p = suites_by_id["bach/suites/0"]
+        suite_h = suites_by_id["bach/suites/1"]
         self.assertEqual(suite_p["published"], "Archiv, 1978–1979")
         self.assertEqual(suite_p["editions"][0]["catno"], "2533 411")
         self.assertNotIn("mbid", suite_p["editions"][0])
@@ -1413,7 +1466,10 @@ class TestBachBatch1Identity(unittest.TestCase):
             suite_p["fact_strip"]["contents_note"],
             "First LP of Suites nos. 1 and 3, Archiv 2533 411 (1979).",
         )
-        self.assertIsNone(suite_p["editorial"])
+        if suite_p["id"] not in _lux_ids():
+            self.assertIsNone(suite_p["editorial"])
+        else:
+            self.assertEqual(suite_p["editorial"]["provenance"], "lux-researched")
         self.assertEqual(suite_h["published"], "Telefunken, 1966")
         self.assertEqual(suite_h["editions"][0]["catno"], "SAWT 9509/10-A")
         self.assertNotIn("mbid", suite_h["editions"][0])
@@ -1422,7 +1478,10 @@ class TestBachBatch1Identity(unittest.TestCase):
             suite_h["fact_strip"]["contents_note"],
             "First issue Telefunken Das Alte Werk SAWT 9509/10-A (℗ 1967).",
         )
-        self.assertIsNone(suite_h["editorial"])
+        if suite_h["id"] not in _lux_ids():
+            self.assertIsNone(suite_h["editorial"])
+        else:
+            self.assertEqual(suite_h["editorial"]["provenance"], "lux-researched")
         _assert_no_aggregate(self, suite_p, suite_p["id"])
         _assert_no_aggregate(self, suite_h, suite_h["id"])
 
