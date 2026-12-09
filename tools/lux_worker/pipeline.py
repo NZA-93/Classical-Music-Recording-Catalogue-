@@ -589,7 +589,11 @@ def draft_works(
         ed_doc = {"work_id": wid, "entries": entries}
         ed_path.write_text(json.dumps(ed_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         prev_assessed = list(work.get("assessed") or [])
-        work["assessed"] = [e["recording"] for e in entries]
+        merged_assessed = list(prev_assessed)
+        for e in entries:
+            if e["recording"] not in merged_assessed:
+                merged_assessed.append(e["recording"])
+        work["assessed"] = merged_assessed
 
         drafted_works.append({
             "work_id": wid,

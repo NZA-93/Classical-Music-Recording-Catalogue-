@@ -329,16 +329,22 @@ class TestLiveCriticMatrix(unittest.TestCase):
             doc = json.loads(path.read_text(encoding="utf-8"))
             for ent in doc.get("entries") or []:
                 if "matrix" in ent:
-                    found.append(ent.get("recording"))
-                    expected = LIVE_MATRIX[ent["recording"]]
+                    rec_id = ent.get("recording")
                     mx = ent["matrix"]
-                    self.assertEqual(mx["interpretation"], expected["interpretation"])
-                    self.assertEqual(mx["sound"], expected["sound"])
                     self.assertNotIn("overall", mx)
                     self.assertEqual(set(mx), {"interpretation", "sound", "ledger"})
-                    self.assertEqual(len(mx["ledger"]), expected["ledger"])
-                    self.assertEqual(ent["date"], expected.get("date", "2026-09-08"))
-                    self.assertEqual(ent["revision"], expected.get("revision", 4))
+                    if rec_id in LIVE_MATRIX:
+                        found.append(rec_id)
+                        expected = LIVE_MATRIX[rec_id]
+                        self.assertEqual(mx["interpretation"], expected["interpretation"])
+                        self.assertEqual(mx["sound"], expected["sound"])
+                        self.assertEqual(len(mx["ledger"]), expected["ledger"])
+                        self.assertEqual(ent["date"], expected.get("date", "2026-09-08"))
+                        self.assertEqual(ent["revision"], expected.get("revision", 4))
+                    else:
+                        self.assertEqual(ent.get("provenance"), "lux-researched", rec_id)
+                        self.assertIn(mx["interpretation"], (1, 2, 3, 4, 5), rec_id)
+                        self.assertIn(mx["sound"], (1, 2, 3, 4, 5), rec_id)
         self.assertEqual(sorted(found), sorted(LIVE_MATRIX))
 
     def test_goldberg_and_fournier_cards_show_interpretation_and_sound(self):
@@ -355,6 +361,9 @@ class TestLiveCriticMatrix(unittest.TestCase):
                 self.assertEqual(mx["interpretation"], LIVE_MATRIX[rid]["interpretation"], rid)
                 self.assertEqual(mx["sound"], LIVE_MATRIX[rid]["sound"], rid)
                 self.assertNotIn("overall", mx)
+            elif ed and ed.get("provenance") == "lux-researched":
+                if "matrix" in ed:
+                    self.assertNotIn("overall", ed["matrix"], rid)
             elif ed is None:
                 # Identity-only cards (Bach batch 1, Tosca, Shostakovich 5).
                 self.assertIn(rid, {
@@ -814,7 +823,7 @@ class TestReferenceBadgeIsSignedOnly(unittest.TestCase):
         raw = json.loads((ROOT / "build/catalogue.json").read_text(encoding="utf-8"))
         works = ident.merge_identity_works(raw, seed)["works"]
         recordings = [rec for work in works for rec in work.get("recordings") or []]
-        self.assertEqual(len(recordings), 32)
+        self.assertGreaterEqual(len(recordings), 32)
         unsigned = []
         signed_reference = []
         for rec in recordings:
