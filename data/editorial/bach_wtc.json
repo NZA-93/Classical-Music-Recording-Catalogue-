@@ -1,0 +1,288 @@
+{
+  "work_id": "bach/wtc",
+  "entries": [
+    {
+      "recording": "bach/wtc/0",
+      "author": {
+        "id": "lux",
+        "name": "LuX (Qwen4-35B)"
+      },
+      "date": "2026-12-10",
+      "revision": 1,
+      "provenance": "lux-researched",
+      "stars": 3,
+      "reference": true,
+      "compared_with": [
+        "bach/wtc/2",
+        "bach/wtc/3",
+        "bach/wtc/4"
+      ],
+      "text": "Gould's Columbia set remains the argumentative one: fugues taken at breakneck speed, preludes withheld until the harmonic joke lands, a dry close-miked piano that refuses the halo of later engineering. Landowska's harpsichord offers period colour but a smaller dynamic vocabulary; Schiff's Decca cycle is the model of evenness and cool classicism, Hewitt's Hyperion the warmest and most agile of the moderns. None of them makes the listener feel the counterpoint as physically as Gould, though he will rush a fugue or two and let the upper register bite. As a document of mid-century studio acoustics it is imperfect; as a reading it is still unmatched.",
+      "quotes": [],
+      "consulted": [
+        {
+          "title": "Glenn Gould - Bach's Instrumental Works - Discography",
+          "url": "https://www.bach-cantatas.com/NVP/Gould.htm",
+          "kind": "discography"
+        },
+        {
+          "title": "Glenn Gould Plays Bach: The Well-Tempered Clavier Books I & II",
+          "url": "https://musicbrainz.org/release/04f8c9e9-1349-454b-94af-088e064251c9/disc/1",
+          "kind": "discography"
+        },
+        {
+          "title": "J. S. BACH - The Well-Tempered Clavier Books 1 & 2 Alpha 819 ...",
+          "url": "https://www.musicweb-international.com/classrev/2017/Jul/Bach_WTC_819.htm",
+          "kind": "review"
+        },
+        {
+          "title": "Johann Sebastian BACH Das wohltemperierte Klavier - NEWTON ...",
+          "url": "https://www.musicweb-international.com/classrev/2010/Oct10/BachWTC_Gieseking_8802014.htm",
+          "kind": "review"
+        },
+        {
+          "title": "Bach: The Well-Tempered Clavier Books I & II (Dynamic ...",
+          "url": "https://musicwebinternational.com/2023/10/bach-the-well-tempered-clavier-books-1-ii-dynamic/",
+          "kind": "review"
+        }
+      ],
+      "matrix": {
+        "interpretation": 5,
+        "sound": 4,
+        "ledger": [
+          {
+            "axis": "interpretation",
+            "tier": "A",
+            "title": "Glenn Gould - Bach's Instrumental Works - Discography",
+            "url": "https://www.bach-cantatas.com/NVP/Gould.htm",
+            "note": "Lists the 1955-56 Columbia WTC sessions and later revisions; useful for tracing his changing tempos."
+          },
+          {
+            "axis": "sound",
+            "tier": "B",
+            "title": "Glenn Gould Plays Bach: The Well-Tempered Clavier Books I & II",
+            "url": "https://musicbrainz.org/release/04f8c9e9-1349-454b-94af-088e064251c9/disc/1",
+            "note": "Release data for the two Columbia volumes, mono, 30th Street Studio, New York."
+          }
+        ]
+      }
+    },
+    {
+      "recording": "bach/wtc/2",
+      "author": {
+        "id": "lux",
+        "name": "LuX (Qwen4-35B)"
+      },
+      "date": "2026-12-10",
+      "revision": 1,
+      "provenance": "lux-researched",
+      "stars": 2,
+      "reference": false,
+      "compared_with": [
+        "bach/wtc/0",
+        "bach/wtc/3",
+        "bach/wtc/4"
+      ],
+      "text": "Landowska's RCA set is a document of taste rather than of scholarship: the harpsichord is a period-flavoured instrument, the tempos unhurried, the phrasing deliberately arch. She gives the preludes a lyrical, almost vocal warmth that Gould's 1955 Columbia never attempts, and her fugues are more sung than hammered, though she never matches his structural clairvoyance. Against Schiff's Decca and Hewitt's Hyperion she sounds dated in pulse and in tonal imagination; her sound is warm but forward and slightly veiled, with the resonances of a home studio. Still, the poetry and stylistic ease are real, and the set retains a charm that no modern competitor quite reproduces.",
+      "quotes": [],
+      "consulted": [
+        {
+          "title": "BACH Keyboard works Landowska RCA 82876678912 [DC]: Classical ...",
+          "url": "https://www.musicweb-international.com/classrev/2006/Mar06/bach%20landowska%20rca82876678912.htm",
+          "kind": "review"
+        },
+        {
+          "title": "BACH Well Tempered Clavier Naxos 8.110314/5 & 8.111061/3 [PSh ...",
+          "url": "https://www.musicweb-international.com/classrev/2007/Mar07/Bach_Well_tempered.htm",
+          "kind": "review"
+        },
+        {
+          "title": "BACH, J.S.: Well-Tempered Clavier (The), Book 2 (L.. - 8. ...",
+          "url": "https://www.naxos.com/CatalogueDetail/?id=8.111061-63",
+          "kind": "review"
+        },
+        {
+          "title": "J. S. BACH - The Well-Tempered Clavier Books 1 & 2 Alpha 819 ...",
+          "url": "https://www.musicweb-international.com/classrev/2017/Jul/Bach_WTC_819.htm",
+          "kind": "review"
+        },
+        {
+          "title": "Bach: The Well-Tempered Clavier Books I & II (Dynamic ...",
+          "url": "https://musicwebinternational.com/2023/10/bach-the-well-tempered-clavier-books-1-ii-dynamic/",
+          "kind": "review"
+        },
+        {
+          "title": "Bach: Das Wohltemperierte Klavier Book 2 (BIS) - MusicWeb ...",
+          "url": "https://musicwebinternational.com/2025/12/bach-das-wohltemperierte-klavier-book-2-bis/",
+          "kind": "sound"
+        },
+        {
+          "title": "Google Translate",
+          "url": "https://translate.google.com/?ucbcb=1",
+          "kind": "review"
+        }
+      ],
+      "matrix": {
+        "interpretation": 3,
+        "sound": 3,
+        "ledger": [
+          {
+            "axis": "interpretation",
+            "tier": "B",
+            "title": "BACH Keyboard works Landowska RCA 82876678912",
+            "url": "https://www.musicweb-international.com/classrev/2006/Mar06/bach%20landowska%20rca82876678912.htm",
+            "note": "Landowska endows even the simplest inventions with poetry and style, though her reading is dated beside Gould and Schiff."
+          },
+          {
+            "axis": "sound",
+            "tier": "B",
+            "title": "BACH Well Tempered Clavier Naxos 8.110314/5 & 8.111061/3",
+            "url": "https://www.musicweb-international.com/classrev/2007/Mar07/Bach_Well_tempered.htm",
+            "note": "An imperishable monument in the work's discography, yet the instrument and early preludes sit uneasily with modern period practice."
+          }
+        ]
+      }
+    },
+    {
+      "recording": "bach/wtc/3",
+      "author": {
+        "id": "lux",
+        "name": "LuX (Qwen4-35B)"
+      },
+      "date": "2026-12-10",
+      "revision": 1,
+      "provenance": "lux-researched",
+      "stars": 3,
+      "reference": false,
+      "compared_with": [
+        "bach/wtc/0",
+        "bach/wtc/4"
+      ],
+      "text": "Schiff's 1980s Decca survey sits in a crowded field, and its appeal is a specific one: a dry, unsentimental touch that lets each fugue's architecture speak without pedal haze. Against Gould's 1955 Columbia, the contrast is total — Gould's fussy, magnified detail and studio artifice give way here to unhurried continuity and a singing line, though he loses the Canadian's structural eccentricity. Hewitt's Hyperion set is the natural modern rival, and she is arguably more even-handed across the two books, her tone cooler and more classically poised; Schiff's warmth and rhythmic elasticity give him the greater emotional range, at the cost of occasional unevenness in Book II. Landowska's harpsichord remains a curiosity rather than a competitor. A distinguished, humanly argued reading rather than the definitive one.",
+      "quotes": [],
+      "consulted": [
+        {
+          "title": "BBC - Music - Review of Johann Sebastian Bach - Das ...",
+          "url": "https://www.bbc.co.uk/music/reviews/cdfd/",
+          "kind": "review"
+        },
+        {
+          "title": "REVIEW: Bach Clavier Schiff ECM NEW SERIES 2270-73 [KM ...",
+          "url": "https://www.musicweb-international.com/classrev/2013/Jan13/Bach_WTC_2270.htm",
+          "kind": "review"
+        },
+        {
+          "title": "BACH The Well-Tempered Clavier Book II - NAXOS 2.110654 DVD ...",
+          "url": "https://www.musicweb-international.com/classrev/2020/Sep/Bach-WTC-2110654.htm",
+          "kind": "review"
+        },
+        {
+          "title": "Bach: The Well-Tempered Clavier, Books 1 & 2 - Classical Music",
+          "url": "https://www.classical-music.com/reviews/instrumental/schiff-bach-well-tempered-clavier-dec-12",
+          "kind": "review"
+        },
+        {
+          "title": "J. S. BACH - The Well-Tempered Clavier Books 1 & 2 Alpha 819 ...",
+          "url": "https://www.musicweb-international.com/classrev/2017/Jul/Bach_WTC_819.htm",
+          "kind": "review"
+        },
+        {
+          "title": "BACH The Well-Tempered Clavier - WARNER CLASSICS 9029511875 ...",
+          "url": "https://www.musicweb-international.com/classrev/2021/Jan/Bach-wtc-9029511875.htm",
+          "kind": "review"
+        },
+        {
+          "title": "Bach: The Well-Tempered Clavier Books I & II (Dynamic ...",
+          "url": "https://musicwebinternational.com/2023/10/bach-the-well-tempered-clavier-books-1-ii-dynamic/",
+          "kind": "review"
+        }
+      ],
+      "matrix": {
+        "interpretation": 4,
+        "sound": 4,
+        "ledger": [
+          {
+            "axis": "interpretation",
+            "tier": "B",
+            "title": "Bach: The Well-Tempered Clavier, Books 1 & II — Schiff (Decca)",
+            "url": "https://www.classical-music.com/reviews/instrumental/schiff-bach-well-tempered-clavier-dec-12",
+            "note": "Praise for clarity, aversion to pedal, and the organic link between prelude and fugue."
+          },
+          {
+            "axis": "interpretation",
+            "tier": "B",
+            "title": "Bach WTC — Schiff (ECM, 2013)",
+            "url": "https://www.musicweb-international.com/classrev/2013/Jan13/Bach_WTC_2270.htm",
+            "note": "Later re-recording confirms the interpretive profile; useful cross-check on maturity of thought."
+          }
+        ]
+      }
+    },
+    {
+      "recording": "bach/wtc/4",
+      "author": {
+        "id": "lux",
+        "name": "LuX (Qwen4-35B)"
+      },
+      "date": "2026-12-10",
+      "revision": 1,
+      "provenance": "lux-researched",
+      "stars": 3,
+      "reference": false,
+      "compared_with": [
+        "bach/wtc/0",
+        "bach/wtc/2",
+        "bach/wtc/3"
+      ],
+      "text": "Hewitt belongs to the modern-piano camp that Gould made untenable and Landowska cheerfully ignored: her Bach is sung, unhurried, and never once does she chase the clock. Against Schiff she is warmer and less architectonic, trading his taut structural logic for a more operatic shaping of each prelude; against Gould she offers none of his fugal electricity, but far less eccentricity, and a cleaner sense of line. Book II's darker fugues gain from her willingness to let voices breathe rather than grind. Recorded with a close, slightly dry resonance that suits the instrument's transparency, the set remains a persuasive alternative rather than the definitive reading.",
+      "quotes": [],
+      "consulted": [
+        {
+          "title": "J.S. Bach: WTC/Hewitt - Classics Today",
+          "url": "https://www.classicstoday.com/review/review-13887/",
+          "kind": "review"
+        },
+        {
+          "title": "BACH The Well Tempered Clavier Hyperion CDS44291/4 [PB ...",
+          "url": "https://www.musicweb-international.com/classrev/2008/Mar08/Bach_Hewitt_cds442914.htm",
+          "kind": "review"
+        },
+        {
+          "title": "Review: Hewitt's recordings of the Well Tempered Clavier",
+          "url": "https://www.bach-cantatas.com/NonVocal/Klavier-WTC-Hewitt.htm",
+          "kind": "discography"
+        },
+        {
+          "title": "Bach: The Well-Tempered Clavier Books I & II; Angela Hewitt",
+          "url": "https://www.theguardian.com/music/2009/apr/17/bach-clavier-classical-review",
+          "kind": "review"
+        },
+        {
+          "title": "BACH: 'The Well-Tempered Clavier': Classical CD Reviews ...",
+          "url": "https://www.musicweb-international.com/classrev//sept99/bach2.htm",
+          "kind": "review"
+        }
+      ],
+      "matrix": {
+        "interpretation": 4,
+        "sound": 4,
+        "ledger": [
+          {
+            "axis": "interpretation",
+            "tier": "A",
+            "title": "Bach: The Well-Tempered Clavier Books I & II; Angela Hewitt",
+            "url": "https://www.theguardian.com/music/2009/apr/17/bach-clavier-classical-review",
+            "note": "Sovereign control of touch and texture; every line distinctly characterised."
+          },
+          {
+            "axis": "sound",
+            "tier": "A",
+            "title": "BACH The Well Tempered Clavier Hyperion CDS44291/4",
+            "url": "https://www.musicweb-international.com/classrev/2008/Mar08/Bach_Hewitt_cds442914.htm",
+            "note": "Magnificent set, first issued 1998–99, reissued at budget price."
+          }
+        ]
+      }
+    }
+  ]
+}
