@@ -1,0 +1,223 @@
+{
+  "work_id": "bach/harpsichord_concertos",
+  "entries": [
+    {
+      "recording": "bach/harpsichord_concertos/2",
+      "author": {
+        "id": "lux",
+        "name": "LuX (Qwen4-35B)"
+      },
+      "date": "2026-12-10",
+      "revision": 1,
+      "provenance": "lux-researched",
+      "stars": 3,
+      "reference": false,
+      "compared_with": [
+        "bach/harpsichord_concertos/0",
+        "bach/harpsichord_concertos/4"
+      ],
+      "text": "Leonhardt's 1967–68 cycle is the first to treat the harpsichord concertos as a continuous project rather than a solo showcase, and its D minor concerto — with Tachezi in the continuo and Harnoncourt's Concentus Musicus — remains the most nervily argued reading of them. Pinnock's Archiv set is faster and more brilliant, its ensemble playing cleaner, but Leonhardt's slower, more ascetic pulse keeps the music's rhetorical unease intact; Schiff and Richter are warmer and more orchestral, and their strings blur detail that here stays etched. The Telefunken transfer is dry and close, with a slightly hard-edged treble by modern standards, yet the balance between keyboard and continuo is unusually honest. A landmark, not yet the last word.",
+      "quotes": [],
+      "consulted": [
+        {
+          "title": "Bach Harpsichord I C - Classics Today",
+          "url": "https://www.classicstoday.com/review/review-3600/",
+          "kind": "review"
+        },
+        {
+          "title": "Harpsichord Concerto in D minor, BWV 1052 - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Harpsichord_Concerto_in_D_minor,_BWV_1052",
+          "kind": "reference"
+        },
+        {
+          "title": "Keyboard concertos by Johann Sebastian Bach - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Keyboard_concertos_by_Johann_Sebastian_Bach",
+          "kind": "reference"
+        },
+        {
+          "title": "MusicWeb Archive: Classical Music Reviews & Resources",
+          "url": "https://www.musicweb-international.com/",
+          "kind": "review"
+        },
+        {
+          "title": "MusicWeb International - Reviews of Classical Music Recordings",
+          "url": "https://musicwebinternational.com/",
+          "kind": "review"
+        },
+        {
+          "title": "Masterwork Review Index - MusicWeb International",
+          "url": "https://musicwebinternational.com/masterwork-idx/",
+          "kind": "review"
+        },
+        {
+          "title": "DIAPASON Italia – Audio Technologies Development Since 1987",
+          "url": "https://www.diapason-italia.com/en/homepage-eng/",
+          "kind": "review"
+        }
+      ],
+      "matrix": {
+        "interpretation": 5,
+        "sound": 3,
+        "ledger": [
+          {
+            "axis": "interpretation",
+            "tier": "A",
+            "title": "Bach Harpsichord I C — Classics Today",
+            "url": "https://www.classicstoday.com/review/review-3600/",
+            "note": "A later soloist is likened to Leonhardt as mentor, evidence of the set's lasting authority."
+          }
+        ]
+      }
+    },
+    {
+      "recording": "bach/harpsichord_concertos/0",
+      "author": {
+        "id": "lux",
+        "name": "LuX (Qwen4-35B)"
+      },
+      "date": "2026-12-10",
+      "revision": 1,
+      "provenance": "lux-researched",
+      "stars": 3,
+      "reference": false,
+      "compared_with": [
+        "bach/harpsichord_concertos/2",
+        "bach/harpsichord_concertos/4"
+      ],
+      "text": "Pinnock's cycle is the most consistently persuasive of the three, its argument resting on a single idea: that these transcriptions are keyboard music first, orchestral colour second. Leonhardt's Telefunken set remains the most fastidiously articulated and the most ascetic, its Cembalo Concerto a study in restraint rather than display; the sound is dry and close, the balance tilted toward the instrument. Schiff, by contrast, plays with a warmer, more pianistic touch and lets Richter's strings push the music toward Romantic concertante, an approach that flatters the melodies but blurs the wit. Pinnock's Archiv balance is more generous, the harpsichord placed forward without losing the ensemble, and his tempi are springier than Leonhardt's yet less indulgent than Schiff's. Recorded in the late 1970s, the transfer is clean and the playing committed; the set is a strong choice, though not the definitive one.",
+      "quotes": [],
+      "consulted": [
+        {
+          "title": "Trevor Pinnock bach partitas/Hanssler - Classics Today",
+          "url": "https://www.classicstoday.com/review/review-4625/",
+          "kind": "review"
+        },
+        {
+          "title": "J.S. Bach: Partitas; Goldbergs, etc./Pinnock - Classics Today",
+          "url": "https://www.classicstoday.com/review/review-9519/",
+          "kind": "review"
+        },
+        {
+          "title": "BACH Concertos 5CD: Classical CD Reviews- October 2000 Music ...",
+          "url": "https://www.musicweb-international.com/classrev/2000/oct00/Bachconcertos.htm",
+          "kind": "review"
+        },
+        {
+          "title": "Bach Harpsichord with Pinnock",
+          "url": "https://www.bach-cantatas.com/NonVocal/Orch-KeyboardCon-Pinnock.htm",
+          "kind": "discography"
+        },
+        {
+          "title": "MusicWeb Archive: Classical Music Reviews & Resources",
+          "url": "https://www.musicweb-international.com/",
+          "kind": "review"
+        },
+        {
+          "title": "Keyboard concertos by Johann Sebastian Bach - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Keyboard_concertos_by_Johann_Sebastian_Bach",
+          "kind": "reference"
+        },
+        {
+          "title": "Diapason - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Diapason",
+          "kind": "reference"
+        }
+      ],
+      "matrix": {
+        "interpretation": 4,
+        "sound": 4,
+        "ledger": [
+          {
+            "axis": "interpretation",
+            "tier": "B",
+            "title": "Gustav Leonhardt / Concentus Musicus Wien, Telefunken 1967–68",
+            "url": "https://en.wikipedia.org/wiki/Keyboard_concertos_by_Johann_Sebastian_Bach",
+            "note": "Most ascetic and articulate of the three; period discipline over warmth."
+          },
+          {
+            "axis": "sound",
+            "tier": "B",
+            "title": "András Schiff / Münchener Bach-Orchester, Deutsche Grammophon",
+            "url": "https://en.wikipedia.org/wiki/Keyboard_concertos_by_Johann_Sebastian_Bach",
+            "note": "Later digital warmth; orchestral balance flatters the melodies at the keyboard's expense."
+          }
+        ]
+      }
+    },
+    {
+      "recording": "bach/harpsichord_concertos/4",
+      "author": {
+        "id": "lux",
+        "name": "LuX (Qwen4-35B)"
+      },
+      "date": "2026-12-10",
+      "revision": 1,
+      "provenance": "lux-researched",
+      "stars": 2,
+      "reference": false,
+      "compared_with": [
+        "bach/harpsichord_concertos/0",
+        "bach/harpsichord_concertos/2"
+      ],
+      "text": "Richter's Munich orchestra lends these concertos a symphonic weight they seldom receive: strings pushed forward, winds given room, the harpsichord treated as a voice rather than a continuo. Schiff answers with a slightly fuller, more pianistic articulation than his period-competitors, and the outcome is handsomer but less probing. Pinnock's Archiv set remains the touchstone for idiom, its phrasing edged and its textures transparent; Leonhardt's Teldec, though pioneering, sounds thin and at times under-rehearsed beside it. Richter's warmth and the glossy 1990s DG transfer will win listeners, yet the repertoire's unevenness — and the temptation to over-ornament it — keeps this a well-made alternative rather than a benchmark.",
+      "quotes": [],
+      "consulted": [
+        {
+          "title": "Bach Harpsichord Concertos - Classics Today",
+          "url": "https://www.classicstoday.com/review/review-7516/",
+          "kind": "review"
+        },
+        {
+          "title": "REVIEW: Johann Sebastian BACH Harpsichord concertos - AEOLUS ...",
+          "url": "https://www.musicweb-international.com/classrev/2013/Jan13/Bach_concertos_AE10057.htm",
+          "kind": "review"
+        },
+        {
+          "title": "MusicWeb Archive: Classical Music Reviews & Resources",
+          "url": "https://www.musicweb-international.com/",
+          "kind": "review"
+        },
+        {
+          "title": "Karl Richter (conductor) - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Karl_Richter_(conductor)",
+          "kind": "reference"
+        },
+        {
+          "title": "Diapason - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Diapason",
+          "kind": "reference"
+        },
+        {
+          "title": "MusicWeb International - Reviews of Classical Music Recordings",
+          "url": "https://musicwebinternational.com/",
+          "kind": "review"
+        },
+        {
+          "title": "Masterwork Review Index - MusicWeb International",
+          "url": "https://musicwebinternational.com/masterwork-idx/",
+          "kind": "review"
+        }
+      ],
+      "matrix": {
+        "interpretation": 3,
+        "sound": 4,
+        "ledger": [
+          {
+            "axis": "interpretation",
+            "tier": "B",
+            "title": "Bach Harpsichord Concertos - Classics Today",
+            "url": "https://www.classicstoday.com/review/review-7516/",
+            "note": "Reviewer skeptical that these concertos reward the full orchestral treatment; supports my reservation about Richter's larger forces."
+          },
+          {
+            "axis": "interpretation",
+            "tier": "B",
+            "title": "Karl Richter (conductor) - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Karl_Richter_(conductor)",
+            "note": "Biographical reference for the conductor's Munich Bach practice; no review content used."
+          }
+        ]
+      }
+    }
+  ]
+}

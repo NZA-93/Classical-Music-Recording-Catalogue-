@@ -917,7 +917,11 @@
         }
       ],
       "assessed": [
-        "bach/wtc/1"
+        "bach/wtc/1",
+        "bach/wtc/0",
+        "bach/wtc/2",
+        "bach/wtc/3",
+        "bach/wtc/4"
       ]
     },
     {
@@ -1441,7 +1445,8 @@
       ],
       "assessed": [
         "bach/harpsichord_concertos/0",
-        "bach/harpsichord_concertos/2"
+        "bach/harpsichord_concertos/2",
+        "bach/harpsichord_concertos/4"
       ]
     },
     {
@@ -1680,8 +1685,8 @@
           "ensemble": "Columbia Symphony Orchestra",
           "label": "Columbia",
           "year": "1950s",
-          "verified": false,
-          "mbid": null,
+          "verified": true,
+          "mbid": "ea308360-527d-4c39-a24b-684292aeeddf",
           "status": "candidate"
         }
       ],
@@ -1749,9 +1754,19 @@
           "ensemble": "Berliner Philharmoniker",
           "label": "Deutsche Grammophon",
           "year": "2000",
-          "verified": false,
-          "mbid": null,
-          "status": "candidate"
+          "verified": true,
+          "mbid": "023d02c1-6462-4d9c-b9d3-82ec159d7bc8",
+          "status": "candidate",
+          "editions": [
+            {
+              "id": "mb_15d2f3ea",
+              "year": "2000",
+              "format": "CD",
+              "mbid": "15d2f3ea-836a-49ba-aac3-1b01e6ecf38f",
+              "release_group_mbid": "023d02c1-6462-4d9c-b9d3-82ec159d7bc8",
+              "verified": true
+            }
+          ]
         }
       ],
       "assessed": []
@@ -1785,8 +1800,8 @@
           "ensemble": "Berliner Philharmoniker",
           "label": "Deutsche Grammophon",
           "year": "1979",
-          "verified": false,
-          "mbid": null,
+          "verified": true,
+          "mbid": "fbdf692a-5fee-32f2-b8c6-9bd5dbff01db",
           "status": "candidate"
         },
         {
@@ -1912,9 +1927,22 @@
           "ensemble": "Philharmonia",
           "label": "EMI",
           "year": "1980",
-          "verified": false,
-          "mbid": null,
-          "status": "candidate"
+          "verified": true,
+          "mbid": "ed260324-eed1-32b8-8cd1-b07f62fa2a73",
+          "status": "candidate",
+          "editions": [
+            {
+              "id": "mb_0d4201fc",
+              "label": "EMI Digital",
+              "year": "1982",
+              "catno": "CDC 7 47002 2",
+              "format": "CD",
+              "mbid": "0d4201fc-f16f-4398-bdd9-8a20594fd34b",
+              "release_group_mbid": "ed260324-eed1-32b8-8cd1-b07f62fa2a73",
+              "verified": true,
+              "cover_mbid": "0d4201fc-f16f-4398-bdd9-8a20594fd34b"
+            }
+          ]
         },
         {
           "id": "beethoven/violin_concerto/2",
@@ -1934,9 +1962,21 @@
           "ensemble": "Berliner Philharmoniker",
           "label": "Deutsche Grammophon",
           "year": "1980s",
-          "verified": false,
-          "mbid": null,
-          "status": "candidate"
+          "verified": true,
+          "mbid": "ad8e4775-2059-3281-b7ae-86dd56e21895",
+          "status": "candidate",
+          "editions": [
+            {
+              "id": "mb_35806b01",
+              "label": "Deutsche Grammophon",
+              "year": "1980",
+              "catno": "2531 250",
+              "format": "12\" Vinyl",
+              "mbid": "35806b01-9303-4b6a-9eae-4dc170cd668c",
+              "release_group_mbid": "ad8e4775-2059-3281-b7ae-86dd56e21895",
+              "verified": true
+            }
+          ]
         }
       ],
       "assessed": []
@@ -2061,9 +2101,23 @@
           "ensemble": "",
           "label": "Sony",
           "year": "2019",
-          "verified": false,
-          "mbid": null,
-          "status": "candidate"
+          "verified": true,
+          "mbid": "15d70906-ed1c-43c1-8cd2-a94cc4abbe0a",
+          "status": "candidate",
+          "editions": [
+            {
+              "id": "mb_8204aeb9",
+              "label": "Sony Classical",
+              "year": "2019",
+              "catno": "19075969581",
+              "format": "12\" Vinyl",
+              "mbid": "8204aeb9-b796-4ad1-9751-ac8b81b8aa2a",
+              "release_group_mbid": "15d70906-ed1c-43c1-8cd2-a94cc4abbe0a",
+              "verified": true,
+              "barcode": "190759695814",
+              "cover_mbid": "8204aeb9-b796-4ad1-9751-ac8b81b8aa2a"
+            }
+          ]
         }
       ],
       "assessed": []
@@ -2097,9 +2151,23 @@
           "ensemble": "Concertgebouw Orchestra",
           "label": "Deutsche Grammophon",
           "year": "1978",
-          "verified": false,
-          "mbid": null,
-          "status": "candidate"
+          "verified": true,
+          "mbid": "91ae9f92-1d0c-4c75-8ea2-5f9d58c50255",
+          "status": "candidate",
+          "editions": [
+            {
+              "id": "mb_3e678c3d",
+              "label": "Deutsche Grammophon",
+              "year": "2000",
+              "catno": "469 546-2",
+              "format": "CD",
+              "mbid": "3e678c3d-a619-4530-92f8-619936a4906f",
+              "release_group_mbid": "91ae9f92-1d0c-4c75-8ea2-5f9d58c50255",
+              "verified": true,
+              "barcode": "028946954621",
+              "cover_mbid": "3e678c3d-a619-4530-92f8-619936a4906f"
+            }
+          ]
         },
         {
           "id": "beethoven/missa_solemnis/2",
@@ -2108,9 +2176,23 @@
           "ensemble": "Berliner Philharmoniker",
           "label": "Deutsche Grammophon",
           "year": "1966",
-          "verified": false,
-          "mbid": null,
-          "status": "candidate"
+          "verified": true,
+          "mbid": "cd5944b1-8fb6-49a9-b7ad-f713552123aa",
+          "status": "candidate",
+          "editions": [
+            {
+              "id": "mb_2da80ade",
+              "label": "Deutsche Grammophon",
+              "year": "2020",
+              "catno": "483 8221",
+              "format": "CD",
+              "mbid": "2da80ade-1fcf-4e18-a987-54cf6a2cf034",
+              "release_group_mbid": "cd5944b1-8fb6-49a9-b7ad-f713552123aa",
+              "verified": true,
+              "barcode": "0028948382217",
+              "cover_mbid": "2da80ade-1fcf-4e18-a987-54cf6a2cf034"
+            }
+          ]
         },
         {
           "id": "beethoven/missa_solemnis/3",
@@ -2119,9 +2201,23 @@
           "ensemble": "Orchestre Révolutionnaire et Romantique",
           "label": "Archiv",
           "year": "1990s",
-          "verified": false,
-          "mbid": null,
-          "status": "candidate"
+          "verified": true,
+          "mbid": "a6c789bd-cc8b-3255-ad8b-46ea6cadfd00",
+          "status": "candidate",
+          "editions": [
+            {
+              "id": "mb_6448b62b",
+              "label": "Archiv Produktion",
+              "year": "1990",
+              "catno": "429 779-2",
+              "format": "CD",
+              "mbid": "6448b62b-5b91-4c01-9e92-9252e25a683e",
+              "release_group_mbid": "a6c789bd-cc8b-3255-ad8b-46ea6cadfd00",
+              "verified": true,
+              "barcode": "028942977921",
+              "cover_mbid": "6448b62b-5b91-4c01-9e92-9252e25a683e"
+            }
+          ]
         }
       ],
       "assessed": []
@@ -2144,9 +2240,23 @@
           "ensemble": "Philharmonia",
           "label": "EMI",
           "year": "1962",
-          "verified": false,
-          "mbid": null,
-          "status": "candidate"
+          "verified": true,
+          "mbid": "75c52db5-d9d8-4f26-8059-7b4e6a17dbfa",
+          "status": "candidate",
+          "editions": [
+            {
+              "id": "mb_09b52ae8",
+              "label": "EMI Classics",
+              "year": "1994",
+              "catno": "7243 5 56211 2 2",
+              "format": "CD",
+              "mbid": "09b52ae8-b090-462c-beff-055f5aa2c76d",
+              "release_group_mbid": "75c52db5-d9d8-4f26-8059-7b4e6a17dbfa",
+              "verified": true,
+              "barcode": "724355621122",
+              "cover_mbid": "09b52ae8-b090-462c-beff-055f5aa2c76d"
+            }
+          ]
         },
         {
           "id": "beethoven/fidelio/1",
@@ -2166,9 +2276,19 @@
           "ensemble": "Vienna State Opera",
           "label": "Deutsche Grammophon",
           "year": "1979",
-          "verified": false,
-          "mbid": null,
-          "status": "candidate"
+          "verified": true,
+          "mbid": "089ad603-ce5e-4979-b62c-f7bbe8ccc5b7",
+          "status": "candidate",
+          "editions": [
+            {
+              "id": "mb_70386aac",
+              "label": "Deutsche Grammophon",
+              "year": "1978",
+              "mbid": "70386aac-710f-45a0-8083-d4bad38c3873",
+              "release_group_mbid": "089ad603-ce5e-4979-b62c-f7bbe8ccc5b7",
+              "verified": true
+            }
+          ]
         },
         {
           "id": "beethoven/fidelio/3",
@@ -3181,7 +3301,8 @@
       ],
       "assessed": [
         "puccini/tosca/0",
-        "puccini/tosca/1"
+        "puccini/tosca/1",
+        "puccini/tosca/4"
       ]
     },
     {
@@ -3992,7 +4113,9 @@
       ],
       "assessed": [
         "shostakovich/sym5/0",
-        "shostakovich/sym5/6"
+        "shostakovich/sym5/6",
+        "shostakovich/sym5/1",
+        "shostakovich/sym5/2"
       ]
     },
     {
